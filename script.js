@@ -1,0 +1,1118 @@
+/**
+ * ConexIN · Lógica principal unificada
+ * - Batería EvalúVR (12 actividades)
+ * - Selector Territorial Interactivo (Ruta de Tarapacá)
+ * - Stepper / Línea de Tiempo Interactiva (6 Etapas)
+ * - Mini-Demo VR Interactivo de 3 áreas (Cognitiva, Lectoescritura, Lógico-Matemático)
+ * - Consultor Rápido IA (/api/conexin + respaldo local)
+ * - Modal de imágenes y Accesibilidad Sensorial
+ */
+
+const ACTIVIDADES = {
+  cognitivas: [
+    {
+      id: 1,
+      nombre: 'Atención y Control Inhibitorio',
+      guia: '🦊 Zorro y Ardilla',
+      icono: '🦊',
+      imagen: 'img/vr-atencion.png',
+      proposito:
+        'Desplazarse por un sendero del bosque 360° seleccionando con Hand Tracking únicamente los estímulos objetivo e ignorando distractores del entorno.',
+      estimulo:
+        'Estímulos objetivo: Zorro y Ardilla (progreso de 10 aciertos), ignorando conejos, ciervos u hongos.',
+      criterio:
+        'Atención sostenida, inhibición de respuestas ante estímulos irrelevantes y precisión.',
+      ajuste:
+        'Señalización visual suave en verde al enfocar con la mano y retroalimentación amable sin sonidos bruscos.'
+    },
+    {
+      id: 2,
+      nombre: 'Memoria a Corto Plazo',
+      guia: '🐿️ Exploración del Bosque',
+      icono: '🧠',
+      imagen: 'img/vr-memoria.png',
+      proposito:
+        'Observar durante 5 segundos una serie de elementos del bosque que luego desaparecen para evocarlos y seleccionarlos sin controles.',
+      estimulo:
+        'Objetos de la ficha técnica: Hongo, Ardilla, Pájaro, Flor y Sol (con apoyo visual y auditivo).',
+      criterio:
+        'Retención, evocación y recuperación de información visual y auditiva tras un intervalo.',
+      ajuste:
+        'Intervalo visualizado con reloj de arena calmo y selección sin presión punitiva.'
+    },
+    {
+      id: 3,
+      nombre: 'Funciones Ejecutivas',
+      guia: '🦊 Misión del Puente del Zorro',
+      icono: '🌉',
+      imagen: 'img/vr-ejecutivas.png',
+      proposito:
+        'Planificar una ruta, organizar recursos y construir un puente manipulando objetos con Hand Tracking para que el zorro cruce el río, adaptándose si el río crece.',
+      estimulo:
+        'Recursos reales de la ficha: Tabla (x3), Cuerda (x2) y Martillo (x1) ante evento inesperado de lluvia.',
+      criterio:
+        'Planificación, organización, ejecución, monitoreo y flexibilidad cognitiva ante cambios.',
+      ajuste:
+        'Apoyo visual paso a paso en carteles de madera (Planifica tu ruta / Recursos).'
+    }
+  ],
+  lectoescritura: [
+    {
+      id: 4,
+      nombre: 'Reconocer Vocales y Consonantes',
+      guia: '🦊 Zorro Orientador',
+      icono: '🔤',
+      imagen: 'img/vr-lectoescritura.png',
+      proposito:
+        'Identificar las letras que aparecen en elementos del bosque y clasificarlas como vocales o consonantes mediante selección directa con las manos.',
+      estimulo:
+        'Vocales (A, E, I, O, U) y Consonantes (R, S, M, L, P) integradas en manzanas, rocas y flores.',
+      criterio:
+        'Discriminación visual y categorización correcta entre vocales y consonantes.',
+      ajuste:
+        'Contraste alto entre letra y superficie natural para evitar fatiga visual.'
+    },
+    {
+      id: 5,
+      nombre: 'Sonido Inicial y Final',
+      guia: '🦊 Zorro Orientador',
+      icono: '🔊',
+      imagen: 'img/vr-lectoescritura.png',
+      proposito:
+        'Escuchar o visualizar una consigna y seleccionar el elemento del bosque que comienza o termina con el sonido indicado.',
+      estimulo:
+        'Sonido inicial: D, E, F, G · Sonido final: A, O (apoyado con ícono de audio en cartel).',
+      criterio:
+        'Conciencia fonológica inicial y final mediante asociación imagen-sonido.',
+      ajuste:
+        'Botón de repetición de audio libre para escuchar la palabra cuantas veces necesite.'
+    },
+    {
+      id: 6,
+      nombre: 'Asociar Fonema y Grafema',
+      guia: '🦊 Zorro Orientador',
+      icono: '🗣️',
+      imagen: 'img/vr-lectoescritura.png',
+      proposito:
+        'Unir el sonido escuchado (fonema) con la letra que lo representa (grafema) en carteles de madera.',
+      estimulo:
+        "Consonantes clave de la batería: M, S, P, T (ej. sonido /m/ asociado a la letra 'm').",
+      criterio:
+        'Correspondencia exacta entre estímulo auditivo y representación gráfica.',
+      ajuste:
+        'Locución pausada y aislada de ruido ambiental del bosque.'
+    },
+    {
+      id: 7,
+      nombre: 'Orden de Acontecimientos',
+      guia: '🦊 Zorro Orientador',
+      icono: '🌱',
+      imagen: 'img/vr-lectoescritura.png',
+      proposito:
+        'Ordenar cronológicamente una secuencia de 4 imágenes según cómo ocurrieron los hechos en la naturaleza.',
+      estimulo:
+        'Secuencia oficial: Crecimiento desde la semilla hasta el árbol en 4 etapas numeradas.',
+      criterio:
+        'Comprensión temporal y secuenciación lógica de eventos.',
+      ajuste:
+        'Ranuras numeradas (1 al 4) con encaje guiado suave.'
+    },
+    {
+      id: 8,
+      nombre: 'Segmentación en Sílabas',
+      guia: '🦊 Zorro Orientador',
+      icono: '🦋',
+      imagen: 'img/vr-lectoescritura.png',
+      proposito:
+        'Dividir una palabra en sus sílabas tocando cada piedra del río como pasos o elementos.',
+      estimulo:
+        'Palabras de la ficha: Mariposa (ma-ri-po-sa), Auto, Martillo, Sol y Nube.',
+      criterio:
+        'Conciencia silábica y conteo correcto de golpes de voz.',
+      ajuste:
+        'Feedback visual luminoso en cada piedra del río al ser seleccionada.'
+    }
+  ],
+  matematico: [
+    {
+      id: 9,
+      nombre: 'Reconocimiento de Números',
+      guia: '🦊 Zorro Orientador',
+      icono: '🔢',
+      imagen: 'img/vr-matematico.png',
+      proposito:
+        'Identificar los números que aparecen en troncos y piedras del sendero seleccionando el indicado.',
+      estimulo:
+        'Rango numérico oficial de la batería: Números del 0 al 15 con apoyo sonoro.',
+      criterio:
+        'Identificación simbólica directa de cantidades y dígitos.',
+      ajuste:
+        'Números grandes con bordes luminosos diferenciados por color.'
+    },
+    {
+      id: 10,
+      nombre: 'Orden de Números',
+      guia: '🐿️ Ardilla Exploradora',
+      icono: '📶',
+      imagen: 'img/vr-matematico.png',
+      proposito:
+        'Ordenar una serie de números de manera ascendente (menor a mayor) o descendente en el sendero.',
+      estimulo:
+        'Secuencias numéricas dentro del rango del 0 al 15 arrastrables hacia círculos base.',
+      criterio:
+        'Comprensión de magnitud, antecesor y sucesor numérico.',
+      ajuste:
+        'Zonas de destino iluminadas en verde para facilitar la motricidad sin controles.'
+    },
+    {
+      id: 11,
+      nombre: 'Relaciones de Posición',
+      guia: '🦊 Zorro Orientador',
+      icono: '🐇',
+      imagen: 'img/vr-matematico.png',
+      proposito:
+        'Identificar la ubicación espacial de animales y objetos respecto a un punto de referencia.',
+      estimulo:
+        'Desde la perspectiva del árbol: al lado, abajo, arriba, delante, detrás, lejos, cerca, izquierda y derecha (ej. conejo detrás del árbol).',
+      criterio:
+        'Orientación espacial y comprensión de conceptos topológicos básicos.',
+      ajuste:
+        'Tarjetas ilustradas con texto claro de apoyo debajo de cada escena.'
+    },
+    {
+      id: 12,
+      nombre: 'Reconocimiento de Figuras Geométricas',
+      guia: '🦉 Búho Sabio',
+      icono: '🔺',
+      imagen: 'img/vr-matematico.png',
+      proposito:
+        'Identificar y seleccionar figuras geométricas presentes en los elementos del entorno virtual.',
+      estimulo:
+        'Figuras oficiales: Círculo, Triángulo, Cuadrado y Rectángulo sobre troncos del bosque.',
+      criterio:
+        'Discriminación de formas geométricas básicas por sus atributos visuales.',
+      ajuste:
+        'Doble codificación (forma + color contrastante) y refuerzo positivo del Búho.'
+    }
+  ]
+};
+
+const ENFOQUES = {
+  territorial: {
+    titulo: 'Enfoque Principal · Equidad Territorial',
+    subtitulo: 'Cobertura Psicopedagógica en Zonas Rurales y Alejadas',
+    desc: 'El objetivo central de ConexIN es democratizar el acceso a evaluaciones psicopedagógicas especializadas en comunas alejadas de Tarapacá (Pozo Almonte, Pica, Huara y Alto Hospicio), en alianza con Fundación Collahuasi & Centro Pampa, superando la escasez de especialistas y las barreras geográficas.',
+    puntos: [
+      'Lleva evaluación especializada directamente a escuelas rurales y fundaciones locales.',
+      'Evita traslados largos y costosos hacia Iquique para las familias de zonas aisladas.',
+      'Construye un protocolo territorial transferible y escalable a otras comunas.',
+      'Articula a Santo Tomás Iquique con actores comunitarios reales del Tamarugal.'
+    ],
+    stat: 'Implementación directa en 4 comunas de Tarapacá con 10 participantes, 2 profesionales y 1 directivo por institución.',
+    icono: '🗺️',
+    badge: 'Justicia Territorial'
+  },
+  conexin: {
+    titulo: 'Arquitectura Técnica · Godot 4.7 + Meta Quest 3',
+    subtitulo: 'Entorno 360° e Interacción Sin Controles (Hand Tracking)',
+    desc: 'Desarrollado en Godot 4.7 (C# & .NET 8), ConexIN sumerge al estudiante en un bosque virtual en 360° con sesiones breves de 15 a 20 minutos, guiadas por interacción natural con las manos (Hand Tracking) en Meta Quest 3.',
+    puntos: [
+      'Reduce el estrés evaluativo y la ansiedad: "Evaluar no es etiquetar, es comprender para apoyar."',
+      'Hand Tracking sin controles físicos, eliminando barreras de motricidad fina o adaptación a mandos.',
+      'Estímulos sensoriales calmados (baja sobrecarga visual/auditiva) en sesiones de 15 a 20 minutos.',
+      'Registro objetivo y automatizado de tiempos de respuesta, inhibición y precisión en Godot 4.7.'
+    ],
+    stat: 'Convierte una instancia clínica tensa en una experiencia lúdica guiada por el Zorro, la Ardilla y el Búho.',
+    icono: '🥽',
+    badge: 'Godot 4.7 · 360° · Hand Tracking'
+  },
+  tradicional: {
+    titulo: 'Modelo Tradicional · Barreras Actuales',
+    subtitulo: 'Centralización Urbana y Pruebas en Papel y Lápiz',
+    desc: 'El modelo convencional concentra los equipos especializados en grandes centros urbanos y depende de instrumentos estandarizados en papel que suelen generar frustración en niños con necesidades educativas especiales.',
+    puntos: [
+      'Baja cobertura de especialistas residentes en comunas rurales del interior.',
+      'Alta demanda de motricidad fina con lápiz y lectura extensa en escritorio.',
+      'Ambiente formal que incrementa la fatiga cognitiva y el rechazo en niñeces CEA.',
+      'Corrección manual prolongada que retrasa la entrega de apoyos oportunos.'
+    ],
+    stat: 'Brecha doble: dificultad geográfica para acceder al especialista y barreras sensoriales en el instrumento.',
+    icono: '📄',
+    badge: 'Brecha de Acceso'
+  }
+};
+
+/* ==================== SELECTOR TERRITORIAL INTERACTIVO (RUTA DE TARAPACÁ) ==================== */
+const COMUNAS_TARAPACA = {
+  'alto-hospicio': {
+    numero: '01',
+    comuna: 'Alto Hospicio',
+    etiqueta: 'Comuna Piloto · Urbano-Periférico',
+    institucion: 'Escuela Especial Simón Bolívar',
+    estado: 'Implementación Piloto Activa',
+    contexto:
+      'Establecimiento de educación especial en sector urbano-periférico con alta demanda de apoyos especializados. La batería EvalúVR en Meta Quest 3 se traslada directamente al aula en sesiones breves de 15 a 20 minutos con Hand Tracking sin controles.',
+    cobertura: {
+      participantes: '10 participantes (7 a 9 años)',
+      profesionales: '2 profesionales entrevistados',
+      directivo: '1 cargo directivo'
+    },
+    foco: 'Validación inicial de accesibilidad sensorial, interacción sin mandos en Godot 4.7 y pertinencia clínica para estudiantes con CEA y Discapacidad Intelectual.'
+  },
+  'pozo-almonte': {
+    numero: '02',
+    comuna: 'Pozo Almonte',
+    etiqueta: 'Comuna Rural · Capital Provincial del Tamarugal',
+    institucion: 'Escuela General Básica',
+    estado: 'Validación en Aula Rural',
+    contexto:
+      'Capital provincial del Tamarugal con comunidades educativas que enfrentan distancias relevantes respecto de Iquique. Permite contrastar la portabilidad del entorno 360° autónomo en aulas rurales sin necesidad de infraestructura compleja.',
+    cobertura: {
+      participantes: '10 participantes (7 a 9 años)',
+      profesionales: '2 profesionales entrevistados',
+      directivo: '1 cargo directivo'
+    },
+    foco: 'Evaluación de factibilidad logística en terreno, autonomía del visor Meta Quest 3 y experiencia de uso en contexto escolar rural.'
+  },
+  pica: {
+    numero: '03',
+    comuna: 'Pica y Tamarugal',
+    etiqueta: 'Zona Interior · Alianza Estratégica',
+    institucion: 'Fundación Collahuasi & Centro Pampa',
+    estado: 'Alianza Comunitaria Activa',
+    contexto:
+      'Articulación territorial en el interior de Tarapacá junto a Fundación Collahuasi & Centro Pampa, brindando atención especializada en Condición del Espectro Autista (CEA) y condiciones del neurodesarrollo en localidades alejadas.',
+    cobertura: {
+      participantes: '10 participantes (7 a 9 años)',
+      profesionales: '2 profesionales entrevistados',
+      directivo: '1 cargo directivo'
+    },
+    foco: 'Pertinencia neurodivergente, validación interdisciplinaria con equipos locales y acompañamiento centrado en comprender para apoyar.'
+  },
+  huara: {
+    numero: '04',
+    comuna: 'Huara',
+    etiqueta: 'Extensión Rural · Localidades Dispersas',
+    institucion: 'Red de Transferencia Territorial',
+    estado: 'Proyección y Transferencia',
+    contexto:
+      'Localidades rurales extensas y dispersas del Tamarugal donde las barreras geográficas limitan el acceso continuo a especialistas en psicopedagogía. ConexIN proyecta su protocolo transferible hacia estas comunidades.',
+    cobertura: {
+      participantes: 'Modelo de 10 participantes (7 a 9 años)',
+      profesionales: '2 profesionales locales',
+      directivo: '1 cargo directivo'
+    },
+    foco: 'Sistematización del protocolo replicable para expandir la cobertura psicopedagógica portátil hacia sectores aislados de Tarapacá.'
+  }
+};
+
+let comunaActual = 'alto-hospicio';
+
+function selectComuna(key) {
+  if (!COMUNAS_TARAPACA[key]) return;
+  comunaActual = key;
+
+  Object.keys(COMUNAS_TARAPACA).forEach((k) => {
+    const btn = document.getElementById(`ruta-btn-${k}`);
+    if (!btn) return;
+    const active = k === key;
+    btn.setAttribute('aria-selected', String(active));
+    btn.className = active
+      ? 'ruta-station flex-1 min-w-[170px] text-left px-4 py-3.5 rounded-2xl bg-forest-950 text-white border border-forest-800 shadow-card transition-all'
+      : 'ruta-station flex-1 min-w-[170px] text-left px-4 py-3.5 rounded-2xl bg-white/75 hover:bg-white text-forest-950 border border-calm-border transition-all';
+  });
+
+  renderComunaPanel();
+}
+
+function renderComunaPanel() {
+  const panel = document.getElementById('panel-ruta-tarapaca');
+  const data = COMUNAS_TARAPACA[comunaActual];
+  if (!panel || !data) return;
+
+  panel.innerHTML = `
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-forest-950 text-ambercalm-400">
+            Estación ${data.numero} · ${data.etiqueta}
+          </span>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-forest-100 text-forest-900 border border-forest-200">
+            ${data.estado}
+          </span>
+        </div>
+
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-forest-950">${data.comuna}</h3>
+          <p class="text-sm sm:text-base font-bold text-forest-700 mt-0.5">${data.institucion}</p>
+        </div>
+
+        <p class="text-sm sm:text-base text-calm-secondaryText leading-relaxed">
+          ${data.contexto}
+        </p>
+
+        <div class="pt-2 border-t border-calm-border">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-forest-800 block mb-1">Foco de Intervención Territorial</span>
+          <p class="text-xs sm:text-sm text-calm-darkText">${data.foco}</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-forest-950 text-white rounded-2xl p-6 border border-forest-800 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-200">Cobertura por Institución</span>
+          <span class="text-xs font-bold text-ambercalm-400">Protocolo Oficial</span>
+        </div>
+        <dl class="space-y-3 text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+            <dt class="text-forest-200 font-medium">Niñeces evaluadas</dt>
+            <dd class="font-extrabold text-white text-right">${data.cobertura.participantes}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+            <dt class="text-forest-200 font-medium">Entrevistas clínicas</dt>
+            <dd class="font-extrabold text-white text-right">${data.cobertura.profesionales}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <dt class="text-forest-200 font-medium">Validación territorial</dt>
+            <dd class="font-extrabold text-ambercalm-400 text-right">${data.cobertura.directivo}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== STEPPER INTERACTIVO (6 ETAPAS DEL MODELO TERRITORIAL) ==================== */
+const ETAPAS_MODELO = [
+  {
+    numero: 1,
+    titulo: 'Articulación Territorial',
+    subtitulo: 'Coordinación ética y comunitaria',
+    descripcion:
+      'Planificación y coordinación ética con Fundación Collahuasi, Centro Pampa, escuelas rurales, familias y equipos locales en Alto Hospicio, Pozo Almonte, Pica y Huara.',
+    detalle: 'Establecimiento de acuerdos institucionales, consentimientos y pertinencia sociocultural.'
+  },
+  {
+    numero: 2,
+    titulo: 'Caracterización Inicial',
+    subtitulo: 'Levantamiento contextual y clínico',
+    descripcion:
+      'Levantamiento de antecedentes psicopedagógicos, contextuales, sensoriales y tecnológicos de los 10 participantes por institución y sus comunidades educativas.',
+    detalle: 'Identificación de necesidades de apoyo en CEA, Discapacidad Intelectual y neurodivergencia.'
+  },
+  {
+    numero: 3,
+    titulo: 'Adaptación de EvalúVR',
+    subtitulo: 'Diseño en Godot 4.7 y entorno 360°',
+    descripcion:
+      'Ajuste sensorial y pedagógico de las 12 actividades en el bosque virtual 360° desarrollado en Godot 4.7 (C# & .NET 8), calibrando estímulos calmos y Hand Tracking sin controles.',
+    detalle: 'Verificación de tiempos de sesión de 15 a 20 minutos sin sobrecarga visual o auditiva.'
+  },
+  {
+    numero: 4,
+    titulo: 'Implementación y Validación',
+    subtitulo: 'Aplicación en terreno con Meta Quest 3',
+    descripcion:
+      'Aplicación directa en escuelas y centros aliados registrando accesibilidad, experiencia de uso, interacción con las manos, pertinencia pedagógica y factibilidad operativa.',
+    detalle: 'Incluye entrevistas a 2 profesionales y 1 cargo directivo por cada institución socia.'
+  },
+  {
+    numero: 5,
+    titulo: 'Mejora según Resultados',
+    subtitulo: 'Iteración clínica y tecnológica',
+    descripcion:
+      'Análisis interdisciplinario entre Psicopedagogía e Ingeniería en Informática a partir del desempeño observado y la retroalimentación de especialistas en terreno.',
+    detalle: 'Refinamiento de mecánicas en C#, claridad de consignas auditivas y ajustes ergonómicos.'
+  },
+  {
+    numero: 6,
+    titulo: 'Sistematización y Transferencia',
+    subtitulo: 'Protocolo replicable para zonas aisladas',
+    descripcion:
+      'Elaboración de un protocolo territorial replicable y difusión de resultados para escalar la evaluación psicopedagógica inmersiva hacia nuevas comunas rurales de Tarapacá.',
+    detalle: 'Transferencia de conocimiento y fortalecimiento de redes educativas regionales.'
+  }
+];
+
+let etapaActual = 1;
+
+function selectEtapa(num) {
+  if (num < 1 || num > ETAPAS_MODELO.length) return;
+  etapaActual = num;
+  renderStepperEtapas();
+}
+
+function stepEtapa(delta) {
+  const next = etapaActual + delta;
+  if (next < 1 || next > ETAPAS_MODELO.length) return;
+  etapaActual = next;
+  renderStepperEtapas();
+}
+
+function renderStepperEtapas() {
+  ETAPAS_MODELO.forEach((et) => {
+    const btn = document.getElementById(`step-btn-${et.numero}`);
+    if (!btn) return;
+    const isActive = et.numero === etapaActual;
+    const isPast = et.numero < etapaActual;
+    btn.setAttribute('aria-current', isActive ? 'step' : 'false');
+    btn.className = isActive
+      ? 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-forest-950 text-white border border-forest-800 shadow-soft text-left transition-all'
+      : isPast
+        ? 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-forest-100/90 hover:bg-forest-100 text-forest-950 border border-forest-200 text-left transition-all'
+        : 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/75 hover:bg-white text-calm-darkText border border-calm-border text-left transition-all';
+  });
+
+  const panel = document.getElementById('panel-etapa-actual');
+  const data = ETAPAS_MODELO.find((e) => e.numero === etapaActual);
+  if (!panel || !data) return;
+
+  panel.innerHTML = `
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-calm-border mb-4">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-forest-700">
+          Etapa ${data.numero} de ${ETAPAS_MODELO.length} · ${data.subtitulo}
+        </span>
+        <h4 class="text-xl sm:text-2xl font-extrabold text-forest-950 mt-0.5">${data.numero}. ${data.titulo}</h4>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="stepEtapa(-1)"
+          ${etapaActual === 1 ? 'disabled' : ''}
+          class="px-4 py-2 rounded-xl text-xs font-bold border border-calm-border bg-white hover:bg-calm-muted text-forest-950 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        >
+          ← Anterior
+        </button>
+        <button
+          type="button"
+          onclick="stepEtapa(1)"
+          ${etapaActual === ETAPAS_MODELO.length ? 'disabled' : ''}
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-forest-950 hover:bg-forest-800 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        >
+          Siguiente →
+        </button>
+      </div>
+    </div>
+    <p class="text-sm sm:text-base text-calm-secondaryText leading-relaxed mb-3">${data.descripcion}</p>
+    <p class="text-xs sm:text-sm font-semibold text-forest-900 bg-forest-50/90 border border-forest-200/80 rounded-xl px-4 py-2.5">
+      ✓ Resultado esperado: ${data.detalle}
+    </p>
+  `;
+}
+
+/* ==================== BATERÍA EVALÚVR ==================== */
+let currentArea = 'cognitivas';
+let currentActivityId = 1;
+
+function changeArea(areaKey) {
+  currentArea = areaKey;
+
+  ['cognitivas', 'lectoescritura', 'matematico'].forEach((key) => {
+    const btn = document.getElementById(`area-btn-${key}`);
+    if (!btn) return;
+    const isSelected = key === areaKey;
+    btn.setAttribute('aria-selected', String(isSelected));
+    btn.className = isSelected
+      ? 'px-5 py-3 rounded-2xl font-bold text-sm bg-ambercalm-400 text-forest-950 flex items-center gap-2 shadow-sm transition-all'
+      : 'px-5 py-3 rounded-2xl font-bold text-sm bg-white/10 text-white hover:bg-white/20 flex items-center gap-2 transition-all';
+  });
+
+  currentActivityId = ACTIVIDADES[areaKey][0].id;
+  renderActivitiesList();
+  renderActivityDetail();
+}
+
+function renderActivitiesList() {
+  const container = document.getElementById('lista-actividades');
+  if (!container) return;
+  container.innerHTML = '';
+
+  ACTIVIDADES[currentArea].forEach((act) => {
+    const isCurrent = act.id === currentActivityId;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.role = 'tab';
+    btn.id = `act-btn-${act.id}`;
+    btn.setAttribute('aria-selected', String(isCurrent));
+    btn.className = `w-full text-left p-4 rounded-2xl font-bold text-sm flex items-center justify-between transition-all ${
+      isCurrent
+        ? 'bg-ambercalm-400 text-forest-950 shadow-md translate-x-1'
+        : 'bg-white/10 text-white hover:bg-white/15'
+    }`;
+    btn.onclick = () => {
+      currentActivityId = act.id;
+      renderActivitiesList();
+      renderActivityDetail();
+    };
+
+    btn.innerHTML = `
+      <div class="flex items-center gap-3">
+        <span class="text-lg">${act.icono}</span>
+        <span>${act.id}. ${act.nombre}</span>
+      </div>
+      <span class="text-xs ${isCurrent ? 'text-forest-950' : 'text-forest-200'}">Ver ficha →</span>
+    `;
+    container.appendChild(btn);
+  });
+}
+
+function renderActivityDetail() {
+  const container = document.getElementById('detalle-actividad');
+  if (!container) return;
+  const act = ACTIVIDADES[currentArea].find((a) => a.id === currentActivityId);
+  if (!act) return;
+
+  container.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-calm-border mb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Ficha Técnica Oficial · EvalúVR</span>
+        <h3 class="text-2xl font-extrabold text-forest-950 mt-0.5">${act.id}. ${act.nombre}</h3>
+      </div>
+      <div class="bg-forest-50 border border-forest-200/80 px-3.5 py-1.5 rounded-full text-xs font-bold text-forest-900">
+        ${act.guia}
+      </div>
+    </div>
+
+    <div class="mb-5 rounded-2xl overflow-hidden border border-calm-border bg-forest-950/5 p-2 flex flex-col items-center">
+      <img src="${act.imagen}"
+           alt="Lámina visual de ${act.nombre}"
+           onclick="abrirImagenModal('${act.imagen}', '${act.id}. ${act.nombre}')"
+           title="Haz clic para ampliar la lámina"
+           class="w-full h-auto max-h-[380px] object-contain rounded-xl cursor-zoom-in transition-transform hover:scale-[1.01]"
+           onerror="this.parentElement.style.display='none'">
+      <span class="text-[11px] font-semibold text-forest-800 mt-1.5">🔍 Haz clic sobre la lámina para verla en tamaño completo</span>
+    </div>
+
+    <div class="space-y-3.5 text-xs sm:text-sm">
+      <div class="p-4 rounded-2xl bg-calm-muted border border-calm-border">
+        <span class="font-bold text-forest-900 uppercase text-xs block mb-1">🎯 Relato de la Actividad:</span>
+        <p class="text-calm-secondaryText font-medium">${act.proposito}</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-forest-50 border border-forest-200/60">
+        <span class="font-bold text-forest-800 uppercase text-xs block mb-1">🌲 Estímulos en Bosque 360° (Godot 4.7 · Quest 3):</span>
+        <p class="text-forest-950 font-medium">${act.estimulo}</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3.5">
+        <div class="p-4 rounded-2xl bg-calm-muted border border-calm-border">
+          <span class="font-bold text-calm-darkText uppercase text-xs block mb-1">📊 Habilidad Evaluada:</span>
+          <p class="text-calm-secondaryText">${act.criterio}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-ambercalm-400/10 border border-ambercalm-500/30">
+          <span class="font-bold text-ambercalm-600 uppercase text-xs block mb-1">🛡️ Diseño de Baja Sobrecarga:</span>
+          <p class="text-calm-darkText">${act.ajuste}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5 pt-4 border-t border-calm-border flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Sesiones de 15 a 20 min · Hand Tracking sin controles</span>
+      <span class="font-bold text-forest-700">Psicopedagogía + Ing. Informática UST</span>
+    </div>
+  `;
+}
+
+function showComparison(tipo) {
+  const panel = document.getElementById('panel-comparativa');
+  const data = ENFOQUES[tipo];
+  if (!panel || !data) return;
+
+  ['territorial', 'conexin', 'tradicional'].forEach((key) => {
+    const btn = document.getElementById(`tab-${key}-enfoque`);
+    if (!btn) return;
+    const isSelected = key === tipo;
+    btn.setAttribute('aria-selected', String(isSelected));
+    btn.className = isSelected
+      ? 'px-5 py-3 rounded-xl text-sm font-bold bg-ambercalm-400 text-forest-950 shadow-sm transition-all flex items-center gap-2'
+      : 'px-5 py-3 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 text-forest-100 hover:text-white transition-all flex items-center gap-2';
+  });
+
+  panel.innerHTML = `
+    <div class="grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-8 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-forest-700 bg-forest-50 px-3 py-1 rounded-md inline-block">
+          ${data.titulo}
+        </span>
+        <h3 class="text-2xl font-extrabold text-forest-950">${data.subtitulo}</h3>
+        <p class="text-sm text-calm-secondaryText leading-relaxed">${data.desc}</p>
+
+        <ul class="space-y-2 text-xs sm:text-sm text-calm-darkText pt-2">
+          ${data.puntos
+            .map(
+              (p) => `<li class="flex items-start gap-2.5">
+                <span class="text-forest-700 font-bold">✓</span>
+                <span>${p}</span>
+              </li>`
+            )
+            .join('')}
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 bg-calm-muted/90 p-6 rounded-2xl border border-calm-border text-center">
+        <div class="text-4xl mb-3">${data.icono}</div>
+        <span class="text-xs font-bold uppercase text-forest-900 block mb-1">${data.badge}</span>
+        <p class="text-xs text-calm-secondaryText">${data.stat}</p>
+      </div>
+    </div>
+  `;
+}
+
+/* ==================== MINI-DEMO VR INTERACTIVO DE 3 ÁREAS ==================== */
+let retoActual = 'atencion';
+let seleccionadosAtencion = [];
+let silabasMarcadas = 0;
+let secuenciaNumericaSeleccionada = [];
+let feedbackMatematico = '';
+
+function cargarRetoDemo(tipo) {
+  retoActual = tipo;
+  seleccionadosAtencion = [];
+  silabasMarcadas = 0;
+  secuenciaNumericaSeleccionada = [];
+  feedbackMatematico = '';
+
+  const btnMap = {
+    atencion: 'btn-reto-atencion',
+    silabas: 'btn-reto-silabas',
+    matematico: 'btn-reto-matematico'
+  };
+
+  Object.entries(btnMap).forEach(([key, id]) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    const active = key === tipo;
+    btn.setAttribute('aria-selected', String(active));
+    btn.className = active
+      ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ambercalm-400 text-forest-950 shadow-sm transition-all'
+      : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all';
+  });
+
+  renderRetoDemo();
+}
+
+function renderDemoFeedbackBar(mensaje) {
+  return `
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/80 rounded-xl px-4 py-3 border border-calm-border">
+      <p id="feedback-demo" class="text-xs sm:text-sm font-semibold text-forest-900">${mensaje}</p>
+      <button
+        type="button"
+        onclick="reiniciarDemoBosque()"
+        class="px-4 py-2 rounded-xl border border-calm-border bg-calm-muted hover:bg-forest-900 hover:text-white text-forest-950 font-bold text-xs transition-colors shrink-0 self-start sm:self-center"
+      >
+        ↻ Reiniciar reto
+      </button>
+    </div>
+  `;
+}
+
+function renderRetoDemo() {
+  const cont = document.getElementById('contenedor-reto-demo');
+  if (!cont) return;
+
+  if (retoActual === 'atencion') {
+    const opciones = [
+      { id: 'zorro', emoji: '🦊', label: 'Zorro', objetivo: true },
+      { id: 'conejo', emoji: '🐇', label: 'Conejo (distractor)', objetivo: false },
+      { id: 'ardilla', emoji: '🐿️', label: 'Ardilla', objetivo: true },
+      { id: 'hongo', emoji: '🍄', label: 'Hongo (distractor)', objetivo: false }
+    ];
+    const objetivosElegidos = seleccionadosAtencion.filter((x) => x === 'zorro' || x === 'ardilla').length;
+
+    cont.innerHTML = `
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 bg-forest-950/5 rounded-2xl p-2 border border-calm-border flex flex-col items-center">
+          <img src="img/vr-atencion.png" alt="Escena del bosque virtual con zorro y ardilla" onclick="abrirImagenModal(this.src, 'Mini-Demo · Área Cognitiva: Atención e Inhibición')" class="w-full h-auto max-h-60 object-contain rounded-xl cursor-zoom-in" />
+          <span class="text-[11px] font-bold text-forest-800 mt-1.5">🔍 Clic para ampliar referencia en 360°</span>
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700 block">Área 1 · Cognitiva (Atención e Inhibición)</span>
+              <p class="text-sm sm:text-base font-extrabold text-forest-950">Selecciona solo 🦊 Zorro y 🐿️ Ardilla</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-forest-100 text-forest-900">Objetivos: ${objetivosElegidos} / 2</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${opciones
+              .map((op) => {
+                const marcada = seleccionadosAtencion.includes(op.id);
+                return `
+                <button
+                  type="button"
+                  onclick="clicAtencionDemo('${op.id}', ${op.objetivo})"
+                  class="p-4 rounded-2xl border text-center transition-colors ${
+                    marcada
+                      ? op.objetivo
+                        ? 'bg-forest-100 border-forest-700 text-forest-950'
+                        : 'bg-ambercalm-400/25 border-ambercalm-600 text-forest-950'
+                      : 'bg-white border-calm-border hover:border-forest-700 text-calm-darkText'
+                  }"
+                >
+                  <span class="text-3xl block mb-1">${op.emoji}</span>
+                  <span class="text-xs font-bold">${op.label}</span>
+                </button>
+              `;
+              })
+              .join('')}
+          </div>
+          ${renderDemoFeedbackBar(
+            objetivosElegidos === 2
+              ? '✓ ¡Excelente! Identificaste ambos estímulos objetivo. En ConexIN se registra la precisión y el control inhibitorio sin apurar al participante.'
+              : 'Toca los animales objetivo e ignora los distractores para ver la retroalimentación inmediata.'
+          )}
+        </div>
+      </div>
+    `;
+  } else if (retoActual === 'silabas') {
+    const silabas = ['ma', 'ri', 'po', 'sa'];
+    cont.innerHTML = `
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 bg-forest-950/5 rounded-2xl p-2 border border-calm-border flex flex-col items-center">
+          <img src="img/vr-lectoescritura.png" alt="Piedras del río para segmentación de sílabas en ConexIN" onclick="abrirImagenModal(this.src, 'Mini-Demo · Área Lectoescritura: Segmentación de Sílabas')" class="w-full h-auto max-h-60 object-contain rounded-xl cursor-zoom-in" />
+          <span class="text-[11px] font-bold text-forest-800 mt-1.5">🔍 Clic para ampliar referencia en 360°</span>
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700 block">Área 2 · Lectoescritura (Segmentación Silábica)</span>
+              <p class="text-sm sm:text-base font-extrabold text-forest-950">Toca cada piedra del río: "mariposa"</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-forest-100 text-forest-900">Sílabas: ${silabasMarcadas} / 4</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${silabas
+              .map((s, idx) => {
+                const activa = idx < silabasMarcadas;
+                return `
+                <button
+                  type="button"
+                  onclick="marcarSilabaDemo(${idx + 1})"
+                  class="p-4 rounded-2xl border text-center transition-colors ${
+                    activa
+                      ? 'bg-forest-900 border-forest-900 text-white'
+                      : 'bg-white border-calm-border hover:border-forest-700 text-forest-950'
+                  }"
+                >
+                  <span class="text-xl font-extrabold block">${s}</span>
+                  <span class="text-[11px] opacity-80">Piedra ${idx + 1}</span>
+                </button>
+              `;
+              })
+              .join('')}
+          </div>
+          ${renderDemoFeedbackBar(
+            silabasMarcadas === 4
+              ? '✓ ¡Muy bien! "Ma-ri-po-sa" tiene 4 sílabas. Así se evalúa la conciencia silábica mediante Hand Tracking sin controles.'
+              : 'Toca las piedras en orden para contar los golpes de voz de "mariposa".'
+          )}
+        </div>
+      </div>
+    `;
+  } else {
+    const numerosDisponibles = [12, 3, 9, 6];
+    const ordenEsperado = [3, 6, 9, 12];
+    const completado = secuenciaNumericaSeleccionada.length === ordenEsperado.length;
+
+    cont.innerHTML = `
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 bg-forest-950/5 rounded-2xl p-2 border border-calm-border flex flex-col items-center">
+          <img src="img/vr-matematico.png" alt="Escena del bosque virtual de Razonamiento Lógico-Matemático" onclick="abrirImagenModal(this.src, 'Mini-Demo · Área Lógico-Matemático: Orden Numérico 0–15')" class="w-full h-auto max-h-60 object-contain rounded-xl cursor-zoom-in" />
+          <span class="text-[11px] font-bold text-forest-800 mt-1.5">🔍 Clic para ampliar referencia en 360°</span>
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700 block">Área 3 · Lógico-Matemático (Rango 0 al 15)</span>
+              <p class="text-sm sm:text-base font-extrabold text-forest-950">Ordena los troncos de menor a mayor</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-forest-100 text-forest-900">Ordenados: ${secuenciaNumericaSeleccionada.length} / 4</span>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap bg-forest-950/5 border border-calm-border rounded-2xl p-3">
+            <span class="text-xs font-bold text-forest-800 mr-1">Secuencia:</span>
+            ${ordenEsperado
+              .map((_, idx) => {
+                const val = secuenciaNumericaSeleccionada[idx];
+                return `<span class="w-11 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm ${
+                  val !== undefined
+                    ? 'bg-forest-900 text-white'
+                    : 'bg-white border border-dashed border-forest-700/50 text-slate-400'
+                }">${val !== undefined ? val : '?'}</span>`;
+              })
+              .join('<span class="text-forest-700 font-bold">→</span>')}
+          </div>
+
+          <div class="grid grid-cols-4 gap-3">
+            ${numerosDisponibles
+              .map((num) => {
+                const usado = secuenciaNumericaSeleccionada.includes(num);
+                return `
+                <button
+                  type="button"
+                  onclick="clicNumeroDemo(${num})"
+                  ${usado ? 'disabled' : ''}
+                  class="p-3.5 rounded-2xl border text-center font-extrabold text-lg transition-colors ${
+                    usado
+                      ? 'bg-forest-100 border-forest-700 text-forest-900 opacity-60 cursor-default'
+                      : 'bg-white border-calm-border hover:border-forest-700 text-forest-950'
+                  }"
+                >
+                  ${num}
+                </button>
+              `;
+              })
+              .join('')}
+          </div>
+
+          ${renderDemoFeedbackBar(
+            completado
+              ? '✓ ¡Secuencia perfecta! 3 → 6 → 9 → 12. Así se valida magnitud y orden numérico del 0 al 15 sin estrés evaluativo.'
+              : feedbackMatematico || 'Selecciona primero el número menor de los cuatro troncos (del rango 0 al 15).'
+          )}
+        </div>
+      </div>
+    `;
+  }
+}
+
+function clicAtencionDemo(id, esObjetivo) {
+  if (!seleccionadosAtencion.includes(id)) {
+    seleccionadosAtencion.push(id);
+  }
+  renderRetoDemo();
+  const fb = document.getElementById('feedback-demo');
+  if (fb && !esObjetivo) {
+    fb.textContent =
+      'Ese elemento es un distractor: en la prueba se registra el control inhibitorio y se entrega una guía tranquila para volver al objetivo.';
+  }
+}
+
+function marcarSilabaDemo(cantidad) {
+  silabasMarcadas = cantidad;
+  renderRetoDemo();
+}
+
+function clicNumeroDemo(numero) {
+  const ordenEsperado = [3, 6, 9, 12];
+  const siguienteEsperado = ordenEsperado[secuenciaNumericaSeleccionada.length];
+
+  if (numero === siguienteEsperado) {
+    secuenciaNumericaSeleccionada.push(numero);
+    feedbackMatematico = `¡Bien! ${numero} es el siguiente número correcto en orden ascendente.`;
+  } else {
+    feedbackMatematico = `Casi: el número ${numero} es mayor que ${siguienteEsperado}. Busca primero el menor disponible (${siguienteEsperado}) con calma.`;
+  }
+  renderRetoDemo();
+}
+
+function reiniciarDemoBosque() {
+  cargarRetoDemo(retoActual);
+}
+
+/* ==================== CONSULTOR RÁPIDO IA (VERCEL /api/conexin + RESPALDO LOCAL) ==================== */
+function responderConBaseProyecto(pregunta) {
+  const q = pregunta.toLowerCase();
+
+  if (
+    q.includes('godot') ||
+    q.includes('tecnolog') ||
+    q.includes('quest') ||
+    q.includes('hand') ||
+    q.includes('sesi') ||
+    q.includes('360') ||
+    q.includes('c#') ||
+    q.includes('motor') ||
+    q.includes('duración') ||
+    q.includes('duracion')
+  ) {
+    return 'ConexIN está desarrollado en <strong>Godot 4.7 (C# &amp; .NET 8)</strong> con un entorno virtual en <strong>360°</strong> e interacción sin controles (<strong>Hand Tracking</strong>) en <strong>Meta Quest 3</strong>, en sesiones breves de <strong>15 a 20 minutos</strong>.';
+  }
+  if (q.includes('atención') || q.includes('atencion') || q.includes('inhibitorio') || q.includes('zorro') || q.includes('ardilla')) {
+    return 'En <strong>Atención y Control Inhibitorio</strong>, el niño o niña recorre un sendero del bosque y selecciona solo <strong>zorro</strong> y <strong>ardilla</strong>, evitando distractores. Se registran atención sostenida, inhibición de respuestas irrelevantes y precisión.';
+  }
+  if (q.includes('memoria')) {
+    return 'En <strong>Memoria a Corto Plazo</strong> se observan elementos del bosque (<strong>hongo, ardilla, pájaro, flor y sol</strong>) durante 5 segundos, hay una breve pausa y luego se recuperan visual y auditivamente sin apurar al participante.';
+  }
+  if (q.includes('ejecutiv') || q.includes('puente') || q.includes('cuerda') || q.includes('tabla') || q.includes('martillo')) {
+    return 'En <strong>Funciones Ejecutivas</strong> se evalúan planificación, organización, ejecución y flexibilidad ante cambios inesperados en la misión del puente, manipulando con Hand Tracking <strong>tabla, cuerda y martillo</strong>.';
+  }
+  if (q.includes('matemát') || q.includes('matemat') || q.includes('número') || q.includes('numero') || q.includes('figura') || q.includes('posición') || q.includes('posicion')) {
+    return 'El área de <strong>Razonamiento Lógico-Matemático</strong> incluye reconocimiento y orden de números (<strong>0 al 15</strong>), relaciones de posición desde la perspectiva del árbol (al lado, abajo, arriba, delante, detrás, lejos, cerca, izquierda y derecha) y figuras geométricas (<strong>círculo, triángulo, cuadrado y rectángulo</strong>).';
+  }
+  if (q.includes('lectoescritura') || q.includes('vocal') || q.includes('sílaba') || q.includes('silaba') || q.includes('fonema')) {
+    return 'En <strong>Lectoescritura</strong> se evalúan vocales (A, E, I, O, U) y consonantes (R, S, M, L, P), sonido inicial (D, E, F, G) y final (A, O), asociación fonema-grafema (M, S, P, T), orden de acontecimientos (semilla hasta el árbol) y segmentación silábica (mariposa, auto, martillo, sol, nube).';
+  }
+  if (q.includes('equipo') || q.includes('autor') || q.includes('alfa') || q.includes('delta') || q.includes('docente') || q.includes('alianza') || q.includes('collahuasi') || q.includes('pampa')) {
+    return 'Dirigido por <strong>Gabriela Figueroa Osorio</strong> junto a Psicopedagogía, Ingeniería en Informática (<strong>Grupo Alfa</strong> y <strong>Equipo Delta</strong>) y Docentes Asesores de Santo Tomás Iquique, en alianza con <strong>Fundación Collahuasi &amp; Centro Pampa</strong>.';
+  }
+  if (q.includes('comuna') || q.includes('etapa') || q.includes('rural') || q.includes('hospicio') || q.includes('pica') || q.includes('huara') || q.includes('pozo')) {
+    return 'ConexIN aborda brechas en comunas como <strong>Alto Hospicio, Pozo Almonte, Pica y Huara</strong> con niñeces de <strong>7 a 9 años</strong>, a través de <strong>6 etapas</strong>: articulación territorial, caracterización inicial, adaptación de EvalúVR, implementación y validación, mejora según resultados, y sistematización y transferencia.';
+  }
+
+  return '<strong>"Evaluar no es etiquetar, es comprender para apoyar."</strong> ConexIN aplica 12 pruebas en un bosque virtual 360° desarrollado en <strong>Godot 4.7 (C# &amp; .NET 8)</strong> con <strong>Hand Tracking</strong> en Meta Quest 3 (sesiones de 15 a 20 min) en alianza con <strong>Fundación Collahuasi &amp; Centro Pampa</strong>.';
+}
+
+async function consultarIAExterna(pregunta) {
+  try {
+    const res = await fetch('/api/conexin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pregunta })
+    });
+    if (!res.ok) throw new Error('Sin respuesta del servidor');
+    const data = await res.json();
+    return data.respuesta || responderConBaseProyecto(pregunta);
+  } catch {
+    return responderConBaseProyecto(pregunta);
+  }
+}
+
+function usarPromptRapido(texto) {
+  const input = document.getElementById('input-pregunta-ia');
+  const salida = document.getElementById('respuesta-ia-conexin');
+  if (!input || !salida) return;
+  input.value = texto;
+  salida.innerHTML = responderConBaseProyecto(texto);
+}
+
+/* ==================== MODAL DE IMÁGENES AMPLIADAS ==================== */
+function abrirImagenModal(src, titulo) {
+  const modal = document.getElementById('modal-imagen');
+  const imgEl = document.getElementById('modal-imagen-src');
+  const titleEl = document.getElementById('modal-imagen-titulo');
+  if (!modal || !imgEl || !titleEl) return;
+  imgEl.src = src;
+  imgEl.alt = titulo;
+  titleEl.textContent = titulo;
+  modal.classList.remove('hidden');
+}
+
+function cerrarImagenModal() {
+  const modal = document.getElementById('modal-imagen');
+  if (modal) modal.classList.add('hidden');
+}
+
+/* ==================== ATENUACIÓN Y DESENFOQUE PROGRESIVO DEL FONDO EN SCROLL ==================== */
+const reducedMotionMedia = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+let scrollFondoTicking = false;
+
+function actualizarFondoScroll() {
+  const overlay = document.getElementById('fondo-bosque-overlay');
+  if (!overlay) return;
+
+  if (document.body.classList.contains('high-contrast')) {
+    return;
+  }
+
+  const preferReduced =
+    (reducedMotionMedia && reducedMotionMedia.matches) ||
+    document.body.classList.contains('no-motion');
+
+  if (preferReduced) {
+    overlay.style.backgroundColor = 'rgba(251, 249, 245, 0.94)';
+    overlay.style.backdropFilter = 'blur(10px)';
+    overlay.style.webkitBackdropFilter = 'blur(10px)';
+    return;
+  }
+
+  const scrollY = window.scrollY || window.pageYOffset || 0;
+  const maxScroll = 900;
+  const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+  const opacity = 0.4 + progress * (0.94 - 0.4);
+  const blurPx = progress * 10;
+
+  overlay.style.backgroundColor = `rgba(251, 249, 245, ${opacity.toFixed(3)})`;
+  overlay.style.backdropFilter = `blur(${blurPx.toFixed(2)}px)`;
+  overlay.style.webkitBackdropFilter = `blur(${blurPx.toFixed(2)}px)`;
+}
+
+function onScrollFondo() {
+  if (!scrollFondoTicking) {
+    window.requestAnimationFrame(() => {
+      actualizarFondoScroll();
+      scrollFondoTicking = false;
+    });
+    scrollFondoTicking = true;
+  }
+}
+
+/* ==================== CONTROLES SENSORIALES NEURODIVERGENTES ==================== */
+let motionPaused = false;
+function toggleMotion() {
+  motionPaused = !motionPaused;
+  document.body.classList.toggle('no-motion', motionPaused);
+  const btn = document.getElementById('toggle-motion');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(motionPaused));
+    btn.style.backgroundColor = motionPaused ? '#D6942C' : '';
+    btn.style.color = motionPaused ? '#0B2017' : '';
+  }
+  actualizarFondoScroll();
+}
+
+let highContrast = false;
+function toggleContrast() {
+  highContrast = !highContrast;
+  document.body.classList.toggle('high-contrast', highContrast);
+  const btn = document.getElementById('toggle-contrast');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(highContrast));
+    btn.style.backgroundColor = highContrast ? '#FFFF00' : '';
+    btn.style.color = highContrast ? '#000000' : '';
+  }
+  actualizarFondoScroll();
+}
+
+let clearReading = false;
+function toggleReadingFont() {
+  clearReading = !clearReading;
+  document.body.classList.toggle('clear-reading', clearReading);
+  const btn = document.getElementById('toggle-font');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(clearReading));
+  btn.style.backgroundColor = clearReading ? '#D6942C' : '';
+  btn.style.color = clearReading ? '#0B2017' : '';
+}
+
+let fontScaleRem = 1.0;
+function changeFontSize(delta) {
+  fontScaleRem += delta * 0.1;
+  if (fontScaleRem < 0.8) fontScaleRem = 0.8;
+  if (fontScaleRem > 1.4) fontScaleRem = 1.4;
+  document.documentElement.style.setProperty('--font-scale', `${fontScaleRem}rem`);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') cerrarImagenModal();
+});
+
+window.addEventListener('scroll', onScrollFondo, { passive: true });
+if (reducedMotionMedia && typeof reducedMotionMedia.addEventListener === 'function') {
+  reducedMotionMedia.addEventListener('change', actualizarFondoScroll);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  actualizarFondoScroll();
+  selectComuna('alto-hospicio');
+  selectEtapa(1);
+  renderActivitiesList();
+  renderActivityDetail();
+  showComparison('territorial');
+  cargarRetoDemo('atencion');
+
+  const formIA = document.getElementById('form-ia-conexin');
+  if (formIA) {
+    formIA.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('input-pregunta-ia');
+      const salida = document.getElementById('respuesta-ia-conexin');
+      if (!input || !salida) return;
+      const texto = input.value.trim();
+      if (!texto) return;
+      salida.textContent = 'Consultando...';
+      salida.innerHTML = await consultarIAExterna(texto);
+    });
+  }
+});

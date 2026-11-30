@@ -1,0 +1,119 @@
+# Bitácora de Prompts y Cambios Técnicos — Proyecto ConexIN
+
+> **Cita oficial:** *"Evaluar no es etiquetar, es comprender para apoyar."*  
+> **Alianza:** Universidad Santo Tomás Sede Iquique · Fundación Collahuasi & Centro Pampa
+
+---
+
+## 1. Resumen de Prompts Aplicados
+
+1. **Auditoría y unificación de `ProyectoFeri/` con la raíz:**
+   - Se compararon `ProyectoFeri/index.html`, `ProyectoFeri/script.js`, `ProyectoFeri/styles.css` y `ProyectoFeri/api-conexin.php` contra `index.html` de la raíz y la carpeta `img/`.
+   - Se mantuvo `index.html` en la raíz junto con `img/` como sitio principal, integrando la lógica útil de `ProyectoFeri/` (Mini-Demo interactivo sin cronómetro y Consultor Rápido con IA) en el archivo unificado `script.js`.
+   - Se eliminó la carpeta duplicada `ProyectoFeri/` (incluyendo `api-conexin.php` y los assets duplicados) para dejar una estructura limpia orientada a despliegue en Vercel.
+
+2. **Adaptación del backend PHP a Vercel Serverless (`/api/conexin.js`):**
+   - Dado que Vercel no ejecuta PHP nativo, se migró la lógica de `ProyectoFeri/api-conexin.php` a una función serverless Node.js en `api/conexin.js` (expuesta en `/api/conexin`).
+   - Se reemplazó la clave API embebida por la variable de entorno `process.env.GEMINI_API_KEY` (y modelo configurable vía `process.env.GEMINI_MODEL`, por defecto `gemini-2.5-flash`).
+   - Se implementó escape seguro de HTML y respaldo automático (`responderLocal` en el servidor + `responderConBaseProyecto` en el cliente `script.js`) para responder siempre con la información oficial del proyecto si no hay clave configurada o falla la red.
+
+3. **Incorporación de portada `img/portada-conexin.jpg` en Hero (`#inicio`):**
+   - Se integró `img/portada-conexin.jpg` en la tarjeta principal de `#inicio`, reemplazando la referencia inexistente a `img/nino-vr.png`.
+   - Se mantuvieron los estilos de accesibilidad y ampliación modal (`abrirImagenModal`).
+
+4. **Actualización de especificaciones técnicas, cita, alianza y equipo oficial (`#equipo`):**
+   - Se actualizaron las especificaciones técnicas en Hero, Enfoque, Batería EvalúVR, Consultor IA y Footer: **Godot 4.7 (C# & .NET 8)**, **entorno virtual en 360°**, **interacción sin controles (Hand Tracking)** en **Meta Quest 3** y **sesiones de 15 a 20 minutos**.
+   - Se incorporó la cita oficial *"Evaluar no es etiquetar, es comprender para apoyar."* y la alianza con **Fundación Collahuasi & Centro Pampa**.
+   - Se reemplazó por completo la sección `#equipo` con la nómina oficial y roles exactos (Dirección del Proyecto, Líderes de Psicopedagogía, Grupo Alfa, Equipo Delta y Docentes Asesores).
+
+---
+
+## 2. Cambios Realizados en CSS y HTML
+
+### CSS (`index.html` `<style>`)
+- **Integración armónica de portada (`.hero-portada-frame` y `.hero-portada-img`):**
+  - Marco en tono crema calmo (`--calm-base: #FBF9F5`) dentro de la tarjeta bosque oscuro (`--forest-950: #0B2017`) con borde sutil verde salvia (`rgba(169, 222, 189, 0.35)`), bordes redondeados (`1rem` / `0.75rem`) y sombra suave.
+  - Uso de `width: 100%; height: auto; object-fit: contain;` para garantizar encuadre completo de `img/portada-conexin.jpg` sin recortes en escritorio y móviles.
+- **Accesibilidad sensorial mejorada:**
+  - Se extendió `:focus-visible` a `input` y `select` además de `a` y `button`.
+  - Se mejoraron las reglas de `body.high-contrast` (inspiradas en `ProyectoFeri/styles.css`) aplicando fondo sólido `#000000` en bloques estructurales y modal (`#modal-imagen`) para evitar superposiciones visuales al hacer scroll.
+  - Se conservaron `prefers-reduced-motion`, `.no-motion`, `.clear-reading` (`Atkinson Hyperlegible`) y la escala tipográfica dinámica (`--font-scale`).
+
+### HTML (`index.html`) y JavaScript (`script.js`)
+- **Hero (`#inicio`):** Inclusión de `img/portada-conexin.jpg` con `onclick="abrirImagenModal(...)"`, cita oficial destacada, tarjetas de especificaciones técnicas (Godot 4.7, Hand Tracking sin controles, sesiones de 15–20 min) y mención a la alianza Fundación Collahuasi & Centro Pampa.
+- **Mini-Demo (`#demo-bosque`):** Integrado desde `ProyectoFeri/` usando `img/vr-atencion.png` e `img/vr-lectoescritura.png`, sin cronómetro y con retroalimentación amable.
+- **Consultor Rápido ConexIN (`#asistente-ia`):** Conectado mediante `fetch('/api/conexin', { method: 'POST', ... })` con botones rápidos actualizados y respaldo local automático.
+- **Equipo (`#equipo`):** Reemplazo íntegro con Dirección del Proyecto (Gabriela Figueroa Osorio), Líderes de Psicopedagogía (Camila López Martínez, Yajaira Pedreros Quispe, Noemí Abarca Gaete), Grupo Alfa con sus 7 integrantes y roles exactos, Equipo Delta (Daniela Montecinos) y los 6 Docentes Asesores.
+
+---
+
+## 3. Adaptación para Despliegue en Vercel
+
+| Elemento anterior (`ProyectoFeri/`) | Adaptación para Vercel (Raíz) | Comportamiento |
+| --- | --- | --- |
+| `ProyectoFeri/api-conexin.php` | `api/conexin.js` (`POST /api/conexin`) | Función serverless Node.js (`module.exports = async function handler(req, res)`) usando `fetch` nativo. |
+| API key hardcodeada en PHP | `process.env.GEMINI_API_KEY` | Si la variable existe en Vercel, consulta Gemini; si no existe o falla, responde con `responderLocal(pregunta)`. |
+| `ProyectoFeri/index.html` + `ProyectoFeri/script.js` | `index.html` + `script.js` en raíz | Sitio estático principal servido desde raíz junto a `img/`. |
+| `ProyectoFeri/` (duplicados) | Eliminado | Repositorio unificado sin archivos PHP ni copias redundantes. |
+
+### Variables de entorno opcionales en Vercel
+- `GEMINI_API_KEY`: clave de Google AI Studio / Gemini API (opcional; sin ella funciona el respaldo local automático).
+- `GEMINI_MODEL`: modelo a utilizar (opcional; por defecto `gemini-2.5-flash`).
+
+---
+
+## 4. Rediseño Visual, Fondo Inmersivo y Componentes Interactivos
+
+### Prompt aplicado
+- Eliminación de la apariencia repetitiva de tarjetas blancas estáticas reemplazándolas por bloques editoriales y componentes interactivos dinámicos.
+- Incorporación del fondo inmersivo del bosque low-poly (`img/fondo-bosque.avif`) con efecto parallax suave y velos translúcidos de alto contraste.
+- Preservación íntegra de textos oficiales, nómina de integrantes, modal de imágenes (`abrirImagenModal`) y controles de accesibilidad sensorial.
+
+### Cambios en CSS (`index.html`)
+- **Fondo Parallax Inmersivo (`.bosque-parallax-bg`):** Aplica `img/fondo-bosque.avif` con `background-attachment: fixed` (`bg-fixed bg-cover bg-center`) en las secciones principales (`#inicio`, `#proyecto`, `#territorio`, `#demo-bosque`, `#bateria`, `#prototipo-real`, `#asistente-ia`, `#equipo`). En `prefers-reduced-motion: reduce` y `body.no-motion` cambia automáticamente a `background-attachment: scroll`.
+- **Velos translúcidos WCAG AA/AAA (`.velo-calido` y `.velo-bosque`):** Alternancia de velo cálido (`rgba(251, 249, 245, 0.88)` / `bg-calm-base/[0.88]`) y velo verde bosque (`rgba(11, 32, 23, 0.85)` / `bg-forest-950/[0.85]`) con `backdrop-filter: blur(10px)` para mantener legibilidad sobre la ilustración del bosque.
+- **Soporte de Modo Alto Contraste (`body.high-contrast`):** Oculta la imagen de fondo (`background-image: none !important`), elimina el `backdrop-filter` de los velos y fuerza fondo negro puro (`#000000`) con texto blanco y bordes/controles amarillos (`#FFFF00`).
+
+### Cambios en HTML y JavaScript (`index.html` y `script.js`)
+- **Hero y Propósito Territorial (`#inicio`, `#proyecto`):** Se reemplazaron las cuadrículas de tarjetas pequeñas por una franja editorial horizontal de especificaciones técnicas en `#inicio` y un bloque editorial asimétrico en `#proyecto` junto a la comparativa interactiva.
+- **Selector Territorial Interactivo — Ruta de Tarapacá (`#territorio`):** Se sustituyeron las 4 tarjetas fijas de comunas por una barra de estaciones interactiva (`COMUNAS_TARAPACA`, `selectComuna`, `renderComunaPanel`) para **Alto Hospicio, Pozo Almonte, Pica y Tamarugal, y Huara**, desplegando en `#panel-ruta-tarapaca` su institución socia, contexto rural, foco territorial y cobertura oficial (`10 participantes`, `2 profesionales`, `1 cargo directivo`).
+- **Stepper / Línea de Tiempo Interactiva (`#territorio`):** Se transformaron las 6 cajas estáticas de etapas en un Stepper interactivo paso a paso (`ETAPAS_MODELO`, `selectEtapa`, `stepEtapa`, `renderStepperEtapas`) con selección directa del `1` al `6` y botones `← Anterior` / `Siguiente →` en `#panel-etapa-actual`.
+- **Mini-Demo VR de 3 Áreas (`#demo-bosque`):** Se elevó su protagonismo visual y funcional permitiendo probar ejercicios rápidos interactivos con retroalimentación inmediata en pantalla para las 3 áreas de la batería:
+  1. **Cognitiva:** Atención e Inhibición (`🦊 Zorro` y `🐿️ Ardilla` vs. distractores, con `img/vr-atencion.png`).
+  2. **Lectoescritura:** Segmentación silábica de *"mariposa"* en piedras del río (`img/vr-lectoescritura.png`).
+  3. **Lógico-Matemático:** Orden numérico ascendente en el rango `0 al 15` (`3 → 6 → 9 → 12`, `clicNumeroDemo`, con `img/vr-matematico.png`).
+
+---
+
+## 5. Ajuste de Contraste en Pestañas y Nitidez del Fondo
+
+- **Pestañas de comparativa (`#proyecto`):** En [index.html](index.html) y en `showComparison` de [script.js](script.js), se actualizaron los botones inactivos a `bg-white/10 hover:bg-white/20 text-forest-100 hover:text-white` (y pestaña activa `bg-ambercalm-400 text-forest-950`) para asegurar contraste inmediato sin interacción previa.
+- **Nitidez sobre `img/fondo-bosque.avif`:** Se redujo la opacidad de `.velo-bosque` a `0.65` (`bg-forest-950/[0.65]` sin `backdrop-blur`) y de `.velo-calido` a `0.72` (`bg-calm-base/[0.72]` con `backdrop-blur-[2px]`), destacando el paisaje low-poly sin afectar la legibilidad ni el modo **Alto Contraste**.
+
+---
+
+## 6. Atenuación y Desenfoque Progresivo en Scroll (UX Neuroinclusiva)
+
+- **Capa fija independiente en [index.html](index.html):** Se añadió `#fondo-bosque-capa` (`fixed inset-0 -z-10 pointer-events-none bg-cover bg-center` con `img/fondo-bosque.avif`) y `#fondo-bosque-overlay` (`fixed inset-0 -z-10 pointer-events-none`), retirando el fondo duplicado de las secciones claras para que la transición sea continua en toda la página. En `#inicio`, el bloque editorial de texto cuenta con un respaldo translúcido (`bg-calm-base/75`) para asegurar lectura nítida sobre los árboles.
+- **Control por scroll optimizado con `requestAnimationFrame` en [script.js](script.js):** `actualizarFondoScroll()` y `onScrollFondo()` interpolan el progreso de `window.scrollY` entre `0px` y `900px`:
+  - En `scrollY = 0`: velo cálido `#FBF9F5` en opacidad `0.40` y `blur(0px)` para mostrar el bosque low-poly nítido en la portada.
+  - Al avanzar hasta `900px`: la opacidad aumenta progresivamente a `0.94` y el desenfoque a `blur(10px)`, creando una superficie descansada para la lectura profunda de EvalúVR y el equipo.
+- **Respeto a los controles sensoriales:**
+  - Con **Pausar Movimiento** (`body.no-motion`) o `prefers-reduced-motion: reduce`, se desactivan las transiciones y el fondo queda fijo en su estado calmo/tenue (`0.94` y `blur(10px)`).
+  - Con **Alto Contraste** (`body.high-contrast`), tanto `#fondo-bosque-capa` como `#fondo-bosque-overlay` se ocultan por completo (`display: none !important`) manteniendo fondo negro puro con texto blanco/amarillo.
+
+---
+
+## 7. Pulido Final de UI, Alineación y Limpieza Vectorial
+
+- **Insignia superior del Hero (`#inicio`):** Se reemplazó el emoji `🏆` por un punto indicador sólido (`w-2 h-2 rounded-full bg-ambercalm-500 shrink-0`) dentro de un contenedor en línea horizontal (`inline-flex items-center gap-2.5`).
+- **Píldora institucional del Header (`<header>`):** Se añadió `whitespace-nowrap shrink-0` y se simplificó la etiqueta a `Santo Tomás · Sede Iquique` para evitar saltos de línea y liberar espacio en la barra de navegación.
+- **Banner de Dirección del Proyecto (`#equipo`):** Se ajustó el layout de la tarjeta oscura de Gabriela Figueroa Osorio (`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4`) y su insignia derecha (`px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-left sm:text-right shrink-0`).
+- **Íconos SVG minimalistas en `#equipo`:** Se sustituyeron todos los emojis (`🌟`, `🧩`, `🌐`, `💻`, `🎓`) por íconos vectoriales SVG limpios (`stroke-width="2"`) en armonía con `text-forest-900` y `text-ambercalm-600`.
+
+---
+
+## 8. Espaciado del Header y Ergonomía del Mini-Demo
+
+- **Navegación en una sola línea (`<header>`):** Se aplicó `whitespace-nowrap` a los enlaces de `<nav>`, se amplió el espaciado horizontal (`gap-6 xl:gap-8`) y se simplificaron las etiquetas a *Propósito*, *Territorio*, *Batería VR*, *Mini-Demo*, *Láminas*, *Consultor IA* y *Equipo*. El subtítulo bajo `ConexIN` pasó a `whitespace-nowrap text-[11px]` para evitar saltos de línea.
+- **Reubicación de `Reiniciar reto` en `#demo-bosque`:** Se eliminó el botón de la cabecera oscura externa y se integró mediante `renderDemoFeedbackBar()` en [script.js](script.js) dentro de la tarjeta blanca interactiva de cada ejercicio, alineado a la derecha junto al mensaje de retroalimentación.

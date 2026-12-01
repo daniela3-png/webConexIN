@@ -60,9 +60,14 @@
     <style>
         :root {
             --doc-line-height: 1.75;
+            --text-scale: 1;
             --forest-950: #0B2017;
             --calm-base: #FBF9F5;
             --amber-500: #D6942C;
+        }
+
+        html {
+            font-size: 16px;
         }
 
         html,
@@ -74,7 +79,64 @@
             background-color: var(--calm-base);
             color: #18241D;
             font-family: 'Lexend', sans-serif;
+            font-size: calc(1rem * var(--text-scale));
             line-height: var(--doc-line-height);
+        }
+
+        /* Escala tipográfica real (--text-scale: 0.9 a 1.3) sin CSS zoom ni deformación de cajas, íconos o imágenes */
+        html body h1,
+        html body h2,
+        html body h3,
+        html body h4 {
+            line-height: calc(1.22 + max(0, var(--text-scale) - 1) * 0.25);
+        }
+        html body p,
+        html body li,
+        html body dt,
+        html body dd,
+        html body blockquote,
+        html body figcaption {
+            line-height: var(--doc-line-height);
+        }
+        html body :is(main, header nav, footer, #modal-imagen) .text-\[10px\] { font-size: calc(10px * var(--text-scale)); }
+        html body :is(main, header nav, footer, #modal-imagen) .text-\[11px\] { font-size: calc(11px * var(--text-scale)); }
+        html body :is(main, header nav, footer, #modal-imagen) .text-xs { font-size: calc(0.75rem * var(--text-scale)); }
+        html body :is(main, header nav, footer, #modal-imagen) .text-sm { font-size: calc(0.875rem * var(--text-scale)); }
+        html body :is(main, header nav, footer, #modal-imagen) .text-base { font-size: calc(1rem * var(--text-scale)); }
+        html body :is(main, header nav, footer, #modal-imagen) .text-lg { font-size: calc(1.125rem * var(--text-scale)); }
+        html body :is(main, header nav, footer, #modal-imagen) .text-xl { font-size: calc(1.25rem * var(--text-scale)); }
+        html body :is(main, header nav, footer, #modal-imagen) .text-2xl { font-size: calc(1.5rem * var(--text-scale)); }
+        html body :is(main, header nav, footer, #modal-imagen) .text-3xl { font-size: calc(1.875rem * var(--text-scale)); }
+        html body :is(main, header nav, footer, #modal-imagen) .text-4xl { font-size: calc(2.25rem * var(--text-scale)); }
+        @media (min-width: 640px) {
+            html body :is(main, header nav, footer, #modal-imagen) .sm\:text-sm { font-size: calc(0.875rem * var(--text-scale)); }
+            html body :is(main, header nav, footer, #modal-imagen) .sm\:text-base { font-size: calc(1rem * var(--text-scale)); }
+            html body :is(main, header nav, footer, #modal-imagen) .sm\:text-lg { font-size: calc(1.125rem * var(--text-scale)); }
+            html body :is(main, header nav, footer, #modal-imagen) .sm\:text-2xl { font-size: calc(1.5rem * var(--text-scale)); }
+            html body :is(main, header nav, footer, #modal-imagen) .sm\:text-3xl { font-size: calc(1.875rem * var(--text-scale)); }
+            html body :is(main, header nav, footer, #modal-imagen) .sm\:text-4xl { font-size: calc(2.25rem * var(--text-scale)); }
+            html body :is(main, header nav, footer, #modal-imagen) .sm\:text-5xl { font-size: calc(3rem * var(--text-scale)); }
+        }
+
+        /* ScrollSpy en header escritorio y barra móvil */
+        #desktop-nav a.nav-link-active {
+            color: #164C35;
+            position: relative;
+        }
+        #desktop-nav a.nav-link-active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0.15rem;
+            height: 2.5px;
+            border-radius: 9999px;
+            background-color: var(--amber-500);
+        }
+        #mobile-bottom-nav a.mobile-nav-active {
+            background-color: rgba(214, 148, 44, 0.22);
+            color: #EAB252;
+            box-shadow: inset 0 0 0 1px rgba(234, 178, 82, 0.45);
         }
 
         .skip-link {
@@ -110,7 +172,7 @@
         }
 
         #fondo-bosque-overlay {
-            background-color: rgba(251, 249, 245, 0.40);
+            background-color: rgba(251, 249, 245, 0.25);
             backdrop-filter: blur(0px);
             -webkit-backdrop-filter: blur(0px);
             transition: background-color 0.12s linear, backdrop-filter 0.12s linear;
@@ -229,7 +291,7 @@
         .coverflow-stage {
             position: relative;
             width: 100%;
-            min-height: 440px;
+            min-height: 460px;
             perspective: 1200px;
             overflow: hidden;
             touch-action: pan-y;
@@ -237,7 +299,7 @@
 
         @media (min-width: 640px) {
             .coverflow-stage {
-                min-height: 510px;
+                min-height: 500px;
             }
         }
 
@@ -245,7 +307,8 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: min(88%, 540px);
+            width: min(100%, 24rem);
+            border-radius: 1.5rem;
             overflow: hidden;
             isolation: isolate;
             backface-visibility: hidden;
@@ -256,6 +319,21 @@
                 box-shadow 0.45s ease,
                 border-color 0.35s ease;
             will-change: transform, opacity;
+        }
+
+        @media (min-width: 768px) {
+            .coverflow-stage {
+                overflow: visible;
+            }
+            .coverflow-card {
+                width: min(56%, 480px);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .coverflow-card {
+                width: min(58%, 500px);
+            }
         }
 
         .coverflow-card[data-pos="0"] {
@@ -276,18 +354,19 @@
                 0 0 28px rgba(169, 222, 189, 0.25);
         }
 
+        /* En móvil (< 768px) ocultamos las tarjetas laterales para que la activa sea 100% legible sin recortes */
         .coverflow-card[data-pos="1"] {
             z-index: 20;
-            opacity: 0.65;
-            transform: translate3d(-50%, -50%, 0) translateX(28%) scale(0.86) rotateY(-8deg);
-            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(-50%, -50%, 0) translateX(108%) scale(0.92);
         }
 
         .coverflow-card[data-pos="-1"] {
             z-index: 20;
-            opacity: 0.65;
-            transform: translate3d(-50%, -50%, 0) translateX(-28%) scale(0.86) rotateY(8deg);
-            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(-50%, -50%, 0) translateX(-108%) scale(0.92);
         }
 
         .coverflow-card[data-pos="2"],
@@ -301,12 +380,12 @@
         }
 
         .coverflow-stage-compact {
-            min-height: 270px;
+            min-height: 290px;
         }
 
         @media (min-width: 640px) {
             .coverflow-stage-compact {
-                min-height: 300px;
+                min-height: 310px;
             }
         }
 
@@ -340,34 +419,38 @@
             animation: metricSoftBreath 4s ease-in-out infinite;
         }
 
-        @media (min-width: 640px) {
+        @media (min-width: 768px) {
             .coverflow-card[data-pos="1"] {
                 opacity: 0.78;
-                transform: translate3d(-50%, -50%, 0) translateX(52%) scale(0.88) rotateY(-12deg);
+                pointer-events: auto;
+                cursor: pointer;
+                transform: translate3d(-50%, -50%, 0) translateX(45%) scale(0.86) rotateY(-12deg);
             }
             .coverflow-card[data-pos="-1"] {
                 opacity: 0.78;
-                transform: translate3d(-50%, -50%, 0) translateX(-52%) scale(0.88) rotateY(12deg);
+                pointer-events: auto;
+                cursor: pointer;
+                transform: translate3d(-50%, -50%, 0) translateX(-45%) scale(0.86) rotateY(12deg);
             }
             .coverflow-card[data-pos="1"]:hover {
                 opacity: 0.94;
-                transform: translate3d(-50%, calc(-50% - 6px), 0) translateX(50%) scale(0.90) rotateY(-9deg);
+                transform: translate3d(-50%, calc(-50% - 6px), 0) translateX(44%) scale(0.88) rotateY(-9deg);
             }
             .coverflow-card[data-pos="-1"]:hover {
                 opacity: 0.94;
-                transform: translate3d(-50%, calc(-50% - 6px), 0) translateX(-50%) scale(0.90) rotateY(9deg);
+                transform: translate3d(-50%, calc(-50% - 6px), 0) translateX(-44%) scale(0.88) rotateY(9deg);
             }
             .coverflow-card[data-pos="2"] {
-                opacity: 0.34;
+                opacity: 0.42;
                 pointer-events: auto;
                 cursor: pointer;
-                transform: translate3d(-50%, -50%, 0) translateX(84%) scale(0.75) rotateY(-18deg);
+                transform: translate3d(-50%, -50%, 0) translateX(66%) scale(0.74) rotateY(-18deg);
             }
             .coverflow-card[data-pos="-2"] {
-                opacity: 0.34;
+                opacity: 0.42;
                 pointer-events: auto;
                 cursor: pointer;
-                transform: translate3d(-50%, -50%, 0) translateX(-84%) scale(0.75) rotateY(18deg);
+                transform: translate3d(-50%, -50%, 0) translateX(-66%) scale(0.74) rotateY(18deg);
             }
         }
 
@@ -388,6 +471,18 @@
             will-change: transform, opacity;
         }
 
+        /* Transición segura y 100% visible al entrar en pantalla (sin clip-path ni animation-timeline) */
+        .scroll-card-reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body:not(.no-motion) .scroll-card-reveal.is-hidden {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, ::before, ::after {
                 animation: none !important;
@@ -396,6 +491,11 @@
                 transition: none !important;
                 transition-duration: 0.01ms !important;
                 scroll-behavior: auto !important;
+            }
+            .scroll-card-reveal,
+            body:not(.no-motion) .scroll-card-reveal.is-hidden {
+                opacity: 1 !important;
+                transform: none !important;
             }
             #fondo-bosque-overlay {
                 background-color: rgba(251, 249, 245, 0.94) !important;
@@ -412,6 +512,11 @@
         body.no-motion *::after {
             animation: none !important;
             transition: none !important;
+        }
+        body.no-motion .scroll-card-reveal,
+        body.no-motion .scroll-card-reveal.is-hidden {
+            opacity: 1 !important;
+            transform: none !important;
         }
         body.no-motion #fondo-bosque-overlay {
             background-color: rgba(251, 249, 245, 0.94) !important;
@@ -439,25 +544,25 @@
     <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
     <!-- ==================== BARRA DE CONTROL SENSORIAL RÁPIDO ==================== -->
-    <aside aria-label="Controles de accesibilidad sensorial" class="bg-forest-950 text-forest-100 text-xs py-2.5 px-3 sm:px-4 border-b border-forest-900/60 relative z-50">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div class="flex items-center gap-2 min-w-0">
+    <aside aria-label="Controles de accesibilidad sensorial" class="bg-forest-950 text-forest-100 text-xs py-2 px-3 sm:px-4 border-b border-forest-900/60 relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center md:justify-between gap-2">
+            <div class="flex items-center justify-center md:justify-start gap-2 min-w-0 w-full md:w-auto text-center md:text-left">
                 <span class="inline-block w-2.5 h-2.5 rounded-full bg-forest-600 shrink-0" aria-hidden="true"></span>
                 <span class="font-semibold text-slate-200 truncate">Modo Sensorial Neurodivergente</span>
-                <span class="text-forest-200 text-[11px] hidden md:inline">· Diseño universal para baja sobrecarga cognitiva</span>
+                <span class="text-forest-200 text-[11px] hidden lg:inline">· Diseño universal para baja sobrecarga cognitiva</span>
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap">
-                <button type="button" id="toggle-motion" onclick="toggleMotion()" class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg bg-forest-900 hover:bg-forest-800 text-white font-medium flex items-center gap-1.5 transition-colors" aria-pressed="false">
+            <div class="flex items-center justify-center md:justify-end gap-1.5 sm:gap-2 flex-wrap w-full md:w-auto">
+                <button type="button" id="toggle-motion" onclick="toggleMotion()" class="min-h-[38px] sm:min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg bg-forest-900 hover:bg-forest-800 text-white font-medium text-[11px] sm:text-xs flex items-center gap-1.5 transition-colors whitespace-nowrap" aria-pressed="false">
                     <span>Pausar Movimiento</span>
                 </button>
-                <button type="button" id="toggle-font" onclick="toggleReadingFont()" class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg bg-forest-900 hover:bg-forest-800 text-white font-medium flex items-center gap-1.5 transition-colors" aria-pressed="false">
+                <button type="button" id="toggle-font" onclick="toggleReadingFont()" class="min-h-[38px] sm:min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg bg-forest-900 hover:bg-forest-800 text-white font-medium text-[11px] sm:text-xs flex items-center gap-1.5 transition-colors whitespace-nowrap" aria-pressed="false">
                     <span>Lectura Clara</span>
                 </button>
-                <div class="flex items-center gap-1.5 pl-2 border-l border-forest-800">
-                    <button type="button" onclick="changeFontSize(-1)" class="min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-[34px] rounded-lg bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs flex items-center justify-center" aria-label="Disminuir tamaño de texto">A-</button>
+                <div class="flex items-center gap-1 pl-1.5 sm:pl-2 border-l border-forest-800 shrink-0">
+                    <button type="button" onclick="changeFontSize(-1)" class="min-h-[38px] min-w-[38px] sm:min-h-[34px] sm:min-w-[34px] rounded-lg bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs flex items-center justify-center" aria-label="Disminuir tamaño de texto">A-</button>
                     <span id="font-scale-value" class="text-[11px] font-bold text-forest-200 px-1 tabular-nums" aria-live="polite">100%</span>
-                    <button type="button" onclick="changeFontSize(1)" class="min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-[34px] rounded-lg bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs flex items-center justify-center" aria-label="Aumentar tamaño de texto">A+</button>
+                    <button type="button" onclick="changeFontSize(1)" class="min-h-[38px] min-w-[38px] sm:min-h-[34px] sm:min-w-[34px] rounded-lg bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs flex items-center justify-center" aria-label="Aumentar tamaño de texto">A+</button>
                 </div>
             </div>
         </div>
@@ -480,7 +585,7 @@
                     </div>
                 </a>
 
-                <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-bold text-calm-darkText">
+                <nav id="desktop-nav" aria-label="Navegación principal" class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-bold text-calm-darkText">
                     <a href="#proyecto" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Propósito</a>
                     <a href="#territorio" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Territorio</a>
                     <a href="#bateria" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Batería VR</a>
@@ -500,11 +605,11 @@
 
     <main id="contenido-principal">
         <!-- ==================== HERO SECTION (SOBRE BOSQUE LOW-POLY NÍTIDO AL INICIO) ==================== -->
-        <section id="inicio" class="relative overflow-hidden border-b border-calm-border/70 py-12 sm:py-20 lg:py-24">
+        <section id="inicio" class="relative overflow-hidden border-b border-calm-border/70 py-6 sm:py-16 lg:py-24">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
 
-                    <div class="lg:col-span-7 space-y-5 sm:space-y-6 bg-calm-base/80 backdrop-blur-[2px] rounded-3xl p-5 sm:p-8 border border-calm-border/80 shadow-soft">
+                    <div class="lg:col-span-7 space-y-4 sm:space-y-6 bg-calm-base/80 backdrop-blur-[2px] rounded-3xl p-4 sm:p-8 border border-calm-border/80 shadow-soft">
                         <div class="inline-flex items-center gap-2.5 bg-ambercalm-400/20 border border-ambercalm-500/45 text-forest-950 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold max-w-full">
                             <span class="w-2 h-2 rounded-full bg-ambercalm-500 shrink-0" aria-hidden="true"></span>
                             <span class="leading-snug">Top 16 Nacional Innovación Social · Santo Tomás / Alianza Fundación Collahuasi &amp; Centro Pampa</span>
@@ -632,7 +737,7 @@
         <section id="proyecto" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 pb-10 border-b border-white/15">
-                    <div class="lg:col-span-7 space-y-3">
+                    <div class="lg:col-span-7 space-y-3 scroll-card-reveal">
                         <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block">
                             Doble Impacto: Equidad Rural + Innovación VR
                         </span>
@@ -644,7 +749,7 @@
                         </p>
                     </div>
 
-                    <div class="lg:col-span-5 space-y-4 border-l-0 lg:border-l border-white/15 lg:pl-8 text-sm text-forest-100">
+                    <div class="lg:col-span-5 space-y-4 border-l-0 lg:border-l border-white/15 lg:pl-8 text-sm text-forest-100 scroll-card-reveal">
                         <p class="font-bold text-ambercalm-400 italic text-base">
                             “Evaluar no es etiquetar, es comprender para apoyar.”
                         </p>
@@ -668,7 +773,7 @@
                         </button>
                     </div>
 
-                    <div id="panel-comparativa" role="tabpanel" aria-live="polite" class="fichero-panel bg-calm-base text-calm-darkText rounded-3xl sm:rounded-tl-none p-5 sm:p-8 lg:p-10 border border-calm-border"></div>
+                    <div id="panel-comparativa" role="tabpanel" aria-live="polite" class="fichero-panel bg-calm-base text-calm-darkText rounded-3xl sm:rounded-tl-none p-5 sm:p-8 lg:p-10 border border-calm-border min-h-[540px] lg:h-[420px] flex flex-col justify-center scroll-card-reveal"></div>
                 </div>
             </div>
         </section>
@@ -730,11 +835,11 @@
                     </div>
 
                     <!-- Panel editorial limpio de la comuna seleccionada -->
-                    <div id="panel-ruta-tarapaca" role="tabpanel" aria-live="polite" class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-8 lg:p-9 border border-calm-border shadow-card"></div>
+                    <div id="panel-ruta-tarapaca" role="tabpanel" aria-live="polite" class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-8 lg:p-9 border border-calm-border shadow-card min-h-[450px] lg:h-[360px] flex flex-col justify-between scroll-card-reveal"></div>
                 </div>
 
                 <!-- Bloque 2: Fichero Apilado de 6 Etapas del Modelo Territorial -->
-                <div class="pt-6 border-t border-forest-900/15">
+                <div id="etapas" class="pt-6 border-t border-forest-900/15">
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                         <div>
                             <span class="text-xs font-extrabold uppercase tracking-wider text-forest-800 bg-forest-100 px-3 py-1 rounded-full inline-block mb-2">
@@ -777,7 +882,7 @@
                             </button>
                         </div>
 
-                        <div id="panel-etapa-actual" aria-live="polite" class="fichero-panel bg-white/95 backdrop-blur-md rounded-3xl sm:rounded-tl-none p-5 sm:p-8 border border-calm-border"></div>
+                        <div id="panel-etapa-actual" aria-live="polite" class="fichero-panel bg-white/95 backdrop-blur-md rounded-3xl sm:rounded-tl-none p-5 sm:p-8 border border-calm-border min-h-[250px] lg:min-h-[225px] flex flex-col justify-between scroll-card-reveal"></div>
                     </div>
                 </div>
 
@@ -787,7 +892,7 @@
         <!-- ==================== MINI-DEMO VR INTERACTIVO DE 3 ÁREAS (PROTAGONISMO) ==================== -->
         <section id="demo-bosque" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-2xl mb-8">
+                <div class="max-w-2xl mb-8 scroll-card-reveal">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block mb-3">
                         Experiencia Interactiva · 3 Áreas · Sin Cronómetro
                     </span>
@@ -832,7 +937,7 @@
                     </button>
                 </div>
 
-                <div id="contenedor-reto-demo" role="tabpanel" aria-live="polite" class="rounded-3xl bg-calm-base/95 text-calm-darkText border border-calm-border p-5 sm:p-8 shadow-card"></div>
+                <div id="contenedor-reto-demo" role="tabpanel" aria-live="polite" class="rounded-3xl bg-calm-base/95 text-calm-darkText border border-calm-border p-5 sm:p-8 shadow-card min-h-[520px] lg:h-[430px] flex flex-col justify-center scroll-card-reveal"></div>
             </div>
         </section>
 
@@ -866,12 +971,12 @@
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-                        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+                        <div class="lg:col-span-5 lg:min-h-[780px] h-auto flex flex-col justify-between gap-4">
                             <div class="space-y-2.5" id="lista-actividades" role="tablist" aria-label="Lista de actividades de la batería"></div>
 
                             <!-- Módulo Interactivo de Métricas Sensoriales VR (equilibra altura de columna) -->
-                            <div class="bg-white/5 border border-white/15 rounded-2xl p-5 space-y-4">
-                                <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+                            <div class="bg-white/5 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3 shrink-0">
+                                <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
                                     <div>
                                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-ambercalm-400 block">Calibración Clínica</span>
                                         <h3 class="text-sm font-extrabold text-white">Métricas Sensoriales VR</h3>
@@ -879,9 +984,9 @@
                                     <span class="w-2.5 h-2.5 rounded-full bg-forest-600 ruta-node-active shrink-0" aria-hidden="true"></span>
                                 </div>
 
-                                <div class="space-y-3">
-                                    <button type="button" id="metric-btn-sesion" onclick="selectMetricaVR('sesion')" class="w-full text-left p-3 rounded-xl bg-white/10 border border-ambercalm-400/50 transition-all">
-                                        <div class="flex items-center justify-between text-xs mb-1.5">
+                                <div class="space-y-2">
+                                    <button type="button" id="metric-btn-sesion" onclick="selectMetricaVR('sesion')" class="w-full text-left p-2.5 rounded-xl bg-white/10 border border-ambercalm-400/50 transition-all scroll-card-reveal">
+                                        <div class="flex items-center justify-between text-xs mb-1">
                                             <span class="font-bold text-forest-100">Sesión</span>
                                             <span class="font-extrabold text-ambercalm-400">15–20 min</span>
                                         </div>
@@ -890,8 +995,8 @@
                                         </div>
                                     </button>
 
-                                    <button type="button" id="metric-btn-control" onclick="selectMetricaVR('control')" class="w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
-                                        <div class="flex items-center justify-between text-xs mb-1.5">
+                                    <button type="button" id="metric-btn-control" onclick="selectMetricaVR('control')" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all scroll-card-reveal">
+                                        <div class="flex items-center justify-between text-xs mb-1">
                                             <span class="font-bold text-forest-100">Control</span>
                                             <span class="font-extrabold text-forest-200">Hand Tracking 360°</span>
                                         </div>
@@ -900,8 +1005,8 @@
                                         </div>
                                     </button>
 
-                                    <button type="button" id="metric-btn-motor" onclick="selectMetricaVR('motor')" class="w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
-                                        <div class="flex items-center justify-between text-xs mb-1.5">
+                                    <button type="button" id="metric-btn-motor" onclick="selectMetricaVR('motor')" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all scroll-card-reveal">
+                                        <div class="flex items-center justify-between text-xs mb-1">
                                             <span class="font-bold text-forest-100">Motor</span>
                                             <span class="font-extrabold text-white">Godot 4.7 (C# · .NET 8)</span>
                                         </div>
@@ -911,12 +1016,12 @@
                                     </button>
                                 </div>
 
-                                <p id="metrica-vr-detalle" aria-live="polite" class="text-xs text-forest-100 bg-forest-900/70 border border-white/10 rounded-xl px-3.5 py-2.5 leading-relaxed">
+                                <p id="metrica-vr-detalle" aria-live="polite" class="text-xs text-forest-100 bg-forest-900/70 border border-white/10 rounded-xl px-3 py-2 leading-snug">
                                     Sesiones breves de 15 a 20 minutos sin cronómetro punitivo para prevenir fatiga cognitiva y sobrecarga sensorial.
                                 </p>
                             </div>
                         </div>
-                        <div class="lg:col-span-7 bg-calm-base text-calm-darkText rounded-3xl p-5 sm:p-8 shadow-card border border-calm-border h-full" id="detalle-actividad" role="tabpanel" aria-live="polite"></div>
+                        <div class="lg:col-span-7 bg-calm-base text-calm-darkText rounded-3xl p-5 sm:p-7 pb-6 shadow-card border border-calm-border min-h-[580px] lg:min-h-[780px] h-auto flex flex-col justify-between" id="detalle-actividad" role="tabpanel" aria-live="polite"></div>
                     </div>
                 </div>
 
@@ -924,9 +1029,9 @@
         </section>
 
         <!-- ==================== GALERÍA REAL DE DISEÑO DEL ENTORNO VR (CARRUSEL COVERFLOW 3D) ==================== -->
-        <section id="prototipo-real" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40 overflow-hidden">
+        <section id="prototipo-real" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40 overflow-x-clip">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl mx-auto text-center mb-10">
+                <div class="max-w-3xl mx-auto text-center mb-10 scroll-card-reveal">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block mb-3">
                         Prototipado Visual del Bosque Virtual 360°
                     </span>
@@ -939,7 +1044,7 @@
                 </div>
 
                 <!-- Carrusel Coverflow / Fichero en Profundidad -->
-                <div id="coverflow-deck" class="coverflow-stage" role="region" aria-roledescription="carrusel" aria-label="Láminas de diseño del bosque virtual 360°"></div>
+                <div id="coverflow-deck" class="coverflow-stage min-h-[460px] sm:min-h-[500px]" role="region" aria-roledescription="carrusel" aria-label="Láminas de diseño del bosque virtual 360°"></div>
 
                 <!-- Barra inferior en una sola fila horizontal centrada (sin contador) -->
                 <div class="mt-6 flex flex-wrap items-center justify-center gap-2 lg:flex-nowrap">
@@ -968,8 +1073,8 @@
 
         <!-- ==================== CONSULTOR RÁPIDO CONEXIN (COMPATIBLE VERCEL /api/conexin) ==================== -->
         <section id="asistente-ia" class="border-b border-calm-border py-16 sm:py-20">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-8 lg:p-10 border border-calm-border shadow-card">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-full max-w-4xl mx-auto bg-white/90 backdrop-blur-md rounded-3xl overflow-hidden p-5 sm:p-8 lg:p-10 border border-calm-border shadow-card scroll-card-reveal">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                         <div>
                             <span class="text-xs font-extrabold uppercase tracking-wider text-forest-700 bg-forest-100 px-3 py-1 rounded-full inline-block mb-2">
@@ -1043,7 +1148,7 @@
                 </div>
 
                 <!-- Dirección del Proyecto -->
-                <div class="max-w-4xl mx-auto bg-forest-950/95 text-white rounded-3xl p-5 sm:p-8 shadow-card border border-forest-800 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="max-w-4xl mx-auto bg-forest-950/95 text-white rounded-3xl p-5 sm:p-8 shadow-card border border-forest-800 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 scroll-card-reveal">
                     <div class="flex items-center gap-4">
                         <div class="w-14 h-14 rounded-2xl bg-ambercalm-500 text-forest-950 flex items-center justify-center shrink-0">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1066,7 +1171,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
 
                     <!-- Columna 1: Líderes del Equipo de Psicopedagogía -->
-                    <div class="h-full bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-calm-border shadow-soft flex flex-col justify-between">
+                    <div class="h-full bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-calm-border shadow-soft flex flex-col justify-between scroll-card-reveal">
                         <div>
                             <div class="w-12 h-12 rounded-2xl bg-forest-100 text-forest-900 flex items-center justify-center mb-4">
                                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1100,7 +1205,7 @@
                     </div>
 
                     <!-- Columna 2: Grupo Alfa (Ingeniería en Informática) -->
-                    <div class="h-full bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-calm-border shadow-soft flex flex-col justify-between">
+                    <div class="h-full bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-calm-border shadow-soft flex flex-col justify-between scroll-card-reveal">
                         <div>
                             <div class="w-12 h-12 rounded-2xl bg-forest-100 text-forest-900 flex items-center justify-center mb-4">
                                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1146,7 +1251,7 @@
                     </div>
 
                     <!-- Columna 3: Equipo Delta (Ingeniería en Informática) -->
-                    <div class="h-full bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-calm-border shadow-soft flex flex-col justify-between">
+                    <div class="h-full bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 border border-calm-border shadow-soft flex flex-col justify-between scroll-card-reveal">
                         <div>
                             <div class="w-12 h-12 rounded-2xl bg-ambercalm-400/20 text-ambercalm-600 flex items-center justify-center mb-4">
                                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1192,7 +1297,7 @@
 
                 <!-- Carrusel en Profundidad para Docentes Asesores -->
                 <div class="mt-14 pt-12 border-t border-forest-900/15">
-                    <div class="text-center max-w-2xl mx-auto mb-8">
+                    <div class="text-center max-w-2xl mx-auto mb-8 scroll-card-reveal">
                         <span class="text-xs font-bold uppercase tracking-wider text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full inline-block mb-2.5">
                             Docencia y Tutoría
                         </span>
@@ -1264,7 +1369,7 @@
     </footer>
 
     <!-- ==================== BARRA FLOTANTE INFERIOR PARA MÓVILES (< 1024px) ==================== -->
-    <nav aria-label="Navegación rápida móvil" class="lg:hidden fixed bottom-2.5 left-2.5 right-2.5 z-50 bg-forest-950/95 text-white backdrop-blur-md border border-forest-800 rounded-2xl shadow-card px-1.5 py-1.5">
+    <nav id="mobile-bottom-nav" aria-label="Navegación rápida móvil" class="lg:hidden fixed bottom-2.5 left-2.5 right-2.5 z-50 bg-forest-950/95 text-white backdrop-blur-md border border-forest-800 rounded-2xl shadow-card px-1.5 py-1.5">
         <div class="grid grid-cols-5 gap-1 text-center">
             <a href="#inicio" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-forest-900 text-forest-100 hover:text-white px-1 py-1 transition-colors">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

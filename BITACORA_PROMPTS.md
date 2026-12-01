@@ -167,3 +167,56 @@
 - **Barra inferior de `#prototipo-real` en una sola fila:** Se eliminó el contador numérico (`#coverflow-counter`) y se unificaron `← Anterior`, las 5 píldoras (`01 · Atención` a `05 · Matemático`) y `Siguiente →` en una sola fila horizontal centrada (`flex flex-wrap items-center justify-center gap-2 lg:flex-nowrap`) con altura uniforme `h-10`.
 - **Equilibrio de columnas en `#bateria`:** Se aplicó `items-stretch` al grid de 2 columnas y se añadió el **Módulo Interactivo de Métricas Sensoriales VR** (`selectMetricaVR()` en [script.js](script.js)) debajo de `#lista-actividades` con indicadores CSS suaves sobre *Sesión: 15–20 min*, *Control: Hand Tracking 360°* y *Motor: Godot 4.7*.
 - **Diferenciación visual en `#territorio`:** Se transformó **Ruta de Tarapacá** en un **Circuito Territorial Interactivo** (línea de ruta conectada con 4 nodos circulares `01`–`04`, progreso iluminado `#ruta-progreso-linea` y panel editorial limpio debajo), reservando el estilo de carpetas apiladas exclusivamente para el **Archivador Metodológico (6 Etapas)**. Todas las animaciones respetan `body.no-motion` y `prefers-reduced-motion: reduce`.
+
+---
+
+## 13. Estabilidad de Altura, Escala Tipográfica `--text-scale`, Scroll-Reveal Moderno, ScrollSpy y Responsividad Móvil
+
+- **Contenedores con altura fija / estable (cero layout shift):**
+  - En la **Mini-Demo VR (`#demo-bosque` / `#contenedor-reto-demo`)** de [index.html](index.html) y `renderRetoDemo()` de [script.js](script.js), se fijó altura constante en escritorio (`lg:h-[430px]`) y mínima uniforme en móvil (`min-h-[520px]`) con `flex flex-col justify-between` para evitar saltos verticales al alternar entre los 3 retos.
+  - Se aplicaron alturas mínimas estables en el panel del **Explorador EvalúVR (`#detalle-actividad`, `lg:min-h-[540px]` con imagen de lámina uniforme)**, en **Ruta de Tarapacá (`#panel-ruta-tarapaca`)**, en el **Archivador Metodológico (`#panel-etapa-actual`)** y en **Comparativa (`#panel-comparativa`)**.
+- **Escala tipográfica real (`A-` / `A+`) mediante `--text-scale` (sin CSS `zoom`):**
+  - Se verificó la ausencia total de CSS `zoom` y se mantuvo fijo `html { font-size: 16px; }`, controlando en `changeFontSize()` de [script.js](script.js) la variable CSS `--text-scale` (`0.9` a `1.3` en pasos de `10%`) junto a `--doc-line-height` (`1.75` a `1.95`) aplicada únicamente sobre utilidades y etiquetas tipográficas sin agrandar contenedores, bordes, íconos SVG ni imágenes.
+- **Animaciones modernas ligadas al scroll (`animation-timeline: view()` + respaldo JS):**
+  - Se implementó `@keyframes revealCard` (`opacity`, `scale(0.94) -> scale(1)`, `translate3d(0, 24px, 0) -> 0`) con `animation-timeline: view()` y `animation-range: entry 0% cover 32%` en `@supports (animation-timeline: view())`, complementado con `initScrollRevealFallback()` vía `IntersectionObserver` para navegadores sin soporte nativo y desactivación inmediata ante `body.no-motion` o `prefers-reduced-motion: reduce`.
+- **ScrollSpy inteligente (escritorio + barra flotante móvil):**
+  - Se añadió `actualizarScrollSpy()` (integrado en el listener de scroll con `requestAnimationFrame`) que detecta la sección centrada en el viewport y resalta dinámicamente tanto el enlace activo en `<nav id="desktop-nav">` (`.nav-link-active`) como el ícono correspondiente en `<nav id="mobile-bottom-nav">` (`.mobile-nav-active`).
+- **Pulido responsivo móvil (`< 768px`) y carruseles Coverflow:**
+  - Barra sensorial superior (`<aside>`) compactada en 2 filas centradas sin desbordamiento horizontal; Hero (`#inicio`) con padding compacto en móvil (`py-6 sm:py-16 lg:py-24`); carruseles Coverflow (`#coverflow-deck` con `min-h-[460px] sm:min-h-[500px]` y `#docentes-coverflow-deck`) adaptados en `< 768px` mostrando la tarjeta activa completa (`width: min(100%, 24rem)`) sin tarjetas laterales recortadas, manteniendo `pb-24 lg:pb-12` en el `<footer>`.
+
+---
+
+## 14. Corrección de Visibilidad en Scroll Inferior, Alturas Fijas Reales y Presencia Inicial del Bosque
+
+- **Eliminación de transparencia en secciones inferiores (`#equipo` y Docentes Asesores):** Se corrigió `.reveal-card` dentro de `@supports (animation-timeline: view())` en [index.html](index.html) cambiando `animation-range` a `entry 0% entry 28%` con `animation-fill-mode: both`, asegurando que al completar el 28 % de entrada toda tarjeta quede fijada permanentemente en `opacity: 1` sin atenuarse al llegar al footer.
+- **Alturas fijas reales en escritorio (`lg:h-[...px]`) sin saltos de layout:**
+  - `#proyecto` (`#panel-comparativa`): `lg:h-[420px] flex flex-col justify-center`.
+  - `#territorio` (`#panel-ruta-tarapaca`): `lg:h-[360px] flex flex-col justify-between` junto con distribución vertical limpia en `renderComunaPanel()` de [script.js](script.js).
+  - `#bateria`: altura sincronizada `lg:h-[580px]` tanto en la columna izquierda (lista `#lista-actividades` + módulo **Métricas Sensoriales VR**) como en la ficha técnica derecha (`#detalle-actividad` y `renderActivityDetail()`), alineando ambas columnas independientemente de si el área posee 3, 4 o 5 actividades.
+- **Equilibrio interno en Mini-Demo VR (`#demo-bosque`):** Se conservó `lg:h-[430px]` en `#contenedor-reto-demo` con centrado vertical (`flex flex-col justify-center`), imagen de referencia ampliada a `max-h-[260px]` y espaciado cohesionado (`gap-4`) en `renderRetoDemo()` de [script.js](script.js).
+- **Esquinas redondeadas limpias en Carrusel 360° (`#prototipo-real`):** En `initCoverflowDeck()` de [script.js](script.js), se envolvió cada captura en un contenedor `rounded-2xl overflow-hidden border border-calm-border/60` aplicando `rounded-2xl w-full h-56 object-contain bg-calm-base/60 p-2` directo sobre `<img>`.
+- **Mayor presencia inicial del bosque low-poly (`img/fondo-bosque.avif`):** Se ajustó el velo inicial `#fondo-bosque-overlay` en [index.html](index.html) y la curva de `actualizarFondoScroll()` en [script.js](script.js) desde `opacity: 0.25` al inicio (`scrollY = 0`) hasta `0.93` en la lectura profunda.
+
+---
+
+## 15. Eliminación de Scrollbars Internos (`#bateria`), Bordes Íntegros en Carruseles y Animación Nativa `appear` con `clip-path`
+
+- **Eliminación de barras de scroll internas y ampliación uniforme en `#bateria`:** Se removieron todas las clases `lg:overflow-y-auto` de la página (incluidas ambas columnas del Explorador EvalúVR, `#panel-comparativa`, `#panel-ruta-tarapaca` y `#contenedor-reto-demo`) y se amplió la altura uniforme de las columnas izquierda y derecha de `#bateria` a `lg:h-[680px]` en [index.html](index.html) junto con espaciado equilibrado en `renderActivitiesList()` y `renderActivityDetail()` de [script.js](script.js).
+- **Bordes completamente redondeados en extremos del Carrusel 360° y Docentes:** Se habilitó `overflow: visible` en `.coverflow-stage` a partir de `768px`, `overflow-x-clip` en `#prototipo-real`, `border-radius: 1.5rem; overflow: hidden` en `.coverflow-card` y proporciones contenidas (`width: min(56%, 480px)` / `min(58%, 500px)` con desplazamientos `±45%` y `±66%`) para que las tarjetas en posiciones `-2` y `+2` muestren sus 4 esquinas redondeadas sin recortes rectos.
+- **Animación CSS nativa `appear` con `clip-path` y `animation-timeline: view()`:** Se reemplazó la clase anterior por `.scroll-reveal-block` con `@keyframes appear` (`clip-path: inset(18% 0 18% 0 round 24px)` a `inset(0 0 0 0 round 24px)` y `animation-range: entry 0% cover 35%`, `both`), respaldo `IntersectionObserver` en `initScrollRevealFallback()` de [script.js](script.js) y desactivación completa ante `body.no-motion` y `prefers-reduced-motion: reduce`.
+
+---
+
+## 16. Altura Flexible `lg:min-h-[780px]` en `#bateria` y Animación `clip-path` en Tarjetas Individuales (`.scroll-card-reveal`)
+
+- **Corrección de desbordamiento en Ficha Técnica Oficial (`#bateria`):** Se reemplazó la altura rígida `lg:h-[680px]` de ambas columnas de la Batería EvalúVR en [index.html](index.html) por `lg:min-h-[780px] h-auto flex flex-col justify-between`, añadiendo `pb-6` en `#detalle-actividad` y márgenes inferiores limpios en `renderActivityDetail()` de [script.js](script.js) para alojar sin recortes ni huecos vacíos tanto fichas extensas (*1. Atención y Control Inhibitorio*, *4. Reconocer Vocales y Consonantes*) como fichas breves (*9. Reconocimiento de Números*).
+- **Animación `appear` aplicada solo a tarjetas individuales (`.scroll-card-reveal`):** Se retiraron las clases de revelado de contenedores grandes y secciones completas, aplicando exclusivamente `@keyframes appear` (`opacity: 0; clip-path: inset(100% 100% 0 0)` hacia `opacity: 1; clip-path: inset(0 0 0 0)`) con `animation-timeline: view()` y `animation-range: entry 0% cover 30%` en bloques editoriales, paneles, mini-bloques de métricas y Consultor IA.
+- **Visibilidad completa al final del scroll:** Las tarjetas inferiores de `#equipo` (Dirección y columnas de equipo) y el encabezado de **Docentes Asesores** emplean `.scroll-reveal-bottom` (`animation-range: entry 0% entry 60%`), manteniendo el carrusel de Docentes y el `<footer>` libres de opacidad inicial y desactivando animaciones ante `body.no-motion` o `prefers-reduced-motion: reduce`.
+
+---
+
+## 17. Eliminación Total de `clip-path` y `animation-timeline: view()`, Transición Segura y Restauración de Carrusel y Consultor IA
+
+- **Eliminación completa de `clip-path` y `animation-timeline: view()`:** Se removieron por completo `@keyframes appear`, `animation-timeline: view()` y `animation-range` en [index.html](index.html) para evitar recortes visuales en tarjetas y carruseles.
+- **Transición segura y 100 % visible (`.scroll-card-reveal`):** Se reemplazó por una transición suave de `opacity` y `transform: translateY(18px)` controlada con `.is-hidden`, acompañada en `initScrollRevealFallback()` de [script.js](script.js) por un `IntersectionObserver` (`threshold: 0.08`) y un `setTimeout` de seguridad a `800ms` que quita `.is-hidden` de todos los elementos para asegurar visibilidad total al final del scroll y bajo `body.no-motion` / `prefers-reduced-motion: reduce`.
+- **Restauración de Carrusel 360° (`#coverflow-deck`) y Consultor IA (`#asistente-ia`):** Se fijó `min-h-[460px] sm:min-h-[500px]` explícito en `#coverflow-deck`, y la tarjeta de **Consultor Rápido ConexIN** quedó centrada y sin recortes con `w-full max-w-4xl mx-auto rounded-3xl overflow-hidden` junto con `opacity: 1` garantizada en `#equipo` y **Docentes Asesores**.

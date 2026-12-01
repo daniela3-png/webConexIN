@@ -1,11 +1,10 @@
 /**
  * ConexIN · Lógica principal unificada
  * - Batería EvalúVR (12 actividades)
- * - Selector Territorial Interactivo (Ruta de Tarapacá)
- * - Stepper / Línea de Tiempo Interactiva (6 Etapas)
+ * - Ficheros Apilados: Comparativa (#proyecto), Ruta de Tarapacá y 6 Etapas
  * - Mini-Demo VR Interactivo de 3 áreas (Cognitiva, Lectoescritura, Lógico-Matemático)
  * - Consultor Rápido IA (/api/conexin + respaldo local)
- * - Modal de imágenes y Accesibilidad Sensorial
+ * - Atenuación progresiva del bosque en scroll y Accesibilidad Sensorial (90% - 130%)
  */
 
 const ACTIVIDADES = {
@@ -13,8 +12,7 @@ const ACTIVIDADES = {
     {
       id: 1,
       nombre: 'Atención y Control Inhibitorio',
-      guia: '🦊 Zorro y Ardilla',
-      icono: '🦊',
+      guia: 'Zorro y Ardilla',
       imagen: 'img/vr-atencion.png',
       proposito:
         'Desplazarse por un sendero del bosque 360° seleccionando con Hand Tracking únicamente los estímulos objetivo e ignorando distractores del entorno.',
@@ -28,8 +26,7 @@ const ACTIVIDADES = {
     {
       id: 2,
       nombre: 'Memoria a Corto Plazo',
-      guia: '🐿️ Exploración del Bosque',
-      icono: '🧠',
+      guia: 'Exploración del Bosque',
       imagen: 'img/vr-memoria.png',
       proposito:
         'Observar durante 5 segundos una serie de elementos del bosque que luego desaparecen para evocarlos y seleccionarlos sin controles.',
@@ -43,8 +40,7 @@ const ACTIVIDADES = {
     {
       id: 3,
       nombre: 'Funciones Ejecutivas',
-      guia: '🦊 Misión del Puente del Zorro',
-      icono: '🌉',
+      guia: 'Misión del Puente del Zorro',
       imagen: 'img/vr-ejecutivas.png',
       proposito:
         'Planificar una ruta, organizar recursos y construir un puente manipulando objetos con Hand Tracking para que el zorro cruce el río, adaptándose si el río crece.',
@@ -60,8 +56,7 @@ const ACTIVIDADES = {
     {
       id: 4,
       nombre: 'Reconocer Vocales y Consonantes',
-      guia: '🦊 Zorro Orientador',
-      icono: '🔤',
+      guia: 'Zorro Orientador',
       imagen: 'img/vr-lectoescritura.png',
       proposito:
         'Identificar las letras que aparecen en elementos del bosque y clasificarlas como vocales o consonantes mediante selección directa con las manos.',
@@ -75,8 +70,7 @@ const ACTIVIDADES = {
     {
       id: 5,
       nombre: 'Sonido Inicial y Final',
-      guia: '🦊 Zorro Orientador',
-      icono: '🔊',
+      guia: 'Zorro Orientador',
       imagen: 'img/vr-lectoescritura.png',
       proposito:
         'Escuchar o visualizar una consigna y seleccionar el elemento del bosque que comienza o termina con el sonido indicado.',
@@ -90,8 +84,7 @@ const ACTIVIDADES = {
     {
       id: 6,
       nombre: 'Asociar Fonema y Grafema',
-      guia: '🦊 Zorro Orientador',
-      icono: '🗣️',
+      guia: 'Zorro Orientador',
       imagen: 'img/vr-lectoescritura.png',
       proposito:
         'Unir el sonido escuchado (fonema) con la letra que lo representa (grafema) en carteles de madera.',
@@ -105,8 +98,7 @@ const ACTIVIDADES = {
     {
       id: 7,
       nombre: 'Orden de Acontecimientos',
-      guia: '🦊 Zorro Orientador',
-      icono: '🌱',
+      guia: 'Zorro Orientador',
       imagen: 'img/vr-lectoescritura.png',
       proposito:
         'Ordenar cronológicamente una secuencia de 4 imágenes según cómo ocurrieron los hechos en la naturaleza.',
@@ -120,8 +112,7 @@ const ACTIVIDADES = {
     {
       id: 8,
       nombre: 'Segmentación en Sílabas',
-      guia: '🦊 Zorro Orientador',
-      icono: '🦋',
+      guia: 'Zorro Orientador',
       imagen: 'img/vr-lectoescritura.png',
       proposito:
         'Dividir una palabra en sus sílabas tocando cada piedra del río como pasos o elementos.',
@@ -137,8 +128,7 @@ const ACTIVIDADES = {
     {
       id: 9,
       nombre: 'Reconocimiento de Números',
-      guia: '🦊 Zorro Orientador',
-      icono: '🔢',
+      guia: 'Zorro Orientador',
       imagen: 'img/vr-matematico.png',
       proposito:
         'Identificar los números que aparecen en troncos y piedras del sendero seleccionando el indicado.',
@@ -152,8 +142,7 @@ const ACTIVIDADES = {
     {
       id: 10,
       nombre: 'Orden de Números',
-      guia: '🐿️ Ardilla Exploradora',
-      icono: '📶',
+      guia: 'Ardilla Exploradora',
       imagen: 'img/vr-matematico.png',
       proposito:
         'Ordenar una serie de números de manera ascendente (menor a mayor) o descendente en el sendero.',
@@ -167,8 +156,7 @@ const ACTIVIDADES = {
     {
       id: 11,
       nombre: 'Relaciones de Posición',
-      guia: '🦊 Zorro Orientador',
-      icono: '🐇',
+      guia: 'Zorro Orientador',
       imagen: 'img/vr-matematico.png',
       proposito:
         'Identificar la ubicación espacial de animales y objetos respecto a un punto de referencia.',
@@ -182,8 +170,7 @@ const ACTIVIDADES = {
     {
       id: 12,
       nombre: 'Reconocimiento de Figuras Geométricas',
-      guia: '🦉 Búho Sabio',
-      icono: '🔺',
+      guia: 'Búho Sabio',
       imagen: 'img/vr-matematico.png',
       proposito:
         'Identificar y seleccionar figuras geométricas presentes en los elementos del entorno virtual.',
@@ -197,6 +184,19 @@ const ACTIVIDADES = {
   ]
 };
 
+let inicializandoUI = true;
+
+function animarCambioFicha(el) {
+  if (!el || inicializandoUI) return;
+  const preferReduced =
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+    document.body.classList.contains('no-motion');
+  el.classList.remove('ficha-animada');
+  if (preferReduced) return;
+  void el.offsetWidth;
+  el.classList.add('ficha-animada');
+}
+
 const ENFOQUES = {
   territorial: {
     titulo: 'Enfoque Principal · Equidad Territorial',
@@ -209,8 +209,11 @@ const ENFOQUES = {
       'Articula a Santo Tomás Iquique con actores comunitarios reales del Tamarugal.'
     ],
     stat: 'Implementación directa en 4 comunas de Tarapacá con 10 participantes, 2 profesionales y 1 directivo por institución.',
-    icono: '🗺️',
-    badge: 'Justicia Territorial'
+    imagen: 'img/mapa-tarapaca.jpg',
+    imagenAlt: 'Mapa de la Región de Tarapacá destacando Alto Hospicio, Pozo Almonte, Pica y Huara',
+    imagenTitulo: 'Cobertura Territorial · Región de Tarapacá',
+    imagenFit: 'object-contain bg-white',
+    badge: 'Justicia Territorial · Tarapacá'
   },
   conexin: {
     titulo: 'Arquitectura Técnica · Godot 4.7 + Meta Quest 3',
@@ -223,7 +226,10 @@ const ENFOQUES = {
       'Registro objetivo y automatizado de tiempos de respuesta, inhibición y precisión en Godot 4.7.'
     ],
     stat: 'Convierte una instancia clínica tensa en una experiencia lúdica guiada por el Zorro, la Ardilla y el Búho.',
-    icono: '🥽',
+    imagen: 'img/logo-godot.jpg',
+    imagenAlt: 'Motor Godot 4.7 utilizado para desarrollar el entorno virtual 360° de ConexIN',
+    imagenTitulo: 'Arquitectura Técnica · Godot 4.7 (C# & .NET 8)',
+    imagenFit: 'object-cover',
     badge: 'Godot 4.7 · 360° · Hand Tracking'
   },
   tradicional: {
@@ -237,12 +243,15 @@ const ENFOQUES = {
       'Corrección manual prolongada que retrasa la entrega de apoyos oportunos.'
     ],
     stat: 'Brecha doble: dificultad geográfica para acceder al especialista y barreras sensoriales en el instrumento.',
-    icono: '📄',
-    badge: 'Brecha de Acceso'
+    imagen: 'img/escuela-rural.jpg',
+    imagenAlt: 'Contexto educativo en terreno y brecha territorial en zonas rurales de Tarapacá',
+    imagenTitulo: 'Contexto Real en Terreno · Brecha Territorial',
+    imagenFit: 'object-cover',
+    badge: 'Brecha de Acceso en Terreno'
   }
 };
 
-/* ==================== SELECTOR TERRITORIAL INTERACTIVO (RUTA DE TARAPACÁ) ==================== */
+/* ==================== FICHERO 1: SELECTOR TERRITORIAL INTERACTIVO (RUTA DE TARAPACÁ) ==================== */
 const COMUNAS_TARAPACA = {
   'alto-hospicio': {
     numero: '01',
@@ -306,20 +315,41 @@ const COMUNAS_TARAPACA = {
   }
 };
 
+const COMUNA_ORDEN = ['alto-hospicio', 'pozo-almonte', 'pica', 'huara'];
 let comunaActual = 'alto-hospicio';
 
 function selectComuna(key) {
   if (!COMUNAS_TARAPACA[key]) return;
   comunaActual = key;
 
-  Object.keys(COMUNAS_TARAPACA).forEach((k) => {
+  const activeIdx = COMUNA_ORDEN.indexOf(key);
+  const progressBar = document.getElementById('ruta-progreso-linea');
+  if (progressBar) {
+    const pct = COMUNA_ORDEN.length > 1 ? (activeIdx / (COMUNA_ORDEN.length - 1)) * 100 : 0;
+    progressBar.style.width = `${pct}%`;
+  }
+
+  COMUNA_ORDEN.forEach((k, idx) => {
     const btn = document.getElementById(`ruta-btn-${k}`);
     if (!btn) return;
     const active = k === key;
+    const passed = idx < activeIdx;
     btn.setAttribute('aria-selected', String(active));
-    btn.className = active
-      ? 'ruta-station flex-1 min-w-[170px] text-left px-4 py-3.5 rounded-2xl bg-forest-950 text-white border border-forest-800 shadow-card transition-all'
-      : 'ruta-station flex-1 min-w-[170px] text-left px-4 py-3.5 rounded-2xl bg-white/75 hover:bg-white text-forest-950 border border-calm-border transition-all';
+
+    const nodo = btn.querySelector('.ruta-nodo');
+    const titleSpan = btn.querySelector('span:nth-child(2)');
+    if (nodo) {
+      nodo.className = active
+        ? 'ruta-nodo w-12 h-12 rounded-full bg-ambercalm-500 text-forest-950 border-4 border-white shadow-md flex items-center justify-center font-extrabold text-sm transition-all ruta-node-active scale-105'
+        : passed
+          ? 'ruta-nodo w-12 h-12 rounded-full bg-forest-800 text-white border-4 border-white shadow-sm flex items-center justify-center font-extrabold text-sm transition-all'
+          : 'ruta-nodo w-12 h-12 rounded-full bg-white text-forest-900 border-2 border-calm-border group-hover:border-forest-700 shadow-sm flex items-center justify-center font-extrabold text-sm transition-all';
+    }
+    if (titleSpan) {
+      titleSpan.className = active
+        ? 'mt-2.5 text-xs sm:text-sm font-extrabold text-forest-950'
+        : 'mt-2.5 text-xs sm:text-sm font-bold text-calm-secondaryText group-hover:text-forest-950';
+    }
   });
 
   renderComunaPanel();
@@ -331,7 +361,7 @@ function renderComunaPanel() {
   if (!panel || !data) return;
 
   panel.innerHTML = `
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
       <div class="lg:col-span-7 space-y-4">
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-forest-950 text-ambercalm-400">
@@ -351,37 +381,38 @@ function renderComunaPanel() {
           ${data.contexto}
         </p>
 
-        <div class="pt-2 border-t border-calm-border">
+        <div class="pt-3 border-t border-calm-border">
           <span class="text-xs font-extrabold uppercase tracking-wider text-forest-800 block mb-1">Foco de Intervención Territorial</span>
           <p class="text-xs sm:text-sm text-calm-darkText">${data.foco}</p>
         </div>
       </div>
 
-      <div class="lg:col-span-5 bg-forest-950 text-white rounded-2xl p-6 border border-forest-800 space-y-4">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+      <div class="lg:col-span-5 bg-forest-950 text-white rounded-2xl p-5 sm:p-6 border border-forest-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
           <span class="text-xs font-bold uppercase tracking-wider text-forest-200">Cobertura por Institución</span>
           <span class="text-xs font-bold text-ambercalm-400">Protocolo Oficial</span>
         </div>
         <dl class="space-y-3 text-xs sm:text-sm">
-          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-2.5 border-b border-white/10">
             <dt class="text-forest-200 font-medium">Niñeces evaluadas</dt>
-            <dd class="font-extrabold text-white text-right">${data.cobertura.participantes}</dd>
+            <dd class="font-extrabold text-white sm:text-right">${data.cobertura.participantes}</dd>
           </div>
-          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-2.5 border-b border-white/10">
             <dt class="text-forest-200 font-medium">Entrevistas clínicas</dt>
-            <dd class="font-extrabold text-white text-right">${data.cobertura.profesionales}</dd>
+            <dd class="font-extrabold text-white sm:text-right">${data.cobertura.profesionales}</dd>
           </div>
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
             <dt class="text-forest-200 font-medium">Validación territorial</dt>
-            <dd class="font-extrabold text-ambercalm-400 text-right">${data.cobertura.directivo}</dd>
+            <dd class="font-extrabold text-ambercalm-400 sm:text-right">${data.cobertura.directivo}</dd>
           </div>
         </dl>
       </div>
     </div>
   `;
+  animarCambioFicha(panel);
 }
 
-/* ==================== STEPPER INTERACTIVO (6 ETAPAS DEL MODELO TERRITORIAL) ==================== */
+/* ==================== FICHERO 2: STEPPER APILADO (6 ETAPAS DEL MODELO TERRITORIAL) ==================== */
 const ETAPAS_MODELO = [
   {
     numero: 1,
@@ -455,11 +486,21 @@ function renderStepperEtapas() {
     const isActive = et.numero === etapaActual;
     const isPast = et.numero < etapaActual;
     btn.setAttribute('aria-current', isActive ? 'step' : 'false');
+
+    const badge = btn.querySelector('.step-badge');
+    if (badge) {
+      badge.className = isActive
+        ? 'step-badge w-7 h-7 rounded-full bg-ambercalm-500 text-forest-950 font-extrabold text-xs flex items-center justify-center shrink-0'
+        : isPast
+          ? 'step-badge w-7 h-7 rounded-full bg-forest-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0'
+          : 'step-badge w-7 h-7 rounded-full bg-white/15 text-white font-extrabold text-xs flex items-center justify-center shrink-0';
+    }
+
     btn.className = isActive
-      ? 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-forest-950 text-white border border-forest-800 shadow-soft text-left transition-all'
+      ? 'fichero-tab flex items-center gap-2.5 px-3.5 py-2.5 rounded-t-2xl bg-white text-forest-950 border border-b-0 border-calm-border border-t-4 border-t-ambercalm-500 shadow-md text-left transition-all'
       : isPast
-        ? 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-forest-100/90 hover:bg-forest-100 text-forest-950 border border-forest-200 text-left transition-all'
-        : 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/75 hover:bg-white text-calm-darkText border border-calm-border text-left transition-all';
+        ? 'fichero-tab flex items-center gap-2.5 px-3.5 py-2.5 rounded-t-2xl bg-forest-800/95 hover:bg-forest-800 text-white border border-forest-700 shadow-sm text-left transition-all'
+        : 'fichero-tab flex items-center gap-2.5 px-3.5 py-2.5 rounded-t-2xl bg-forest-950/85 hover:bg-forest-900 text-forest-100 border border-forest-800 shadow-sm text-left transition-all';
   });
 
   const panel = document.getElementById('panel-etapa-actual');
@@ -479,7 +520,7 @@ function renderStepperEtapas() {
           type="button"
           onclick="stepEtapa(-1)"
           ${etapaActual === 1 ? 'disabled' : ''}
-          class="px-4 py-2 rounded-xl text-xs font-bold border border-calm-border bg-white hover:bg-calm-muted text-forest-950 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold border border-calm-border bg-white hover:bg-calm-muted text-forest-950 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           ← Anterior
         </button>
@@ -487,7 +528,7 @@ function renderStepperEtapas() {
           type="button"
           onclick="stepEtapa(1)"
           ${etapaActual === ETAPAS_MODELO.length ? 'disabled' : ''}
-          class="px-4 py-2 rounded-xl text-xs font-bold bg-forest-950 hover:bg-forest-800 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-forest-950 hover:bg-forest-800 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           Siguiente →
         </button>
@@ -498,6 +539,7 @@ function renderStepperEtapas() {
       ✓ Resultado esperado: ${data.detalle}
     </p>
   `;
+  animarCambioFicha(panel);
 }
 
 /* ==================== BATERÍA EVALÚVR ==================== */
@@ -513,8 +555,8 @@ function changeArea(areaKey) {
     const isSelected = key === areaKey;
     btn.setAttribute('aria-selected', String(isSelected));
     btn.className = isSelected
-      ? 'px-5 py-3 rounded-2xl font-bold text-sm bg-ambercalm-400 text-forest-950 flex items-center gap-2 shadow-sm transition-all'
-      : 'px-5 py-3 rounded-2xl font-bold text-sm bg-white/10 text-white hover:bg-white/20 flex items-center gap-2 transition-all';
+      ? 'min-h-[44px] px-5 py-2.5 rounded-2xl font-bold text-sm bg-ambercalm-400 text-forest-950 flex items-center gap-2 shadow-sm transition-all'
+      : 'min-h-[44px] px-5 py-2.5 rounded-2xl font-bold text-sm bg-white/10 text-white hover:bg-white/20 flex items-center gap-2 transition-all';
   });
 
   currentActivityId = ACTIVIDADES[areaKey][0].id;
@@ -534,11 +576,10 @@ function renderActivitiesList() {
     btn.role = 'tab';
     btn.id = `act-btn-${act.id}`;
     btn.setAttribute('aria-selected', String(isCurrent));
-    btn.className = `w-full text-left p-4 rounded-2xl font-bold text-sm flex items-center justify-between transition-all ${
-      isCurrent
-        ? 'bg-ambercalm-400 text-forest-950 shadow-md translate-x-1'
+    btn.className = `min-h-[48px] w-full text-left p-4 rounded-2xl font-bold text-sm flex items-center justify-between gap-2 transition-all ${isCurrent
+        ? 'bg-ambercalm-400 text-forest-950 shadow-md sm:translate-x-1'
         : 'bg-white/10 text-white hover:bg-white/15'
-    }`;
+      }`;
     btn.onclick = () => {
       currentActivityId = act.id;
       renderActivitiesList();
@@ -546,11 +587,8 @@ function renderActivitiesList() {
     };
 
     btn.innerHTML = `
-      <div class="flex items-center gap-3">
-        <span class="text-lg">${act.icono}</span>
-        <span>${act.id}. ${act.nombre}</span>
-      </div>
-      <span class="text-xs ${isCurrent ? 'text-forest-950' : 'text-forest-200'}">Ver ficha →</span>
+      <span class="truncate sm:whitespace-normal">${act.id}. ${act.nombre}</span>
+      <span class="text-xs shrink-0 ${isCurrent ? 'text-forest-950' : 'text-forest-200'}">Ver ficha →</span>
     `;
     container.appendChild(btn);
   });
@@ -566,10 +604,10 @@ function renderActivityDetail() {
     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-calm-border mb-5">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Ficha Técnica Oficial · EvalúVR</span>
-        <h3 class="text-2xl font-extrabold text-forest-950 mt-0.5">${act.id}. ${act.nombre}</h3>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-forest-950 mt-0.5">${act.id}. ${act.nombre}</h3>
       </div>
       <div class="bg-forest-50 border border-forest-200/80 px-3.5 py-1.5 rounded-full text-xs font-bold text-forest-900">
-        ${act.guia}
+        Guía: ${act.guia}
       </div>
     </div>
 
@@ -580,27 +618,27 @@ function renderActivityDetail() {
            title="Haz clic para ampliar la lámina"
            class="w-full h-auto max-h-[380px] object-contain rounded-xl cursor-zoom-in transition-transform hover:scale-[1.01]"
            onerror="this.parentElement.style.display='none'">
-      <span class="text-[11px] font-semibold text-forest-800 mt-1.5">🔍 Haz clic sobre la lámina para verla en tamaño completo</span>
+      <span class="text-[11px] font-semibold text-forest-800 mt-1.5 text-center">Haz clic sobre la lámina para verla en tamaño completo</span>
     </div>
 
     <div class="space-y-3.5 text-xs sm:text-sm">
       <div class="p-4 rounded-2xl bg-calm-muted border border-calm-border">
-        <span class="font-bold text-forest-900 uppercase text-xs block mb-1">🎯 Relato de la Actividad:</span>
+        <span class="font-bold text-forest-900 uppercase text-xs block mb-1">Relato de la Actividad:</span>
         <p class="text-calm-secondaryText font-medium">${act.proposito}</p>
       </div>
 
       <div class="p-4 rounded-2xl bg-forest-50 border border-forest-200/60">
-        <span class="font-bold text-forest-800 uppercase text-xs block mb-1">🌲 Estímulos en Bosque 360° (Godot 4.7 · Quest 3):</span>
+        <span class="font-bold text-forest-800 uppercase text-xs block mb-1">Estímulos en Bosque 360° (Godot 4.7 · Quest 3):</span>
         <p class="text-forest-950 font-medium">${act.estimulo}</p>
       </div>
 
-      <div class="grid sm:grid-cols-2 gap-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div class="p-4 rounded-2xl bg-calm-muted border border-calm-border">
-          <span class="font-bold text-calm-darkText uppercase text-xs block mb-1">📊 Habilidad Evaluada:</span>
+          <span class="font-bold text-calm-darkText uppercase text-xs block mb-1">Habilidad Evaluada:</span>
           <p class="text-calm-secondaryText">${act.criterio}</p>
         </div>
         <div class="p-4 rounded-2xl bg-ambercalm-400/10 border border-ambercalm-500/30">
-          <span class="font-bold text-ambercalm-600 uppercase text-xs block mb-1">🛡️ Diseño de Baja Sobrecarga:</span>
+          <span class="font-bold text-ambercalm-600 uppercase text-xs block mb-1">Diseño de Baja Sobrecarga:</span>
           <p class="text-calm-darkText">${act.ajuste}</p>
         </div>
       </div>
@@ -611,8 +649,35 @@ function renderActivityDetail() {
       <span class="font-bold text-forest-700">Psicopedagogía + Ing. Informática UST</span>
     </div>
   `;
+  animarCambioFicha(container);
 }
 
+/* ==================== MÉTRICAS SENSORIALES VR (#bateria) ==================== */
+const METRICAS_VR = {
+  sesion:
+    'Sesiones breves de 15 a 20 minutos sin cronómetro punitivo para prevenir fatiga cognitiva y sobrecarga sensorial.',
+  control:
+    'Interacción directa con las manos (Hand Tracking) en entorno virtual 360°, eliminando la barrera de usar controles físicos o lápiz.',
+  motor:
+    'Construido en Godot 4.7 (C# & .NET 8) para ejecución autónoma y fluida en Meta Quest 3, listo para llevar a aulas rurales.'
+};
+
+function selectMetricaVR(key) {
+  const detail = document.getElementById('metrica-vr-detalle');
+  if (detail && METRICAS_VR[key]) {
+    detail.textContent = METRICAS_VR[key];
+  }
+  ['sesion', 'control', 'motor'].forEach((k) => {
+    const btn = document.getElementById(`metric-btn-${k}`);
+    if (!btn) return;
+    const active = k === key;
+    btn.className = active
+      ? 'w-full text-left p-3 rounded-xl bg-white/10 border border-ambercalm-400/50 transition-all'
+      : 'w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all';
+  });
+}
+
+/* ==================== FICHERO 3: COMPARATIVA DE ENFOQUES (#proyecto) ==================== */
 function showComparison(tipo) {
   const panel = document.getElementById('panel-comparativa');
   const data = ENFOQUES[tipo];
@@ -624,13 +689,13 @@ function showComparison(tipo) {
     const isSelected = key === tipo;
     btn.setAttribute('aria-selected', String(isSelected));
     btn.className = isSelected
-      ? 'px-5 py-3 rounded-xl text-sm font-bold bg-ambercalm-400 text-forest-950 shadow-sm transition-all flex items-center gap-2'
-      : 'px-5 py-3 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 text-forest-100 hover:text-white transition-all flex items-center gap-2';
+      ? 'fichero-tab px-4 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold bg-calm-base text-forest-950 border border-b-0 border-calm-border border-t-4 border-t-ambercalm-500 shadow-md transition-all flex items-center justify-center text-center w-full sm:w-auto'
+      : 'fichero-tab px-4 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold bg-forest-900/90 hover:bg-forest-800 text-forest-100 hover:text-white border border-white/15 shadow-sm transition-all flex items-center justify-center text-center w-full sm:w-auto';
   });
 
   panel.innerHTML = `
-    <div class="grid md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-8 space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+      <div class="md:col-span-7 space-y-4">
         <span class="text-xs font-bold uppercase tracking-wider text-forest-700 bg-forest-50 px-3 py-1 rounded-md inline-block">
           ${data.titulo}
         </span>
@@ -639,23 +704,32 @@ function showComparison(tipo) {
 
         <ul class="space-y-2 text-xs sm:text-sm text-calm-darkText pt-2">
           ${data.puntos
-            .map(
-              (p) => `<li class="flex items-start gap-2.5">
-                <span class="text-forest-700 font-bold">✓</span>
+      .map(
+        (p) => `<li class="flex items-start gap-2.5">
+                <span class="text-forest-700 font-bold shrink-0">✓</span>
                 <span>${p}</span>
               </li>`
-            )
-            .join('')}
+      )
+      .join('')}
         </ul>
       </div>
 
-      <div class="md:col-span-4 bg-calm-muted/90 p-6 rounded-2xl border border-calm-border text-center">
-        <div class="text-4xl mb-3">${data.icono}</div>
-        <span class="text-xs font-bold uppercase text-forest-900 block mb-1">${data.badge}</span>
-        <p class="text-xs text-calm-secondaryText">${data.stat}</p>
+      <div class="md:col-span-5 bg-calm-muted/90 p-4 sm:p-5 rounded-2xl border border-calm-border text-center space-y-3">
+        <div class="overflow-hidden rounded-xl border border-calm-border bg-white shadow-soft">
+          <img
+            src="${data.imagen}"
+            alt="${data.imagenAlt}"
+            onclick="abrirImagenModal(this.src, '${data.imagenTitulo}')"
+            class="w-full h-48 sm:h-52 ${data.imagenFit} cursor-zoom-in transition-transform hover:scale-[1.02]"
+          />
+        </div>
+        <span class="text-[11px] font-bold text-forest-800 block">Haz clic para ampliar</span>
+        <span class="text-xs font-extrabold uppercase text-forest-950 block">${data.badge}</span>
+        <p class="text-xs text-calm-secondaryText leading-relaxed">${data.stat}</p>
       </div>
     </div>
   `;
+  animarCambioFicha(panel);
 }
 
 /* ==================== MINI-DEMO VR INTERACTIVO DE 3 ÁREAS ==================== */
@@ -684,8 +758,8 @@ function cargarRetoDemo(tipo) {
     const active = key === tipo;
     btn.setAttribute('aria-selected', String(active));
     btn.className = active
-      ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ambercalm-400 text-forest-950 shadow-sm transition-all'
-      : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all';
+      ? 'min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ambercalm-400 text-forest-950 shadow-sm transition-all text-left sm:text-center'
+      : 'min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all text-left sm:text-center';
   });
 
   renderRetoDemo();
@@ -693,12 +767,12 @@ function cargarRetoDemo(tipo) {
 
 function renderDemoFeedbackBar(mensaje) {
   return `
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/80 rounded-xl px-4 py-3 border border-calm-border">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/85 rounded-xl px-4 py-3 border border-calm-border">
       <p id="feedback-demo" class="text-xs sm:text-sm font-semibold text-forest-900">${mensaje}</p>
       <button
         type="button"
         onclick="reiniciarDemoBosque()"
-        class="px-4 py-2 rounded-xl border border-calm-border bg-calm-muted hover:bg-forest-900 hover:text-white text-forest-950 font-bold text-xs transition-colors shrink-0 self-start sm:self-center"
+        class="min-h-[44px] w-full sm:w-auto px-4 py-2 rounded-xl border border-calm-border bg-calm-muted hover:bg-forest-900 hover:text-white text-forest-950 font-bold text-xs transition-colors shrink-0"
       >
         ↻ Reiniciar reto
       </button>
@@ -720,57 +794,56 @@ function renderRetoDemo() {
     const objetivosElegidos = seleccionadosAtencion.filter((x) => x === 'zorro' || x === 'ardilla').length;
 
     cont.innerHTML = `
-      <div class="grid lg:grid-cols-12 gap-6 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-5 bg-forest-950/5 rounded-2xl p-2 border border-calm-border flex flex-col items-center">
           <img src="img/vr-atencion.png" alt="Escena del bosque virtual con zorro y ardilla" onclick="abrirImagenModal(this.src, 'Mini-Demo · Área Cognitiva: Atención e Inhibición')" class="w-full h-auto max-h-60 object-contain rounded-xl cursor-zoom-in" />
-          <span class="text-[11px] font-bold text-forest-800 mt-1.5">🔍 Clic para ampliar referencia en 360°</span>
+          <span class="text-[11px] font-bold text-forest-800 mt-1.5 text-center">Clic para ampliar referencia en 360°</span>
         </div>
         <div class="lg:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700 block">Área 1 · Cognitiva (Atención e Inhibición)</span>
-              <p class="text-sm sm:text-base font-extrabold text-forest-950">Selecciona solo 🦊 Zorro y 🐿️ Ardilla</p>
+              <p class="text-sm sm:text-base font-extrabold text-forest-950">Selecciona solo Zorro y Ardilla</p>
             </div>
             <span class="text-xs font-bold px-3 py-1 rounded-full bg-forest-100 text-forest-900">Objetivos: ${objetivosElegidos} / 2</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             ${opciones
-              .map((op) => {
-                const marcada = seleccionadosAtencion.includes(op.id);
-                return `
+        .map((op) => {
+          const marcada = seleccionadosAtencion.includes(op.id);
+          return `
                 <button
                   type="button"
                   onclick="clicAtencionDemo('${op.id}', ${op.objetivo})"
-                  class="p-4 rounded-2xl border text-center transition-colors ${
-                    marcada
-                      ? op.objetivo
-                        ? 'bg-forest-100 border-forest-700 text-forest-950'
-                        : 'bg-ambercalm-400/25 border-ambercalm-600 text-forest-950'
-                      : 'bg-white border-calm-border hover:border-forest-700 text-calm-darkText'
-                  }"
+                  class="min-h-[88px] p-3.5 sm:p-4 rounded-2xl border text-center transition-colors ${marcada
+              ? op.objetivo
+                ? 'bg-forest-100 border-forest-700 text-forest-950'
+                : 'bg-ambercalm-400/25 border-ambercalm-600 text-forest-950'
+              : 'bg-white border-calm-border hover:border-forest-700 text-calm-darkText'
+            }"
                 >
                   <span class="text-3xl block mb-1">${op.emoji}</span>
-                  <span class="text-xs font-bold">${op.label}</span>
+                  <span class="text-xs font-bold block leading-tight">${op.label}</span>
                 </button>
               `;
-              })
-              .join('')}
+        })
+        .join('')}
           </div>
           ${renderDemoFeedbackBar(
-            objetivosElegidos === 2
-              ? '✓ ¡Excelente! Identificaste ambos estímulos objetivo. En ConexIN se registra la precisión y el control inhibitorio sin apurar al participante.'
-              : 'Toca los animales objetivo e ignora los distractores para ver la retroalimentación inmediata.'
-          )}
+          objetivosElegidos === 2
+            ? '✓ ¡Excelente! Identificaste ambos estímulos objetivo. En ConexIN se registra la precisión y el control inhibitorio sin apurar al participante.'
+            : 'Toca los animales objetivo e ignora los distractores para ver la retroalimentación inmediata.'
+        )}
         </div>
       </div>
     `;
   } else if (retoActual === 'silabas') {
     const silabas = ['ma', 'ri', 'po', 'sa'];
     cont.innerHTML = `
-      <div class="grid lg:grid-cols-12 gap-6 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-5 bg-forest-950/5 rounded-2xl p-2 border border-calm-border flex flex-col items-center">
           <img src="img/vr-lectoescritura.png" alt="Piedras del río para segmentación de sílabas en ConexIN" onclick="abrirImagenModal(this.src, 'Mini-Demo · Área Lectoescritura: Segmentación de Sílabas')" class="w-full h-auto max-h-60 object-contain rounded-xl cursor-zoom-in" />
-          <span class="text-[11px] font-bold text-forest-800 mt-1.5">🔍 Clic para ampliar referencia en 360°</span>
+          <span class="text-[11px] font-bold text-forest-800 mt-1.5 text-center">Clic para ampliar referencia en 360°</span>
         </div>
         <div class="lg:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -782,30 +855,29 @@ function renderRetoDemo() {
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             ${silabas
-              .map((s, idx) => {
-                const activa = idx < silabasMarcadas;
-                return `
+        .map((s, idx) => {
+          const activa = idx < silabasMarcadas;
+          return `
                 <button
                   type="button"
                   onclick="marcarSilabaDemo(${idx + 1})"
-                  class="p-4 rounded-2xl border text-center transition-colors ${
-                    activa
-                      ? 'bg-forest-900 border-forest-900 text-white'
-                      : 'bg-white border-calm-border hover:border-forest-700 text-forest-950'
-                  }"
+                  class="min-h-[76px] p-3.5 sm:p-4 rounded-2xl border text-center transition-colors ${activa
+              ? 'bg-forest-900 border-forest-900 text-white'
+              : 'bg-white border-calm-border hover:border-forest-700 text-forest-950'
+            }"
                 >
                   <span class="text-xl font-extrabold block">${s}</span>
                   <span class="text-[11px] opacity-80">Piedra ${idx + 1}</span>
                 </button>
               `;
-              })
-              .join('')}
+        })
+        .join('')}
           </div>
           ${renderDemoFeedbackBar(
-            silabasMarcadas === 4
-              ? '✓ ¡Muy bien! "Ma-ri-po-sa" tiene 4 sílabas. Así se evalúa la conciencia silábica mediante Hand Tracking sin controles.'
-              : 'Toca las piedras en orden para contar los golpes de voz de "mariposa".'
-          )}
+          silabasMarcadas === 4
+            ? '✓ ¡Muy bien! "Ma-ri-po-sa" tiene 4 sílabas. Así se evalúa la conciencia silábica mediante Hand Tracking sin controles.'
+            : 'Toca las piedras en orden para contar los golpes de voz de "mariposa".'
+        )}
         </div>
       </div>
     `;
@@ -815,10 +887,10 @@ function renderRetoDemo() {
     const completado = secuenciaNumericaSeleccionada.length === ordenEsperado.length;
 
     cont.innerHTML = `
-      <div class="grid lg:grid-cols-12 gap-6 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-5 bg-forest-950/5 rounded-2xl p-2 border border-calm-border flex flex-col items-center">
           <img src="img/vr-matematico.png" alt="Escena del bosque virtual de Razonamiento Lógico-Matemático" onclick="abrirImagenModal(this.src, 'Mini-Demo · Área Lógico-Matemático: Orden Numérico 0–15')" class="w-full h-auto max-h-60 object-contain rounded-xl cursor-zoom-in" />
-          <span class="text-[11px] font-bold text-forest-800 mt-1.5">🔍 Clic para ampliar referencia en 360°</span>
+          <span class="text-[11px] font-bold text-forest-800 mt-1.5 text-center">Clic para ampliar referencia en 360°</span>
         </div>
         <div class="lg:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -829,47 +901,45 @@ function renderRetoDemo() {
             <span class="text-xs font-bold px-3 py-1 rounded-full bg-forest-100 text-forest-900">Ordenados: ${secuenciaNumericaSeleccionada.length} / 4</span>
           </div>
 
-          <div class="flex items-center gap-2 flex-wrap bg-forest-950/5 border border-calm-border rounded-2xl p-3">
-            <span class="text-xs font-bold text-forest-800 mr-1">Secuencia:</span>
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap bg-forest-950/5 border border-calm-border rounded-2xl p-3">
+            <span class="text-xs font-bold text-forest-800 mr-1 w-full sm:w-auto mb-1 sm:mb-0">Secuencia:</span>
             ${ordenEsperado
-              .map((_, idx) => {
-                const val = secuenciaNumericaSeleccionada[idx];
-                return `<span class="w-11 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm ${
-                  val !== undefined
-                    ? 'bg-forest-900 text-white'
-                    : 'bg-white border border-dashed border-forest-700/50 text-slate-400'
-                }">${val !== undefined ? val : '?'}</span>`;
-              })
-              .join('<span class="text-forest-700 font-bold">→</span>')}
+        .map((_, idx) => {
+          const val = secuenciaNumericaSeleccionada[idx];
+          return `<span class="w-10 sm:w-11 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm ${val !== undefined
+              ? 'bg-forest-900 text-white'
+              : 'bg-white border border-dashed border-forest-700/50 text-slate-400'
+            }">${val !== undefined ? val : '?'}</span>`;
+        })
+        .join('<span class="text-forest-700 font-bold text-xs sm:text-sm">→</span>')}
           </div>
 
-          <div class="grid grid-cols-4 gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             ${numerosDisponibles
-              .map((num) => {
-                const usado = secuenciaNumericaSeleccionada.includes(num);
-                return `
+        .map((num) => {
+          const usado = secuenciaNumericaSeleccionada.includes(num);
+          return `
                 <button
                   type="button"
                   onclick="clicNumeroDemo(${num})"
                   ${usado ? 'disabled' : ''}
-                  class="p-3.5 rounded-2xl border text-center font-extrabold text-lg transition-colors ${
-                    usado
-                      ? 'bg-forest-100 border-forest-700 text-forest-900 opacity-60 cursor-default'
-                      : 'bg-white border-calm-border hover:border-forest-700 text-forest-950'
-                  }"
+                  class="min-h-[52px] p-3.5 rounded-2xl border text-center font-extrabold text-lg transition-colors ${usado
+              ? 'bg-forest-100 border-forest-700 text-forest-900 opacity-60 cursor-default'
+              : 'bg-white border-calm-border hover:border-forest-700 text-forest-950'
+            }"
                 >
                   ${num}
                 </button>
               `;
-              })
-              .join('')}
+        })
+        .join('')}
           </div>
 
           ${renderDemoFeedbackBar(
-            completado
-              ? '✓ ¡Secuencia perfecta! 3 → 6 → 9 → 12. Así se valida magnitud y orden numérico del 0 al 15 sin estrés evaluativo.'
-              : feedbackMatematico || 'Selecciona primero el número menor de los cuatro troncos (del rango 0 al 15).'
-          )}
+          completado
+            ? '✓ ¡Secuencia perfecta! 3 → 6 → 9 → 12. Así se valida magnitud y orden numérico del 0 al 15 sin estrés evaluativo.'
+            : feedbackMatematico || 'Selecciona primero el número menor de los cuatro troncos (del rango 0 al 15).'
+        )}
         </div>
       </div>
     `;
@@ -976,6 +1046,334 @@ function usarPromptRapido(texto) {
   salida.innerHTML = responderConBaseProyecto(texto);
 }
 
+/* ==================== CARRUSEL COVERFLOW 3D DE LÁMINAS VR (#prototipo-real) ==================== */
+const LAMINAS_DISENO = [
+  {
+    id: 0,
+    etiqueta: 'Área Cognitiva · Actividad 1',
+    titulo: 'Atención y Control Inhibitorio',
+    tituloCorto: 'Atención',
+    descripcion: 'Selección exclusiva de zorro y ardilla en el sendero ignorando distractores.',
+    imagen: 'img/vr-atencion.png',
+    tituloModal: 'Área Cognitiva · 1. Atención y Control Inhibitorio',
+    colorEtiqueta: 'text-forest-700'
+  },
+  {
+    id: 1,
+    etiqueta: 'Área Cognitiva · Actividad 2',
+    titulo: 'Memoria a Corto Plazo',
+    tituloCorto: 'Memoria',
+    descripcion: 'Observación de 5 segundos y recuperación visual de elementos del bosque.',
+    imagen: 'img/vr-memoria.png',
+    tituloModal: 'Área Cognitiva · 2. Memoria a Corto Plazo',
+    colorEtiqueta: 'text-forest-700'
+  },
+  {
+    id: 2,
+    etiqueta: 'Área Cognitiva · Actividad 3',
+    titulo: 'Funciones Ejecutivas',
+    tituloCorto: 'Ejecutivas',
+    descripcion: 'Planificación con tabla, cuerda y martillo para ayudar al zorro a cruzar el río.',
+    imagen: 'img/vr-ejecutivas.png',
+    tituloModal: 'Área Cognitiva · 3. Funciones Ejecutivas',
+    colorEtiqueta: 'text-forest-700'
+  },
+  {
+    id: 3,
+    etiqueta: 'Área Lectoescritura · 5 Módulos',
+    titulo: 'Vocales, Fonemas y Sílabas',
+    tituloCorto: 'Lectoescritura',
+    descripcion: 'Piedras en el río para segmentar sílabas (ma-ri-po-sa), secuencia de la semilla y carteles sonoros.',
+    imagen: 'img/vr-lectoescritura.png',
+    tituloModal: 'Área Lectoescritura · 5 Módulos Interactivos',
+    colorEtiqueta: 'text-ambercalm-600'
+  },
+  {
+    id: 4,
+    etiqueta: 'Área Lógico-Matemática · 4 Módulos',
+    titulo: 'Números, Posición Espacial y Figuras',
+    tituloCorto: 'Matemático',
+    descripcion: 'Reconocimiento y orden del 0 al 15, ubicación espacial del conejo y figuras geométricas en troncos del bosque.',
+    imagen: 'img/vr-matematico.png',
+    tituloModal: 'Área Lógico-Matemática · 4 Módulos Interactivos',
+    colorEtiqueta: 'text-forest-700'
+  }
+];
+
+let laminaActiva = 0;
+
+function initCoverflowDeck() {
+  const deck = document.getElementById('coverflow-deck');
+  const dots = document.getElementById('coverflow-dots');
+  if (!deck || !dots) return;
+
+  deck.innerHTML = LAMINAS_DISENO.map(
+    (item, idx) => `
+    <figure
+      id="coverflow-card-${idx}"
+      data-pos="0"
+      onclick="manejarClicLamina(${idx})"
+      class="coverflow-card bg-calm-base text-calm-darkText rounded-3xl overflow-hidden p-4 sm:p-5 border border-calm-border flex flex-col justify-between"
+    >
+      <div class="bg-forest-950/5 rounded-2xl overflow-hidden p-2 flex items-center justify-center mb-3">
+        <img
+          src="${item.imagen}"
+          alt="Lámina de ${item.titulo}"
+          class="w-full h-52 sm:h-64 object-contain rounded-xl"
+          onerror="this.parentElement.innerHTML='<span class=\\'text-xs text-forest-800 p-4 text-center\\'>Guardar captura en ${item.imagen}</span>'"
+        />
+      </div>
+      <figcaption class="px-1 flex items-end justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold ${item.colorEtiqueta} uppercase block">${item.etiqueta}</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-forest-950 leading-snug">${item.titulo}</h3>
+          <p class="text-xs text-calm-secondaryText mt-1 line-clamp-2">${item.descripcion}</p>
+        </div>
+        <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-forest-100 text-forest-900 border border-forest-200">
+          Ampliar
+        </span>
+      </figcaption>
+    </figure>
+  `
+  ).join('');
+
+  dots.innerHTML = LAMINAS_DISENO.map(
+    (item, idx) => `
+    <button
+      type="button"
+      id="coverflow-dot-${idx}"
+      role="tab"
+      aria-selected="${idx === laminaActiva}"
+      onclick="seleccionarLamina(${idx})"
+      class="h-10 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all"
+    >
+      0${idx + 1} · ${item.tituloCorto}
+    </button>
+  `
+  ).join('');
+
+  let touchStartX = 0;
+  deck.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        touchStartX = e.changedTouches[0].clientX;
+      }
+    },
+    { passive: true }
+  );
+
+  deck.addEventListener(
+    'touchend',
+    (e) => {
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        moverCoverflow(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
+
+  actualizarPosicionesCoverflow();
+}
+
+function manejarClicLamina(idx) {
+  if (idx === laminaActiva) {
+    const item = LAMINAS_DISENO[idx];
+    if (item) abrirImagenModal(item.imagen, item.tituloModal);
+  } else {
+    seleccionarLamina(idx);
+  }
+}
+
+function seleccionarLamina(idx) {
+  const total = LAMINAS_DISENO.length;
+  laminaActiva = ((idx % total) + total) % total;
+  actualizarPosicionesCoverflow();
+}
+
+function moverCoverflow(delta) {
+  seleccionarLamina(laminaActiva + delta);
+}
+
+function actualizarPosicionesCoverflow() {
+  const total = LAMINAS_DISENO.length;
+
+  LAMINAS_DISENO.forEach((_, idx) => {
+    const card = document.getElementById(`coverflow-card-${idx}`);
+    const dot = document.getElementById(`coverflow-dot-${idx}`);
+
+    let diff = idx - laminaActiva;
+    if (diff > Math.floor(total / 2)) diff -= total;
+    if (diff < -Math.floor(total / 2)) diff += total;
+
+    if (card) {
+      card.setAttribute('data-pos', String(diff));
+      card.setAttribute('aria-hidden', String(diff !== 0));
+    }
+
+    if (dot) {
+      const active = idx === laminaActiva;
+      dot.setAttribute('aria-selected', String(active));
+      dot.className = active
+        ? 'h-10 px-3 rounded-xl text-xs font-bold bg-ambercalm-400 text-forest-950 shadow-sm whitespace-nowrap shrink-0 transition-all'
+        : 'h-10 px-3 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-forest-100 border border-white/15 whitespace-nowrap shrink-0 transition-all';
+    }
+  });
+}
+
+/* ==================== CARRUSEL EN PROFUNDIDAD: DOCENTES ASESORES (#equipo) ==================== */
+const DOCENTES_ASESORES = [
+  {
+    nombre: 'Bárbara Muñoz Poblete',
+    rol: 'Docente Asesora · Comité Académico',
+    detalle: 'Supervisión metodológica, protocolos VR y acompañamiento formativo en Santo Tomás Sede Iquique.'
+  },
+  {
+    nombre: 'Jorge Daza Gómez',
+    rol: 'Docente Asesor · Comité Académico',
+    detalle: 'Acompañamiento técnico-metodológico y articulación de protocolos VR en Santo Tomás Sede Iquique.'
+  },
+  {
+    nombre: 'Fernando Rebeco Zepeda',
+    rol: 'Docente Asesor · Comité Académico',
+    detalle: 'Supervisión metodológica y acompañamiento formativo en Santo Tomás Sede Iquique.'
+  },
+  {
+    nombre: 'Patricio Hernández Pávez',
+    rol: 'Docente Asesor · Comité Académico',
+    detalle: 'Supervisión metodológica, lineamientos tecnológicos y acompañamiento formativo en Santo Tomás Sede Iquique.'
+  },
+  {
+    nombre: 'Anahí Naves',
+    rol: 'Docente Asesora · Acompañamiento Disciplinar',
+    detalle: 'Antecedentes psicopedagógicos, protocolos de aplicación en RV y acompañamiento en Santo Tomás Sede Iquique.'
+  },
+  {
+    nombre: 'Pamela Ramírez Cancino',
+    rol: 'Docente Asesora · Acompañamiento Disciplinar',
+    detalle: 'Criterios psicopedagógicos en contextos rurales y acompañamiento formativo en Santo Tomás Sede Iquique.'
+  }
+];
+
+let docenteActivo = 0;
+
+function initDocentesCoverflow() {
+  const deck = document.getElementById('docentes-coverflow-deck');
+  const dots = document.getElementById('docentes-coverflow-dots');
+  if (!deck || !dots) return;
+
+  deck.innerHTML = DOCENTES_ASESORES.map(
+    (doc, idx) => `
+    <article
+      id="docente-card-${idx}"
+      data-pos="0"
+      onclick="seleccionarDocente(${idx})"
+      class="coverflow-card bg-white text-forest-950 rounded-3xl overflow-hidden p-6 sm:p-7 border border-calm-border flex flex-col justify-between min-h-[220px]"
+    >
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-forest-100 text-forest-900 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-ambercalm-400/20 text-forest-950 border border-ambercalm-500/35">
+            Santo Tomás · Sede Iquique
+          </span>
+        </div>
+        <span class="text-xs font-bold uppercase tracking-wider text-forest-700 block mb-1">${doc.rol}</span>
+        <h4 class="text-xl sm:text-2xl font-extrabold text-forest-950 leading-snug">${doc.nombre}</h4>
+      </div>
+      <p class="text-xs sm:text-sm text-calm-secondaryText mt-4 pt-3 border-t border-calm-border leading-relaxed">
+        ${doc.detalle}
+      </p>
+    </article>
+  `
+  ).join('');
+
+  dots.innerHTML = DOCENTES_ASESORES.map(
+    (doc, idx) => {
+      const primerApellido = doc.nombre.split(' ').slice(0, 2).join(' ');
+      return `
+      <button
+        type="button"
+        id="docente-dot-${idx}"
+        role="tab"
+        aria-selected="${idx === docenteActivo}"
+        onclick="seleccionarDocente(${idx})"
+        class="h-10 px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all"
+      >
+        ${primerApellido}
+      </button>
+    `;
+    }
+  ).join('');
+
+  let touchStartX = 0;
+  deck.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        touchStartX = e.changedTouches[0].clientX;
+      }
+    },
+    { passive: true }
+  );
+
+  deck.addEventListener(
+    'touchend',
+    (e) => {
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        moverDocentesCoverflow(dx < 0 ? 1 : -1);
+      }
+    },
+    { passive: true }
+  );
+
+  actualizarPosicionesDocentes();
+}
+
+function seleccionarDocente(idx) {
+  const total = DOCENTES_ASESORES.length;
+  docenteActivo = ((idx % total) + total) % total;
+  actualizarPosicionesDocentes();
+}
+
+function moverDocentesCoverflow(delta) {
+  seleccionarDocente(docenteActivo + delta);
+}
+
+function actualizarPosicionesDocentes() {
+  const total = DOCENTES_ASESORES.length;
+
+  DOCENTES_ASESORES.forEach((_, idx) => {
+    const card = document.getElementById(`docente-card-${idx}`);
+    const dot = document.getElementById(`docente-dot-${idx}`);
+
+    let diff = idx - docenteActivo;
+    if (diff > Math.floor(total / 2)) diff -= total;
+    if (diff < -Math.floor(total / 2)) diff += total;
+
+    if (card) {
+      card.setAttribute('data-pos', String(diff));
+      card.setAttribute('aria-hidden', String(diff !== 0));
+    }
+
+    if (dot) {
+      const active = idx === docenteActivo;
+      dot.setAttribute('aria-selected', String(active));
+      dot.className = active
+        ? 'h-10 px-3 rounded-xl text-xs font-bold bg-forest-950 text-white shadow-sm whitespace-nowrap shrink-0 transition-all'
+        : 'h-10 px-3 rounded-xl text-xs font-bold bg-white/90 hover:bg-white text-forest-950 border border-calm-border whitespace-nowrap shrink-0 transition-all';
+    }
+  });
+}
+
 /* ==================== MODAL DE IMÁGENES AMPLIADAS ==================== */
 function abrirImagenModal(src, titulo) {
   const modal = document.getElementById('modal-imagen');
@@ -1000,10 +1398,6 @@ let scrollFondoTicking = false;
 function actualizarFondoScroll() {
   const overlay = document.getElementById('fondo-bosque-overlay');
   if (!overlay) return;
-
-  if (document.body.classList.contains('high-contrast')) {
-    return;
-  }
 
   const preferReduced =
     (reducedMotionMedia && reducedMotionMedia.matches) ||
@@ -1052,19 +1446,6 @@ function toggleMotion() {
   actualizarFondoScroll();
 }
 
-let highContrast = false;
-function toggleContrast() {
-  highContrast = !highContrast;
-  document.body.classList.toggle('high-contrast', highContrast);
-  const btn = document.getElementById('toggle-contrast');
-  if (btn) {
-    btn.setAttribute('aria-pressed', String(highContrast));
-    btn.style.backgroundColor = highContrast ? '#FFFF00' : '';
-    btn.style.color = highContrast ? '#000000' : '';
-  }
-  actualizarFondoScroll();
-}
-
 let clearReading = false;
 function toggleReadingFont() {
   clearReading = !clearReading;
@@ -1076,12 +1457,19 @@ function toggleReadingFont() {
   btn.style.color = clearReading ? '#0B2017' : '';
 }
 
-let fontScaleRem = 1.0;
+let fontScalePercent = 100;
 function changeFontSize(delta) {
-  fontScaleRem += delta * 0.1;
-  if (fontScaleRem < 0.8) fontScaleRem = 0.8;
-  if (fontScaleRem > 1.4) fontScaleRem = 1.4;
-  document.documentElement.style.setProperty('--font-scale', `${fontScaleRem}rem`);
+  fontScalePercent = Math.max(90, Math.min(130, fontScalePercent + delta * 10));
+  document.documentElement.style.fontSize = `${fontScalePercent}%`;
+
+  const lineHeight = fontScalePercent >= 120 ? '1.9' : fontScalePercent >= 110 ? '1.82' : '1.75';
+  document.documentElement.style.setProperty('--doc-line-height', lineHeight);
+  document.body.style.lineHeight = lineHeight;
+
+  const badge = document.getElementById('font-scale-value');
+  if (badge) {
+    badge.textContent = `${fontScalePercent}%`;
+  }
 }
 
 document.addEventListener('keydown', (e) => {
@@ -1101,6 +1489,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderActivityDetail();
   showComparison('territorial');
   cargarRetoDemo('atencion');
+  initCoverflowDeck();
+  initDocentesCoverflow();
+  inicializandoUI = false;
 
   const formIA = document.getElementById('form-ia-conexin');
   if (formIA) {

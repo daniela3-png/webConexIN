@@ -117,3 +117,53 @@
 
 - **Navegación en una sola línea (`<header>`):** Se aplicó `whitespace-nowrap` a los enlaces de `<nav>`, se amplió el espaciado horizontal (`gap-6 xl:gap-8`) y se simplificaron las etiquetas a *Propósito*, *Territorio*, *Batería VR*, *Mini-Demo*, *Láminas*, *Consultor IA* y *Equipo*. El subtítulo bajo `ConexIN` pasó a `whitespace-nowrap text-[11px]` para evitar saltos de línea.
 - **Reubicación de `Reiniciar reto` en `#demo-bosque`:** Se eliminó el botón de la cabecera oscura externa y se integró mediante `renderDemoFeedbackBar()` en [script.js](script.js) dentro de la tarjeta blanca interactiva de cada ejercicio, alineado a la derecha junto al mensaje de retroalimentación.
+
+---
+
+## 9. Rediseño Fichero Apilado, Imágenes Reales y Responsividad Móvil (`feature/rediseno-fichero-responsive`)
+
+### Rama de trabajo
+- `feature/rediseno-fichero-responsive`
+
+### Cambios principales
+- **Imágenes reales en la comparativa (`#proyecto`):** Se reemplazaron los emojis de las pestañas superiores y del panel derecho de `#panel-comparativa` en [index.html](index.html) y `ENFOQUES` / `showComparison()` de [script.js](script.js) por:
+  - `img/mapa-tarapaca.jpg` (*Impacto Territorial Rural* — Mapa de Tarapacá).
+  - `img/logo-godot.jpg` (*Ventaja del Bosque Virtual 360°* — Motor Godot 4.7).
+  - `img/escuela-rural.jpg` (*Limitaciones del Modelo Clásico* — Contexto real en terreno).
+  - Todas con bordes redondeados y ampliación interactiva mediante `abrirImagenModal()`.
+- **Diseño estilo "Fichero / Carpeta Apilada" (`.fichero-stack`, `.fichero-tabs`, `.fichero-tab`, `.fichero-panel`):** Se aplicó en las secciones de **Comparativa (`#proyecto`)**, **Ruta de Tarapacá (`#territorio`)** y **6 Etapas del Modelo Territorial (`#territorio`)** con pestañas escalonadas `rounded-t-2xl`, sombras de profundidad multicapa (`shadow-md` + láminas traseras apiladas), desplazamiento `-mt-3` en móvil / escalonado en escritorio y elevación visual al frente de la carpeta activa.
+- **Eliminación de "Alto Contraste":** Se eliminó el botón `Alto Contraste` de `<aside>`, toda la lógica `toggleContrast()` de [script.js](script.js) y los estilos `body.high-contrast` de [index.html](index.html), conservando únicamente **Pausar Movimiento**, **Lectura Clara** y **A- / A+**.
+- **Ampliación de escala tipográfica (`A-` / `A+`):** En `changeFontSize()` de [script.js](script.js), se escala directamente `document.documentElement.style.fontSize` desde `90%` hasta `130%` en pasos de `10%` (con indicador en vivo `#font-scale-value`) y ajuste dinámico de `--doc-line-height` (`1.75` a `1.9`) para evitar superposición de líneas.
+- **Responsividad móvil (`< 768px`):**
+  - Barra sensorial compacta sin desborde horizontal, encabezados `<nav>` ocultos en pantallas pequeñas (`hidden lg:flex`) y nueva barra inferior flotante tipo app (`lg:hidden fixed bottom-2.5 ...`) con íconos SVG minimalistas hacia **Inicio**, **Territorio**, **Batería VR**, **Mini-Demo** y **Equipo**.
+  - `overflow-x: hidden` en `html` y `body`, grillas adaptables a 1 columna en móvil (`grid-cols-1`), paddings `p-5 sm:p-8` y objetivos táctiles cómodos (`min-h-[44px]`).
+
+---
+
+## 10. Pestañas Limpias y Prototipado Visual 360° Tipo Carrusel Coverflow
+
+- **Pestañas comparativas limpias (`#proyecto`):** Se retiraron las imágenes en miniatura e íconos dentro de los 3 botones superiores de la comparativa en [index.html](index.html) y `showComparison()` de [script.js](script.js), dejando texto centrado y limpio mientras se conservan las imágenes grandes en `#panel-comparativa` con ampliación en modal (`abrirImagenModal`).
+- **Carrusel Coverflow / Fichero en Profundidad (`#prototipo-real`):** Se reemplazó la grilla estática de láminas VR por un escenario 3D en perspectiva (`.coverflow-stage`, `.coverflow-card`, `initCoverflowDeck()`, `moverCoverflow()`, `seleccionarLamina()`) con transiciones CSS `cubic-bezier(0.22, 1, 0.36, 1)`, escalado dinámico (`scale(1)` al centro y `scale(0.88)` / `0.75` en los costados), elevación hover (`translateY(-6px)`), brillo sutil en bordes, botones Anterior/Siguiente, indicadores directos y soporte táctil (swipe) en móvil.
+- **Micro-animación CSS de telemetría:** Se incorporó un indicador animado en CSS puro (`@keyframes telemetryGlide` y `@keyframes telemetryPulseGlow`) representando el flujo de métricas desde el bosque 360° en Godot 4.7 hacia el expediente psicopedagógico.
+- **Respeto sensorial (`no-motion` y `prefers-reduced-motion`):** Al activar **Pausar Movimiento** o tener movimiento reducido del sistema, se desactivan las animaciones de telemetría y las transiciones del carrusel pasan a ser instantáneas sin desplazamientos bruscos ni elevación hover.
+
+---
+
+## 11. Limpieza Tipográfica Total, Corrección de Bordes Coverflow y Equipo Delta Completo
+
+- **Eliminación de íconos y emojis en títulos, pestañas y fichas:** Se removieron todos los emojis previos a títulos, pestañas de la Mini-Demo VR (`1. Cognitiva`, `2. Lectoescritura`, `3. Lógico-Matemático`), las 3 pestañas superiores y 12 botones laterales del Explorador EvalúVR, las etiquetas de guía (*Zorro y Ardilla*, *Búho Sabio*, etc.) y los encabezados internos de cada ficha en [index.html](index.html) y [script.js](script.js).
+- **Limpieza y corrección de esquinas en `#prototipo-real`:** Se eliminó el bloque superior de telemetría animada y sus `@keyframes` asociados; en `.coverflow-card` se retiró `transform-style: preserve-3d` manteniendo la perspectiva en `.coverflow-stage` y aplicando `rounded-3xl overflow-hidden`, `isolation: isolate`, `backface-visibility: hidden` y `translate3d(...)` GPU para preservar esquinas redondeadas limpias sin recortes.
+- **Animación de transición de ficha en más secciones:** Se implementó `@keyframes fichaCambioEntrada` (`.ficha-animada` con `scale(0.97) -> scale(1)` y `cubic-bezier(0.22, 1, 0.36, 1)`) y `animarCambioFicha()` en [script.js](script.js) para el panel del Explorador de 12 Actividades (`#detalle-actividad`), las 6 Etapas (`#panel-etapa-actual`), las 4 Comunas (`#panel-ruta-tarapaca`) y la Comparativa (`#panel-comparativa`), desactivándose automáticamente con `body.no-motion` o `prefers-reduced-motion: reduce`.
+- **Nómina oficial completa de Equipo Delta (`#equipo`):** Se actualizó la tarjeta de Equipo Delta en [index.html](index.html) destacando en sub-insignia dedicada a **Rodrigo González Figueroa** (*Docente Guía · Equipo Delta*) junto a los 5 integrantes: **Daniela Montecinos Vásquez** (*Desarrollo Frontend Web Accesible e Informativo*), **Gabriel Romero Saavedra**, **Fany Mayta Alva**, **Rosalinda Cortez Cortez** y **Valentín Mamani Michaga**.
+
+---
+
+## 12. Simetría de Equipo, Carrusel de Docentes Asesores, Circuito Territorial y Métricas VR
+
+- **Limpieza y simetría en `#equipo`:**
+  - Se balanceó la cuadrícula superior en 3 columnas simétricas de igual altura (`grid-cols-1 lg:grid-cols-3 items-stretch`) para **Líderes del Equipo de Psicopedagogía**, **Grupo Alfa** y **Equipo Delta**.
+  - En **Equipo Delta**, se mantuvo la insignia de **Rodrigo González Figueroa** (*Docente Guía · Equipo Delta*) y se listaron los 5 estudiantes únicamente con su nombre completo y estilo uniforme (sin etiquetas de rol individuales).
+  - Se extrajo a los 6 **Docentes Asesores** debajo en un carrusel interactivo en perspectiva 3D (`DOCENTES_ASESORES`, `initDocentesCoverflow()`, `moverDocentesCoverflow()`, `seleccionarDocente()`) reutilizando la estética Coverflow con navegación por clic, botones `Anterior / Siguiente` y gestos táctiles.
+- **Barra inferior de `#prototipo-real` en una sola fila:** Se eliminó el contador numérico (`#coverflow-counter`) y se unificaron `← Anterior`, las 5 píldoras (`01 · Atención` a `05 · Matemático`) y `Siguiente →` en una sola fila horizontal centrada (`flex flex-wrap items-center justify-center gap-2 lg:flex-nowrap`) con altura uniforme `h-10`.
+- **Equilibrio de columnas en `#bateria`:** Se aplicó `items-stretch` al grid de 2 columnas y se añadió el **Módulo Interactivo de Métricas Sensoriales VR** (`selectMetricaVR()` en [script.js](script.js)) debajo de `#lista-actividades` con indicadores CSS suaves sobre *Sesión: 15–20 min*, *Control: Hand Tracking 360°* y *Motor: Godot 4.7*.
+- **Diferenciación visual en `#territorio`:** Se transformó **Ruta de Tarapacá** en un **Circuito Territorial Interactivo** (línea de ruta conectada con 4 nodos circulares `01`–`04`, progreso iluminado `#ruta-progreso-linea` y panel editorial limpio debajo), reservando el estilo de carpetas apiladas exclusivamente para el **Archivador Metodológico (6 Etapas)**. Todas las animaciones respetan `body.no-motion` y `prefers-reduced-motion: reduce`.

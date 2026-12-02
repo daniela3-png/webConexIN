@@ -272,3 +272,10 @@
 - **Mini-Demo VR (`#demo-bosque`) con fondo salvia y tablero lúdico calmo:**
   - Se reemplazó el fondo claro plano por el degradado verde salvia natural `.fondo-salvia` destacando el **Tablero Interactivo del Bosque** con consola superior amigable en [index.html](index.html).
   - En `renderRetoDemo()` y `renderDemoFeedbackBar()` de [script.js](script.js), las tarjetas de interacción incorporaron elevación suave hover/active (`.demo-card-interactive`), borde verde esmeralda con micro-rebote al acertar (`.demo-acierto-bounce`), ámbar calmo para distractores y celebración discreta (`.demo-sparkle-dot`) al completar `2 / 2` objetivos.
+
+---
+
+## 23. Armonización del Fondo Crema/Piedra Cálido en Mini-Demo VR (`#demo-bosque`)
+
+- **Unificación de paleta general en [index.html](index.html):** Se eliminó el fondo verde agua/menta (`.fondo-salvia`) de la sección **Mini-Demo VR: Así se Siente el Bosque** (`#demo-bosque`), reemplazándolo por el tono crema/piedra cálido `bg-[#F6F5F0]/95` en sintonía con las secciones claras de la plataforma.
+- **Contraste limpio del tablero:** Se mantuvo el encabezado superior verde musgo oscuro (`bg-forest-950`) junto a la tarjeta blanca interna (`bg-white`) y sombra suave del tablero interactivo sobre el fondo `#F6F5F0` para conservar jerarquía visual sin estridencias ni ruptura de la alternancia claro/oscuro.

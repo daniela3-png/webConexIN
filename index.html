@@ -256,11 +256,7 @@
                 0 15px 0 -5px rgba(209, 200, 184, 0.8);
         }
 
-        /* Fondo salvia natural para Mini-Demo VR y tarjetas lúdicas calmas */
-        .fondo-salvia {
-            background: linear-gradient(135deg, rgba(226, 239, 230, 0.94) 0%, rgba(210, 229, 216, 0.94) 55%, rgba(227, 237, 225, 0.94) 100%);
-        }
-
+        /* Estética lúdica calma del tablero Mini-Demo VR */
         .demo-card-interactive {
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.22s ease;
         }
@@ -893,10 +889,10 @@
         </section>
 
         <!-- ==================== MINI-DEMO VR INTERACTIVO DE 3 ÁREAS (TABLERO DEL BOSQUE) ==================== -->
-        <section id="demo-bosque" class="fondo-salvia border-y border-forest-200/80 py-16 sm:py-20">
+        <section id="demo-bosque" class="bg-[#F6F5F0]/95 backdrop-blur-[2px] border-b border-calm-border py-16 sm:py-20">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl mb-8 scroll-card-reveal">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-forest-900 bg-white/90 border border-forest-200 px-3.5 py-1.5 rounded-full inline-block mb-3 shadow-sm">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-forest-800 bg-forest-100 border border-forest-200/70 px-3.5 py-1.5 rounded-full inline-block mb-3 shadow-sm">
                         Experiencia Interactiva · 3 Áreas · Sin Cronómetro
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-forest-950 mb-2">
@@ -908,7 +904,7 @@
                 </div>
 
                 <!-- Tablero Interactivo del Bosque con Consola Amigable -->
-                <div class="rounded-[2rem] bg-calm-base/95 border-2 border-forest-700/20 shadow-[0_22px_50px_-14px_rgba(11,32,23,0.20)] overflow-hidden scroll-card-reveal">
+                <div class="rounded-[2rem] bg-calm-base border-2 border-forest-900/15 shadow-[0_22px_50px_-14px_rgba(11,32,23,0.18)] overflow-hidden scroll-card-reveal">
                     <div class="bg-forest-950 text-white px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-forest-800">
                         <div class="flex items-center gap-2.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-forest-600" aria-hidden="true"></span>

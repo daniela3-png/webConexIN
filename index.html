@@ -256,6 +256,61 @@
                 0 15px 0 -5px rgba(209, 200, 184, 0.8);
         }
 
+        /* Fondo salvia natural para Mini-Demo VR y tarjetas lúdicas calmas */
+        .fondo-salvia {
+            background: linear-gradient(135deg, rgba(226, 239, 230, 0.94) 0%, rgba(210, 229, 216, 0.94) 55%, rgba(227, 237, 225, 0.94) 100%);
+        }
+
+        .demo-card-interactive {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.22s ease;
+        }
+        .demo-card-interactive:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -8px rgba(11, 32, 23, 0.16);
+        }
+        .demo-card-interactive:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes demoMicroBounce {
+            0% { transform: scale(0.96); }
+            55% { transform: scale(1.045); }
+            100% { transform: scale(1); }
+        }
+        .demo-acierto-bounce {
+            animation: demoMicroBounce 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes sparkleCalm {
+            0%, 100% { opacity: 0.45; transform: scale(0.88) translateY(0); }
+            50% { opacity: 1; transform: scale(1.15) translateY(-3px); }
+        }
+        .demo-sparkle-dot {
+            animation: sparkleCalm 2.4s ease-in-out infinite;
+        }
+
+        /* Pestañas horizontales de archivador para Habitantes del Bosque */
+        .habitantes-folder-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: flex-end;
+            gap: 0.3rem;
+            overflow-x: auto;
+            overflow-y: visible;
+            padding: 0.35rem 0.5rem 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .habitantes-folder-tabs::-webkit-scrollbar {
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .habitantes-folder-tabs {
+                overflow-x: visible;
+                padding: 0.35rem 1rem 0;
+            }
+        }
+
         /* Marco armónico para la imagen de portada en el Hero (#0B2017 / #FBF9F5) */
         .hero-portada-frame {
             background-color: var(--calm-base);
@@ -585,12 +640,12 @@
                     </div>
                 </a>
 
-                <nav id="desktop-nav" aria-label="Navegación principal" class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-bold text-calm-darkText">
-                    <a href="#proyecto" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Propósito</a>
-                    <a href="#territorio" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Territorio</a>
-                    <a href="#bateria" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Batería VR</a>
+                <nav id="desktop-nav" aria-label="Navegación principal" class="hidden lg:flex items-center gap-5 xl:gap-7 text-xs xl:text-sm font-bold text-calm-darkText">
+                    <a href="#demo-video" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Video VR</a>
                     <a href="#demo-bosque" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Mini-Demo</a>
-                    <a href="#prototipo-real" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Láminas</a>
+                    <a href="#habitantes" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Habitantes</a>
+                    <a href="#bateria" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Batería VR</a>
+                    <a href="#territorio" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Territorio</a>
                     <a href="#asistente-ia" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Consultor IA</a>
                     <a href="#equipo" class="whitespace-nowrap hover:text-forest-700 transition-colors py-2">Equipo</a>
                 </nav>
@@ -612,46 +667,51 @@
                     <div class="lg:col-span-7 space-y-4 sm:space-y-6 bg-calm-base/80 backdrop-blur-[2px] rounded-3xl p-4 sm:p-8 border border-calm-border/80 shadow-soft">
                         <div class="inline-flex items-center gap-2.5 bg-ambercalm-400/20 border border-ambercalm-500/45 text-forest-950 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold max-w-full">
                             <span class="w-2 h-2 rounded-full bg-ambercalm-500 shrink-0" aria-hidden="true"></span>
-                            <span class="leading-snug">Top 16 Nacional Innovación Social · Santo Tomás / Alianza Fundación Collahuasi &amp; Centro Pampa</span>
+                            <span class="leading-snug">Top 16 Nacional Innovación Social · Santo Tomás Sede Iquique · Evolución EvaluVR 2025</span>
                         </div>
 
-                        <h1 class="text-3xl sm:text-5xl font-extrabold text-forest-950 leading-[1.16] tracking-tight">
-                            Evaluación Psicopedagógica Especializada para <span class="text-forest-800">Zonas Rurales y Alejadas</span> de Tarapacá
-                        </h1>
+                        <div>
+                            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-forest-700 mb-2">
+                                Innovación inmersiva para una evaluación psicopedagógica inclusiva
+                            </p>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold text-forest-950 leading-[1.16] tracking-tight">
+                                Evaluación Psicopedagógica Especializada para <span class="text-forest-800">Zonas Rurales y Alejadas</span> de Tarapacá
+                            </h1>
+                        </div>
 
                         <blockquote class="border-l-4 border-ambercalm-500 bg-white/85 backdrop-blur-sm px-4 sm:px-5 py-3.5 rounded-r-2xl border-y border-r border-calm-border text-forest-950 font-bold italic text-base sm:text-lg">
                             “Evaluar no es etiquetar, es comprender para apoyar.”
                         </blockquote>
 
                         <p class="text-base sm:text-lg text-forest-950/90 leading-relaxed font-normal">
-                            <strong>ConexIN</strong> lleva la evaluación psicopedagógica especializada a comunas alejadas de los centros urbanos —<strong>Alto Hospicio, Pozo Almonte, Pica y Huara</strong>— en alianza con <strong>Fundación Collahuasi &amp; Centro Pampa</strong>. Desarrollado en <strong>Godot 4.7 (C# &amp; .NET 8)</strong> con un <strong>entorno virtual en 360°</strong> e <strong>interacción sin controles (Hand Tracking)</strong> en <strong>Meta Quest 3</strong>, acompaña a niñas y niños neurodivergentes de <strong>7 a 9 años</strong> en sesiones breves de <strong>15 a 20 minutos</strong> libres de ansiedad.
+                            <strong>ConexIN</strong> (evolución de <strong>EvaluVR 2025</strong>) nace de la colaboración interdisciplinaria entre Psicopedagogía e Ingeniería en Informática de <strong>Santo Tomás Sede Iquique</strong> para llegar a zonas rurales de Tarapacá —<strong>Alto Hospicio, Pozo Almonte, Pica y Huara</strong>— en alianza con <strong>Fundación Collahuasi &amp; Centro Pampa</strong>. Ejecutado en visores autónomos <strong>Meta Quest 3 (sin PC externo)</strong> con <strong>Godot 4.7 (C# &amp; .NET 8)</strong>, entorno 360°, <strong>Hand Tracking</strong> y desplazamiento guiado automático, acompaña a niñas y niños neurodivergentes de <strong>7 a 9 años con TEA y/o Discapacidad Intelectual</strong> en sesiones de <strong>15 a 20 minutos</strong> con locución femenina suave.
                         </p>
 
                         <!-- Franja editorial unificada -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-calm-border bg-white/85 backdrop-blur-sm rounded-2xl border border-calm-border shadow-soft">
                             <div class="p-4">
-                                <span class="block text-[11px] font-extrabold text-forest-700 uppercase tracking-wider">Motor y Entorno 360°</span>
-                                <span class="text-sm font-bold text-forest-950">Godot 4.7 (C# &amp; .NET 8)</span>
+                                <span class="block text-[11px] font-extrabold text-forest-700 uppercase tracking-wider">Visor Autónomo · Sin PC</span>
+                                <span class="text-sm font-bold text-forest-950">Meta Quest 3 · Godot 4.7</span>
                             </div>
                             <div class="p-4">
-                                <span class="block text-[11px] font-extrabold text-forest-700 uppercase tracking-wider">Sin Controles (Quest 3)</span>
-                                <span class="text-sm font-bold text-forest-950">Hand Tracking natural</span>
+                                <span class="block text-[11px] font-extrabold text-forest-700 uppercase tracking-wider">Sin Controles Físicos</span>
+                                <span class="text-sm font-bold text-forest-950">Hand Tracking + Ruta Guiada</span>
                             </div>
                             <div class="p-4">
-                                <span class="block text-[11px] font-extrabold text-forest-700 uppercase tracking-wider">Sesiones Calmas</span>
-                                <span class="text-sm font-bold text-forest-950">15 a 20 minutos · 360°</span>
+                                <span class="block text-[11px] font-extrabold text-forest-700 uppercase tracking-wider">Sesiones Calmas (360°)</span>
+                                <span class="text-sm font-bold text-forest-950">15–20 min · Locución Suave</span>
                             </div>
                         </div>
 
                         <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
-                            <a href="#demo-bosque" class="min-h-[44px] inline-flex items-center justify-center gap-2.5 bg-forest-950 hover:bg-forest-800 text-white font-bold px-6 py-3.5 rounded-2xl shadow-card transition-all">
+                            <a href="#demo-video" class="min-h-[44px] inline-flex items-center justify-center gap-2.5 bg-forest-950 hover:bg-forest-800 text-white font-bold px-6 py-3.5 rounded-2xl shadow-card transition-all">
+                                <span>Ver Demo en Video (7 min)</span>
+                            </a>
+                            <a href="#demo-bosque" class="min-h-[44px] inline-flex items-center justify-center gap-2.5 bg-ambercalm-400 hover:bg-ambercalm-500 text-forest-950 font-bold px-6 py-3.5 rounded-2xl shadow-soft transition-colors">
                                 <span>Probar Mini-Demo VR</span>
                             </a>
-                            <a href="#bateria" class="min-h-[44px] inline-flex items-center justify-center gap-2.5 bg-white/85 hover:bg-white text-forest-950 border border-calm-border font-bold px-6 py-3.5 rounded-2xl transition-colors">
-                                <span>Explorar 12 Actividades</span>
-                            </a>
-                            <a href="#territorio" class="min-h-[44px] inline-flex items-center justify-center gap-2 bg-white/80 hover:bg-white text-forest-950 border border-calm-border font-bold px-5 py-3.5 rounded-2xl transition-colors">
-                                <span>Ruta de Tarapacá</span>
+                            <a href="#habitantes" class="min-h-[44px] inline-flex items-center justify-center gap-2 bg-white/85 hover:bg-white text-forest-950 border border-calm-border font-bold px-5 py-3.5 rounded-2xl transition-colors">
+                                <span>Habitantes del Bosque</span>
                             </a>
                         </div>
                     </div>
@@ -676,39 +736,39 @@
                                     onerror="this.style.display='none'; document.getElementById('fallback-hero-guides').classList.remove('hidden');"
                                 >
                                 <div id="fallback-hero-guides" class="hidden text-center py-4 w-full text-forest-950">
-                                    <p class="text-xs font-semibold text-forest-800 mb-3">Guías amigables del bosque virtual:</p>
-                                    <div class="flex justify-around items-center">
-                                        <div class="animate-float">
-                                            <div class="text-4xl">🦊</div>
+                                    <p class="text-xs font-semibold text-forest-800 mb-3">Guías del bosque virtual 3D:</p>
+                                    <div class="flex justify-around items-center gap-2">
+                                        <div class="animate-float flex flex-col items-center">
+                                            <img src="img/zorro.png" alt="Zorro orientador 3D" class="w-12 h-12 rounded-xl object-contain bg-forest-950 p-1">
                                             <span class="text-xs font-bold block mt-1">Zorro</span>
                                         </div>
-                                        <div class="animate-float" style="animation-delay: 1.5s;">
-                                            <div class="text-4xl">🐿️</div>
+                                        <div class="animate-float flex flex-col items-center" style="animation-delay: 1.5s;">
+                                            <img src="img/ardilla.png" alt="Ardilla exploradora 3D" class="w-12 h-12 rounded-xl object-contain bg-forest-950 p-1">
                                             <span class="text-xs font-bold block mt-1">Ardilla</span>
                                         </div>
-                                        <div class="animate-float" style="animation-delay: 2.5s;">
-                                            <div class="text-4xl">🦉</div>
+                                        <div class="animate-float flex flex-col items-center" style="animation-delay: 2.5s;">
+                                            <img src="img/buho.png" alt="Búho sabio 3D" class="w-12 h-12 rounded-xl object-contain bg-forest-950 p-1">
                                             <span class="text-xs font-bold block mt-1">Búho</span>
                                         </div>
                                     </div>
                                 </div>
                                 <span class="text-[11px] font-bold text-forest-900 mt-2.5 text-center">
-                                    Haz clic para ampliar · Entorno 360° · Fondos VCM e I+E Santo Tomás
+                                    Haz clic para ampliar · Entorno 360° · Evolución EvaluVR 2025
                                 </span>
                             </div>
 
                             <div class="space-y-2.5 text-xs text-slate-200 bg-white/5 p-4 rounded-2xl border border-white/10">
                                 <div class="flex items-start gap-2">
                                     <span class="text-ambercalm-400 font-bold shrink-0">✓</span>
-                                    <span><strong>Arquitectura Técnica:</strong> Desarrollado en <strong>Godot 4.7 (C# &amp; .NET 8)</strong> con escenario inmersivo en <strong>360°</strong>.</span>
+                                    <span><strong>Portabilidad Autónoma:</strong> Visores <strong>Meta Quest 3 (sin PC externo)</strong> con <strong>Godot 4.7 (C# &amp; .NET 8)</strong> en 360°.</span>
                                 </div>
                                 <div class="flex items-start gap-2">
                                     <span class="text-ambercalm-400 font-bold shrink-0">✓</span>
-                                    <span><strong>Hand Tracking sin Controles:</strong> Interacción natural con las manos en <strong>Meta Quest 3</strong>, en sesiones de <strong>15 a 20 minutos</strong>.</span>
+                                    <span><strong>Baja Carga Sensorial:</strong> Hand Tracking sin controles, desplazamiento guiado automático y locución femenina suave.</span>
                                 </div>
                                 <div class="flex items-start gap-2">
                                     <span class="text-ambercalm-400 font-bold shrink-0">✓</span>
-                                    <span><strong>Alianza Territorial:</strong> Articulación junto a <strong>Fundación Collahuasi &amp; Centro Pampa</strong> para cobertura en zonas rurales.</span>
+                                    <span><strong>Trazabilidad Clínica:</strong> Registro objetivo de métricas de desempeño en alianza con <strong>Fundación Collahuasi &amp; Centro Pampa</strong>.</span>
                                 </div>
                             </div>
 
@@ -733,47 +793,343 @@
             </div>
         </section>
 
-        <!-- ==================== PROPÓSITO TERRITORIAL (FICHERO APILADO CON IMÁGENES REALES) ==================== -->
-        <section id="proyecto" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40">
+        <!-- ==================== RECORRIDO VIRTUAL Y DEMO EN VIDEO (~7 MIN) ==================== -->
+        <section id="demo-video" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 pb-10 border-b border-white/15">
-                    <div class="lg:col-span-7 space-y-3 scroll-card-reveal">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block">
-                            Doble Impacto: Equidad Rural + Innovación VR
+                <div class="max-w-3xl mb-8 sm:mb-10 scroll-card-reveal">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block mb-3">
+                        Recorrido Completo en Realidad Virtual · ~7 Minutos
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2.5">
+                        Recorrido Virtual y Demo en Video
+                    </h2>
+                    <p class="text-forest-100 text-sm sm:text-base leading-relaxed">
+                        Observa el recorrido continuo por las <strong>12 actividades interactivas</strong> dentro del bosque virtual en <strong>Godot 4.7</strong> y <strong>Meta Quest 3</strong> (sin PC externo), con desplazamiento guiado automático, locución femenina suave y refuerzos positivos. Usa los accesos rápidos para saltar directamente a cada pilar.
+                    </p>
+                </div>
+
+                <div class="bg-forest-950/90 rounded-3xl p-4 sm:p-7 border border-white/15 shadow-card scroll-card-reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-3">
+                            <div class="rounded-2xl overflow-hidden border border-white/20 bg-black shadow-card">
+                                <video
+                                    id="video-demo-conexin"
+                                    controls
+                                    preload="metadata"
+                                    playsinline
+                                    poster="img/bosque.png"
+                                    class="relative z-10 block w-full aspect-video object-contain bg-black"
+                                >
+                                    <source src="img/demo-conexin.mp4" type="video/mp4">
+                                    Tu navegador no admite reproducción de video HTML5.
+                                </video>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-forest-100 px-1">
+                                <span>Portada inicial: Sendero virtual 3D en Godot 4.7</span>
+                                <button
+                                    type="button"
+                                    onclick="abrirImagenModal('img/bosque.png', 'Escenario 3D del Sendero Virtual en Godot 4.7')"
+                                    class="min-h-[38px] px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-ambercalm-400 font-bold border border-white/15 transition-colors"
+                                >
+                                    Ampliar captura del bosque
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 space-y-3">
+                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400">Saltar por Pilar de Evaluación</span>
+                                <span class="text-[11px] font-semibold text-forest-200">3 Pilares · 12 Pruebas</span>
+                            </div>
+
+                            <div class="space-y-2.5" role="group" aria-label="Marcadores de tiempo del video demostrativo">
+                                <button
+                                    type="button"
+                                    id="video-cap-cognitivas"
+                                    onclick="saltarVideoDemo(0, 'cognitivas')"
+                                    class="min-h-[60px] w-full text-left p-3.5 rounded-2xl bg-ambercalm-400 text-forest-950 border border-ambercalm-400 shadow-sm transition-all flex items-start gap-3"
+                                >
+                                    <span class="px-2.5 py-1 rounded-lg bg-forest-950 text-ambercalm-400 font-extrabold text-xs tabular-nums shrink-0 mt-0.5">00:00</span>
+                                    <span>
+                                        <span class="block text-sm font-extrabold leading-tight">1. Habilidades Cognitivas</span>
+                                        <span class="block text-xs opacity-85 mt-0.5">Atención e inhibición (zorro y ardilla), memoria hasta 10 s y puente del zorro.</span>
+                                    </span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="video-cap-lectoescritura"
+                                    onclick="saltarVideoDemo(135, 'lectoescritura')"
+                                    class="min-h-[60px] w-full text-left p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all flex items-start gap-3"
+                                >
+                                    <span class="px-2.5 py-1 rounded-lg bg-forest-950/90 text-forest-200 font-extrabold text-xs tabular-nums shrink-0 mt-0.5">02:15</span>
+                                    <span>
+                                        <span class="block text-sm font-extrabold leading-tight">2. Habilidades de Lectoescritura</span>
+                                        <span class="block text-xs text-forest-100 mt-0.5">Vocales/consonantes, sonido inicial/final, fonema-grafema, semilla a árbol y sílabas.</span>
+                                    </span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="video-cap-matematico"
+                                    onclick="saltarVideoDemo(315, 'matematico')"
+                                    class="min-h-[60px] w-full text-left p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all flex items-start gap-3"
+                                >
+                                    <span class="px-2.5 py-1 rounded-lg bg-forest-950/90 text-forest-200 font-extrabold text-xs tabular-nums shrink-0 mt-0.5">05:15</span>
+                                    <span>
+                                        <span class="block text-sm font-extrabold leading-tight">3. Razonamiento Lógico-Matemático</span>
+                                        <span class="block text-xs text-forest-100 mt-0.5">Números, orden numérico (0–15), relaciones espaciales y figuras geométricas.</span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <p id="video-capitulo-estado" aria-live="polite" class="text-xs text-forest-100 bg-forest-950/80 border border-white/15 rounded-xl px-3.5 py-2.5 leading-relaxed">
+                                Capítulo listo: <strong>00:00 · Habilidades Cognitivas</strong>. Toca cualquier marcador para iniciar o saltar en el recorrido.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MINI-DEMO VR INTERACTIVO DE 3 ÁREAS (TABLERO DEL BOSQUE) ==================== -->
+        <section id="demo-bosque" class="fondo-salvia border-y border-forest-200/80 py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-8 scroll-card-reveal">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-forest-900 bg-white/90 border border-forest-200 px-3.5 py-1.5 rounded-full inline-block mb-3 shadow-sm">
+                        Experiencia Interactiva · 3 Áreas · Sin Cronómetro
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-forest-950 mb-2">
+                        Mini-Demo VR: Así se Siente el Bosque
+                    </h2>
+                    <p class="text-sm sm:text-base text-forest-950/90">
+                        Prueba directamente un ejercicio rápido de cada una de las <strong>3 áreas evaluadas</strong> (Cognitiva, Lectoescritura y Lógico-Matemático) con retroalimentación inmediata en pantalla.
+                    </p>
+                </div>
+
+                <!-- Tablero Interactivo del Bosque con Consola Amigable -->
+                <div class="rounded-[2rem] bg-calm-base/95 border-2 border-forest-700/20 shadow-[0_22px_50px_-14px_rgba(11,32,23,0.20)] overflow-hidden scroll-card-reveal">
+                    <div class="bg-forest-950 text-white px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-forest-800">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-forest-600" aria-hidden="true"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-ambercalm-400" aria-hidden="true"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-forest-200" aria-hidden="true"></span>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-forest-100 ml-1">Tablero Interactivo del Bosque · EvalúVR</span>
+                        </div>
+                        <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/10 text-ambercalm-400 border border-white/15">
+                            Baja Sobrecarga · Sin Cronómetro Punitivo
                         </span>
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-                            ¿Qué problema resuelve ConexIN?
-                        </h2>
-                        <p class="text-forest-100 text-base sm:text-lg leading-relaxed">
-                            El proyecto nace para descentralizar la <strong>evaluación psicopedagógica especializada</strong> hacia comunas alejadas de los centros urbanos de Tarapacá —<strong>Pozo Almonte, Pica, Huara y sectores de Alto Hospicio</strong>—, superando la baja cobertura de especialistas y las barreras de traslado para familias con niños y niñas neurodivergentes.
-                        </p>
                     </div>
 
-                    <div class="lg:col-span-5 space-y-4 border-l-0 lg:border-l border-white/15 lg:pl-8 text-sm text-forest-100 scroll-card-reveal">
-                        <p class="font-bold text-ambercalm-400 italic text-base">
-                            “Evaluar no es etiquetar, es comprender para apoyar.”
+                    <div class="p-4 sm:p-7">
+                        <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 mb-5" role="tablist" aria-label="Áreas del Mini-Demo VR">
+                            <button
+                                type="button"
+                                id="btn-reto-atencion"
+                                role="tab"
+                                aria-selected="true"
+                                onclick="cargarRetoDemo('atencion')"
+                                class="min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-forest-950 text-ambercalm-400 shadow-sm transition-all text-left sm:text-center"
+                            >
+                                1. Cognitiva: Atención e Inhibición
+                            </button>
+                            <button
+                                type="button"
+                                id="btn-reto-silabas"
+                                role="tab"
+                                aria-selected="false"
+                                onclick="cargarRetoDemo('silabas')"
+                                class="min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-forest-50 text-forest-950 border border-calm-border shadow-sm transition-all text-left sm:text-center"
+                            >
+                                2. Lectoescritura: Sílabas ("mariposa")
+                            </button>
+                            <button
+                                type="button"
+                                id="btn-reto-matematico"
+                                role="tab"
+                                aria-selected="false"
+                                onclick="cargarRetoDemo('matematico')"
+                                class="min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-forest-50 text-forest-950 border border-calm-border shadow-sm transition-all text-left sm:text-center"
+                            >
+                                3. Lógico-Matemático: Orden (0–15)
+                            </button>
+                        </div>
+
+                        <div id="contenedor-reto-demo" role="tabpanel" aria-live="polite" class="rounded-3xl bg-white text-calm-darkText border border-calm-border p-5 sm:p-7 shadow-soft min-h-[520px] lg:h-[430px] flex flex-col justify-center"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HABITANTES DEL BOSQUE VIRTUAL (VISOR INTERACTIVO 3D ESTILO ARCHIVADOR) ==================== -->
+        <section id="habitantes" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10 scroll-card-reveal">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block mb-3">
+                            Modelos 3D Low-Poly · Entorno Sensorial Calmo
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">
+                            Habitantes del Bosque Virtual
+                        </h2>
+                        <p class="text-forest-100 text-sm sm:text-base">
+                            Explora los modelos 3D del entorno en Godot 4.7 y descubre qué rol clínico o estímulo cumple cada personaje y el sendero virtual dentro de la evaluación sin sobrecarga.
                         </p>
-                        <p class="text-xs sm:text-sm leading-relaxed">
-                            <strong class="text-white">Portabilidad en Godot 4.7 &amp; Meta Quest 3:</strong> Entorno virtual 360° en C# / .NET 8 con Hand Tracking sin controles y sesiones de 15 a 20 minutos, escalable junto a <strong class="text-white">Fundación Collahuasi &amp; Centro Pampa</strong>.
-                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            onclick="moverHabitante(-1)"
+                            class="min-h-[44px] px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 shadow-sm transition-colors"
+                            aria-label="Habitante anterior"
+                        >
+                            ← Anterior
+                        </button>
+                        <button
+                            type="button"
+                            onclick="moverHabitante(1)"
+                            class="min-h-[44px] px-4 py-2 rounded-xl bg-ambercalm-400 hover:bg-ambercalm-500 text-forest-950 font-bold text-xs shadow-sm transition-colors"
+                            aria-label="Habitante siguiente"
+                        >
+                            Siguiente →
+                        </button>
                     </div>
                 </div>
 
-                <!-- Fichero apilado de comparativa entre VR y Evaluación Clásica -->
-                <div class="max-w-5xl mx-auto fichero-stack pb-4">
-                    <div class="fichero-tabs" role="tablist" aria-label="Comparativa de enfoques de evaluación">
-                        <button type="button" id="tab-territorial-enfoque" role="tab" aria-selected="true" aria-controls="panel-comparativa" onclick="showComparison('territorial')" class="fichero-tab px-4 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold bg-calm-base text-forest-950 border border-b-0 border-calm-border border-t-4 border-t-ambercalm-500 shadow-md transition-all flex items-center justify-center text-center w-full sm:w-auto">
-                            <span>Impacto Territorial Rural</span>
+                <!-- Archivador Apilado con 7 Pestañas en 1 sola fila -->
+                <div class="fichero-stack pb-4">
+                    <div id="selector-habitantes" class="habitantes-folder-tabs" role="tablist" aria-label="Seleccionar personaje o escenario 3D del bosque"></div>
+                    <div id="visor-habitante" role="tabpanel" aria-live="polite" class="fichero-panel bg-white/95 backdrop-blur-md rounded-3xl sm:rounded-tl-none p-5 sm:p-8 border border-calm-border"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BATERÍA EVALÚVR INTERACTIVA ==================== -->
+        <section id="bateria" class="border-b border-calm-border py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full inline-block mb-3">
+                        Ficha Técnica Oficial · Batería EvalúVR (Godot 4.7 · 360°)
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-forest-950 mb-3">
+                        Explorador de las 12 Actividades Inmersivas
+                    </h2>
+                    <p class="text-forest-950/85 text-sm sm:text-base">
+                        Selecciona un área y haz clic en cada actividad para revisar su relato clínico, los estímulos reales diseñados por Psicopedagogía y su lámina visual completa del bosque virtual:
+                    </p>
+                </div>
+
+                <div class="bg-forest-950/95 text-white rounded-3xl p-5 sm:p-8 shadow-card border border-forest-800">
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 mb-8" role="tablist" aria-label="Áreas de la batería psicopedagógica">
+                        <button type="button" id="area-btn-cognitivas" role="tab" aria-selected="true" onclick="changeArea('cognitivas')" class="min-h-[44px] px-5 py-2.5 rounded-2xl font-bold text-sm bg-ambercalm-400 text-forest-950 flex items-center justify-center gap-2 shadow-sm transition-all">
+                            <span>1. Habilidades Cognitivas (3)</span>
                         </button>
-                        <button type="button" id="tab-conexin-enfoque" role="tab" aria-selected="false" aria-controls="panel-comparativa" onclick="showComparison('conexin')" class="fichero-tab px-4 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold bg-forest-900/90 hover:bg-forest-800 text-forest-100 hover:text-white border border-white/15 shadow-sm transition-all flex items-center justify-center text-center w-full sm:w-auto">
-                            <span>Ventaja del Bosque Virtual 360°</span>
+                        <button type="button" id="area-btn-lectoescritura" role="tab" aria-selected="false" onclick="changeArea('lectoescritura')" class="min-h-[44px] px-5 py-2.5 rounded-2xl font-bold text-sm bg-white/10 text-white hover:bg-white/20 flex items-center justify-center gap-2 transition-all">
+                            <span>2. Lectoescritura (5)</span>
                         </button>
-                        <button type="button" id="tab-tradicional-enfoque" role="tab" aria-selected="false" aria-controls="panel-comparativa" onclick="showComparison('tradicional')" class="fichero-tab px-4 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold bg-forest-900/90 hover:bg-forest-800 text-forest-100 hover:text-white border border-white/15 shadow-sm transition-all flex items-center justify-center text-center w-full sm:w-auto">
-                            <span>Limitaciones del Modelo Clásico</span>
+                        <button type="button" id="area-btn-matematico" role="tab" aria-selected="false" onclick="changeArea('matematico')" class="min-h-[44px] px-5 py-2.5 rounded-2xl font-bold text-sm bg-white/10 text-white hover:bg-white/20 flex items-center justify-center gap-2 transition-all">
+                            <span>3. Razonamiento Lógico-Matemático (4)</span>
                         </button>
                     </div>
 
-                    <div id="panel-comparativa" role="tabpanel" aria-live="polite" class="fichero-panel bg-calm-base text-calm-darkText rounded-3xl sm:rounded-tl-none p-5 sm:p-8 lg:p-10 border border-calm-border min-h-[540px] lg:h-[420px] flex flex-col justify-center scroll-card-reveal"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+                        <div class="lg:col-span-5 lg:min-h-[780px] h-auto flex flex-col justify-between gap-4">
+                            <div class="space-y-2.5" id="lista-actividades" role="tablist" aria-label="Lista de actividades de la batería"></div>
+
+                            <!-- Módulo Interactivo de Métricas Sensoriales VR (equilibra altura de columna) -->
+                            <div class="bg-white/5 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3 shrink-0">
+                                <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+                                    <div>
+                                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-ambercalm-400 block">Calibración Clínica</span>
+                                        <h3 class="text-sm font-extrabold text-white">Métricas Sensoriales VR</h3>
+                                    </div>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-forest-600 ruta-node-active shrink-0" aria-hidden="true"></span>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <button type="button" id="metric-btn-sesion" onclick="selectMetricaVR('sesion')" class="w-full text-left p-2.5 rounded-xl bg-white/10 border border-ambercalm-400/50 transition-all scroll-card-reveal">
+                                        <div class="flex items-center justify-between text-xs mb-1">
+                                            <span class="font-bold text-forest-100">Sesión &amp; Locución</span>
+                                            <span class="font-extrabold text-ambercalm-400">15–20 min · Voz Suave</span>
+                                        </div>
+                                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-4/5 bg-ambercalm-400 rounded-full metric-bar-soft"></div>
+                                        </div>
+                                    </button>
+
+                                    <button type="button" id="metric-btn-control" onclick="selectMetricaVR('control')" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all scroll-card-reveal">
+                                        <div class="flex items-center justify-between text-xs mb-1">
+                                            <span class="font-bold text-forest-100">Control &amp; Ruta</span>
+                                            <span class="font-extrabold text-forest-200">Hand Tracking + Guiado</span>
+                                        </div>
+                                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-full bg-forest-600 rounded-full metric-bar-soft" style="animation-delay: 1s;"></div>
+                                        </div>
+                                    </button>
+
+                                    <button type="button" id="metric-btn-motor" onclick="selectMetricaVR('motor')" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all scroll-card-reveal">
+                                        <div class="flex items-center justify-between text-xs mb-1">
+                                            <span class="font-bold text-forest-100">Visor &amp; Métricas</span>
+                                            <span class="font-extrabold text-white">Quest 3 (Sin PC) · Godot 4.7</span>
+                                        </div>
+                                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-11/12 bg-forest-200 rounded-full metric-bar-soft" style="animation-delay: 2s;"></div>
+                                        </div>
+                                    </button>
+                                </div>
+
+                                <p id="metrica-vr-detalle" aria-live="polite" class="text-xs text-forest-100 bg-forest-900/70 border border-white/10 rounded-xl px-3 py-2 leading-snug">
+                                    Sesiones breves de 15 a 20 minutos con locución femenina suave y sin cronómetro punitivo para prevenir fatiga visual o sobreestimulación.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 bg-calm-base text-calm-darkText rounded-3xl p-5 sm:p-7 pb-6 shadow-card border border-calm-border min-h-[580px] lg:min-h-[780px] h-auto flex flex-col justify-between" id="detalle-actividad" role="tabpanel" aria-live="polite"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== GALERÍA REAL DE DISEÑO DEL ENTORNO VR (CARRUSEL COVERFLOW 3D) ==================== -->
+        <section id="prototipo-real" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40 overflow-x-clip">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-10 scroll-card-reveal">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block mb-3">
+                        Prototipado Visual del Bosque Virtual 360°
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">
+                        Láminas de Diseño de la Batería ConexIN
+                    </h2>
+                    <p class="text-forest-100 text-sm sm:text-base">
+                        Explora las capturas conceptuales desarrolladas para <strong>Godot 4.7</strong> y <strong>Meta Quest 3</strong> en vista de fichero en profundidad. Desliza, usa las flechas o haz clic en la lámina central para ampliarla.
+                    </p>
+                </div>
+
+                <!-- Carrusel Coverflow / Fichero en Profundidad -->
+                <div id="coverflow-deck" class="coverflow-stage min-h-[460px] sm:min-h-[500px]" role="region" aria-roledescription="carrusel" aria-label="Láminas de diseño del bosque virtual 360°"></div>
+
+                <!-- Barra inferior en una sola fila horizontal centrada (sin contador) -->
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-2 lg:flex-nowrap">
+                    <button
+                        type="button"
+                        onclick="moverCoverflow(-1)"
+                        class="h-10 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                        aria-label="Lámina anterior"
+                    >
+                        <span>←</span> <span>Anterior</span>
+                    </button>
+
+                    <div id="coverflow-dots" class="contents" role="tablist" aria-label="Seleccionar lámina de diseño"></div>
+
+                    <button
+                        type="button"
+                        onclick="moverCoverflow(1)"
+                        class="h-10 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                        aria-label="Lámina siguiente"
+                    >
+                        <span>Siguiente</span> <span>→</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -886,187 +1242,84 @@
                     </div>
                 </div>
 
-            </div>
-        </section>
-
-        <!-- ==================== MINI-DEMO VR INTERACTIVO DE 3 ÁREAS (PROTAGONISMO) ==================== -->
-        <section id="demo-bosque" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-2xl mb-8 scroll-card-reveal">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block mb-3">
-                        Experiencia Interactiva · 3 Áreas · Sin Cronómetro
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">
-                        Mini-Demo VR: Así se Siente el Bosque
-                    </h2>
-                    <p class="text-sm sm:text-base text-forest-100">
-                        Prueba directamente un ejercicio rápido de cada una de las <strong>3 áreas evaluadas</strong> (Cognitiva, Lectoescritura y Lógico-Matemático) con retroalimentación inmediata en pantalla.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 mb-6" role="tablist" aria-label="Áreas del Mini-Demo VR">
-                    <button
-                        type="button"
-                        id="btn-reto-atencion"
-                        role="tab"
-                        aria-selected="true"
-                        onclick="cargarRetoDemo('atencion')"
-                        class="min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ambercalm-400 text-forest-950 shadow-sm transition-all text-left sm:text-center"
-                    >
-                        1. Cognitiva: Atención e Inhibición
-                    </button>
-                    <button
-                        type="button"
-                        id="btn-reto-silabas"
-                        role="tab"
-                        aria-selected="false"
-                        onclick="cargarRetoDemo('silabas')"
-                        class="min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all text-left sm:text-center"
-                    >
-                        2. Lectoescritura: Sílabas ("mariposa")
-                    </button>
-                    <button
-                        type="button"
-                        id="btn-reto-matematico"
-                        role="tab"
-                        aria-selected="false"
-                        onclick="cargarRetoDemo('matematico')"
-                        class="min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all text-left sm:text-center"
-                    >
-                        3. Lógico-Matemático: Orden (0–15)
-                    </button>
-                </div>
-
-                <div id="contenedor-reto-demo" role="tabpanel" aria-live="polite" class="rounded-3xl bg-calm-base/95 text-calm-darkText border border-calm-border p-5 sm:p-8 shadow-card min-h-[520px] lg:h-[430px] flex flex-col justify-center scroll-card-reveal"></div>
-            </div>
-        </section>
-
-        <!-- ==================== BATERÍA EVALÚVR INTERACTIVA ==================== -->
-        <section id="bateria" class="border-b border-calm-border py-16 sm:py-24">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-                    <span class="text-xs font-bold uppercase tracking-wider text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full inline-block mb-3">
-                        Ficha Técnica Oficial · Batería EvalúVR (Godot 4.7 · 360°)
-                    </span>
-                    <h2 class="text-3xl sm:text-5xl font-extrabold text-forest-950 mb-3">
-                        Explorador de las 12 Actividades Inmersivas
-                    </h2>
-                    <p class="text-forest-950/85 text-sm sm:text-base">
-                        Selecciona un área y haz clic en cada actividad para revisar su relato clínico, los estímulos reales diseñados por Psicopedagogía y su lámina visual completa del bosque virtual:
-                    </p>
-                </div>
-
-                <div class="bg-forest-950/95 text-white rounded-3xl p-5 sm:p-8 shadow-card border border-forest-800">
-                    <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3 mb-8" role="tablist" aria-label="Áreas de la batería psicopedagógica">
-                        <button type="button" id="area-btn-cognitivas" role="tab" aria-selected="true" onclick="changeArea('cognitivas')" class="min-h-[44px] px-5 py-2.5 rounded-2xl font-bold text-sm bg-ambercalm-400 text-forest-950 flex items-center justify-center gap-2 shadow-sm transition-all">
-                            <span>1. Habilidades Cognitivas (3)</span>
-                        </button>
-                        <button type="button" id="area-btn-lectoescritura" role="tab" aria-selected="false" onclick="changeArea('lectoescritura')" class="min-h-[44px] px-5 py-2.5 rounded-2xl font-bold text-sm bg-white/10 text-white hover:bg-white/20 flex items-center justify-center gap-2 transition-all">
-                            <span>2. Lectoescritura (5)</span>
-                        </button>
-                        <button type="button" id="area-btn-matematico" role="tab" aria-selected="false" onclick="changeArea('matematico')" class="min-h-[44px] px-5 py-2.5 rounded-2xl font-bold text-sm bg-white/10 text-white hover:bg-white/20 flex items-center justify-center gap-2 transition-all">
-                            <span>3. Razonamiento Lógico-Matemático (4)</span>
-                        </button>
+                <!-- Bloque 3: Alianzas Territoriales e Impacto Institucional -->
+                <div class="pt-6 border-t border-forest-900/15">
+                    <div class="mb-6">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-forest-800 bg-forest-100 px-3 py-1 rounded-full inline-block mb-2">
+                            Ecosistema Colaborativo · Tarapacá
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-forest-950">
+                            Alianzas Territoriales y Proyección
+                        </h3>
                     </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-                        <div class="lg:col-span-5 lg:min-h-[780px] h-auto flex flex-col justify-between gap-4">
-                            <div class="space-y-2.5" id="lista-actividades" role="tablist" aria-label="Lista de actividades de la batería"></div>
-
-                            <!-- Módulo Interactivo de Métricas Sensoriales VR (equilibra altura de columna) -->
-                            <div class="bg-white/5 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3 shrink-0">
-                                <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
-                                    <div>
-                                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-ambercalm-400 block">Calibración Clínica</span>
-                                        <h3 class="text-sm font-extrabold text-white">Métricas Sensoriales VR</h3>
-                                    </div>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-forest-600 ruta-node-active shrink-0" aria-hidden="true"></span>
-                                </div>
-
-                                <div class="space-y-2">
-                                    <button type="button" id="metric-btn-sesion" onclick="selectMetricaVR('sesion')" class="w-full text-left p-2.5 rounded-xl bg-white/10 border border-ambercalm-400/50 transition-all scroll-card-reveal">
-                                        <div class="flex items-center justify-between text-xs mb-1">
-                                            <span class="font-bold text-forest-100">Sesión</span>
-                                            <span class="font-extrabold text-ambercalm-400">15–20 min</span>
-                                        </div>
-                                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                                            <div class="h-full w-4/5 bg-ambercalm-400 rounded-full metric-bar-soft"></div>
-                                        </div>
-                                    </button>
-
-                                    <button type="button" id="metric-btn-control" onclick="selectMetricaVR('control')" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all scroll-card-reveal">
-                                        <div class="flex items-center justify-between text-xs mb-1">
-                                            <span class="font-bold text-forest-100">Control</span>
-                                            <span class="font-extrabold text-forest-200">Hand Tracking 360°</span>
-                                        </div>
-                                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                                            <div class="h-full w-full bg-forest-600 rounded-full metric-bar-soft" style="animation-delay: 1s;"></div>
-                                        </div>
-                                    </button>
-
-                                    <button type="button" id="metric-btn-motor" onclick="selectMetricaVR('motor')" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all scroll-card-reveal">
-                                        <div class="flex items-center justify-between text-xs mb-1">
-                                            <span class="font-bold text-forest-100">Motor</span>
-                                            <span class="font-extrabold text-white">Godot 4.7 (C# · .NET 8)</span>
-                                        </div>
-                                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                                            <div class="h-full w-11/12 bg-forest-200 rounded-full metric-bar-soft" style="animation-delay: 2s;"></div>
-                                        </div>
-                                    </button>
-                                </div>
-
-                                <p id="metrica-vr-detalle" aria-live="polite" class="text-xs text-forest-100 bg-forest-900/70 border border-white/10 rounded-xl px-3 py-2 leading-snug">
-                                    Sesiones breves de 15 a 20 minutos sin cronómetro punitivo para prevenir fatiga cognitiva y sobrecarga sensorial.
-                                </p>
-                            </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-calm-border shadow-soft scroll-card-reveal">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700 block mb-1">01 · Escuelas</span>
+                            <h4 class="text-base font-extrabold text-forest-950 mb-1.5">Establecimientos Educativos Locales</h4>
+                            <p class="text-xs text-calm-secondaryText leading-relaxed">Validación directa en aulas de educación especial y escuelas rurales de Alto Hospicio y Pozo Almonte.</p>
                         </div>
-                        <div class="lg:col-span-7 bg-calm-base text-calm-darkText rounded-3xl p-5 sm:p-7 pb-6 shadow-card border border-calm-border min-h-[580px] lg:min-h-[780px] h-auto flex flex-col justify-between" id="detalle-actividad" role="tabpanel" aria-live="polite"></div>
+                        <div class="bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-calm-border shadow-soft scroll-card-reveal">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700 block mb-1">02 · Territorio</span>
+                            <h4 class="text-base font-extrabold text-forest-950 mb-1.5">Fundación Collahuasi &amp; Centro Pampa</h4>
+                            <p class="text-xs text-calm-secondaryText leading-relaxed">Articulación estratégica en Pica y Tamarugal para acercar atención especializada a niñeces con TEA y/o Discapacidad Intelectual.</p>
+                        </div>
+                        <div class="bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-calm-border shadow-soft scroll-card-reveal">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700 block mb-1">03 · Escalabilidad</span>
+                            <h4 class="text-base font-extrabold text-forest-950 mb-1.5">Diagnóstico Participativo &amp; Transferencia</h4>
+                            <p class="text-xs text-calm-secondaryText leading-relaxed">Co-construcción con familias y profesionales locales para generar un protocolo replicable hacia Huara y comunas aisladas.</p>
+                        </div>
+                        <div class="bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-calm-border shadow-soft scroll-card-reveal">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-ambercalm-600 block mb-1">04 · Trayectoria</span>
+                            <h4 class="text-base font-extrabold text-forest-950 mb-1.5">Reconocimiento Institucional y Nacional</h4>
+                            <p class="text-xs text-calm-secondaryText leading-relaxed">Top 16 Nacional en Innovación Social (evolución EvaluVR 2025) respaldada por Fondos VCM e I+E Santo Tomás.</p>
+                        </div>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- ==================== GALERÍA REAL DE DISEÑO DEL ENTORNO VR (CARRUSEL COVERFLOW 3D) ==================== -->
-        <section id="prototipo-real" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40 overflow-x-clip">
+        <!-- ==================== PROPÓSITO TERRITORIAL (FICHERO APILADO CON IMÁGENES REALES) ==================== -->
+        <section id="proyecto" class="velo-bosque text-white py-16 sm:py-20 border-b border-forest-800/40">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl mx-auto text-center mb-10 scroll-card-reveal">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block mb-3">
-                        Prototipado Visual del Bosque Virtual 360°
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">
-                        Láminas de Diseño de la Batería ConexIN
-                    </h2>
-                    <p class="text-forest-100 text-sm sm:text-base">
-                        Explora las capturas conceptuales desarrolladas para <strong>Godot 4.7</strong> y <strong>Meta Quest 3</strong> en vista de fichero en profundidad. Desliza, usa las flechas o haz clic en la lámina central para ampliarla.
-                    </p>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12 pb-10 border-b border-white/15">
+                    <div class="lg:col-span-7 space-y-3 scroll-card-reveal">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-ambercalm-400 bg-white/10 px-3.5 py-1.5 rounded-full inline-block">
+                            Doble Impacto: Equidad Rural + Evolución EvaluVR 2025
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                            ¿Qué problema resuelve ConexIN?
+                        </h2>
+                        <p class="text-forest-100 text-base sm:text-lg leading-relaxed">
+                            El proyecto nace para descentralizar la <strong>evaluación psicopedagógica especializada</strong> hacia comunas rurales y alejadas de Tarapacá —<strong>Alto Hospicio, Pozo Almonte, Pica y Huara</strong>—, acompañando a niñas y niños de <strong>7 a 9 años con TEA y/o Discapacidad Intelectual</strong> sin barreras geográficas ni sobrecarga evaluativa.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-4 border-l-0 lg:border-l border-white/15 lg:pl-8 text-sm text-forest-100 scroll-card-reveal">
+                        <p class="font-bold text-ambercalm-400 italic text-base">
+                            “Evaluar no es etiquetar, es comprender para apoyar.”
+                        </p>
+                        <p class="text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-white">Visores autónomos Meta Quest 3 (sin PC externo):</strong> Entorno 360° en Godot 4.7 (C# &amp; .NET 8) con Hand Tracking, desplazamiento guiado automático, locución femenina suave y trazabilidad de métricas de desempeño en alianza con <strong class="text-white">Fundación Collahuasi &amp; Centro Pampa</strong>.
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Carrusel Coverflow / Fichero en Profundidad -->
-                <div id="coverflow-deck" class="coverflow-stage min-h-[460px] sm:min-h-[500px]" role="region" aria-roledescription="carrusel" aria-label="Láminas de diseño del bosque virtual 360°"></div>
+                <!-- Fichero apilado de comparativa entre VR y Evaluación Clásica -->
+                <div class="max-w-5xl mx-auto fichero-stack pb-4">
+                    <div class="fichero-tabs" role="tablist" aria-label="Comparativa de enfoques de evaluación">
+                        <button type="button" id="tab-territorial-enfoque" role="tab" aria-selected="true" aria-controls="panel-comparativa" onclick="showComparison('territorial')" class="fichero-tab px-4 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold bg-calm-base text-forest-950 border border-b-0 border-calm-border border-t-4 border-t-ambercalm-500 shadow-md transition-all flex items-center justify-center text-center w-full sm:w-auto">
+                            <span>Impacto Territorial Rural</span>
+                        </button>
+                        <button type="button" id="tab-conexin-enfoque" role="tab" aria-selected="false" aria-controls="panel-comparativa" onclick="showComparison('conexin')" class="fichero-tab px-4 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold bg-forest-900/90 hover:bg-forest-800 text-forest-100 hover:text-white border border-white/15 shadow-sm transition-all flex items-center justify-center text-center w-full sm:w-auto">
+                            <span>Ventaja del Bosque Virtual 360°</span>
+                        </button>
+                        <button type="button" id="tab-tradicional-enfoque" role="tab" aria-selected="false" aria-controls="panel-comparativa" onclick="showComparison('tradicional')" class="fichero-tab px-4 sm:px-5 py-3 rounded-t-2xl text-xs sm:text-sm font-bold bg-forest-900/90 hover:bg-forest-800 text-forest-100 hover:text-white border border-white/15 shadow-sm transition-all flex items-center justify-center text-center w-full sm:w-auto">
+                            <span>Limitaciones del Modelo Clásico</span>
+                        </button>
+                    </div>
 
-                <!-- Barra inferior en una sola fila horizontal centrada (sin contador) -->
-                <div class="mt-6 flex flex-wrap items-center justify-center gap-2 lg:flex-nowrap">
-                    <button
-                        type="button"
-                        onclick="moverCoverflow(-1)"
-                        class="h-10 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                        aria-label="Lámina anterior"
-                    >
-                        <span>←</span> <span>Anterior</span>
-                    </button>
-
-                    <div id="coverflow-dots" class="contents" role="tablist" aria-label="Seleccionar lámina de diseño"></div>
-
-                    <button
-                        type="button"
-                        onclick="moverCoverflow(1)"
-                        class="h-10 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                        aria-label="Lámina siguiente"
-                    >
-                        <span>Siguiente</span> <span>→</span>
-                    </button>
+                    <div id="panel-comparativa" role="tabpanel" aria-live="polite" class="fichero-panel bg-calm-base text-calm-darkText rounded-3xl sm:rounded-tl-none p-5 sm:p-8 lg:p-10 border border-calm-border min-h-[540px] lg:h-[420px] flex flex-col justify-center scroll-card-reveal"></div>
                 </div>
             </div>
         </section>
@@ -1290,7 +1543,9 @@
                                 </li>
                             </ul>
                         </div>
-                        <p class="text-[11px] text-slate-600 mt-6 pt-4 border-t border-calm-border">Plataforma web universal con foco en baja sobrecarga cognitiva.</p>
+                        <p class="text-[11px] font-semibold text-forest-900 mt-6 pt-4 border-t border-calm-border">
+                            <strong class="text-ambercalm-600">Crédito Web:</strong> Equipo DELTA · Diseño y desarrollo de la plataforma web informativa e interactiva con baja sobrecarga cognitiva.
+                        </p>
                     </div>
 
                 </div>
@@ -1362,8 +1617,8 @@
                 </div>
             </div>
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400 text-center sm:text-left">
-                <p>© 2026 Proyecto ConexIN · Fondos VCM e I+E Santo Tomás Sede Iquique.</p>
-                <p>Diseño universal con pautas de accesibilidad cognitiva y baja sobrecarga sensorial.</p>
+                <p>© 2026 Proyecto ConexIN · Fondos VCM e I+E Santo Tomás Sede Iquique · Evolución EvaluVR 2025.</p>
+                <p>Plataforma web diseñada y desarrollada por <strong class="text-ambercalm-400">Equipo DELTA</strong> · Accesibilidad cognitiva y baja sobrecarga sensorial.</p>
             </div>
         </div>
     </footer>
@@ -1378,12 +1633,11 @@
                 </svg>
                 <span class="text-[10px] font-bold leading-none">Inicio</span>
             </a>
-            <a href="#territorio" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-forest-900 text-forest-100 hover:text-white px-1 py-1 transition-colors">
+            <a href="#demo-video" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-forest-900 text-ambercalm-400 hover:text-white px-1 py-1 transition-colors">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                    <circle cx="12" cy="10" r="3"/>
+                    <polygon points="5 3 19 12 5 21 5 3"/>
                 </svg>
-                <span class="text-[10px] font-bold leading-none">Territorio</span>
+                <span class="text-[10px] font-bold leading-none">Video VR</span>
             </a>
             <a href="#bateria" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-forest-900 text-forest-100 hover:text-white px-1 py-1 transition-colors">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1392,11 +1646,12 @@
                 </svg>
                 <span class="text-[10px] font-bold leading-none">Batería VR</span>
             </a>
-            <a href="#demo-bosque" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-forest-900 text-ambercalm-400 hover:text-white px-1 py-1 transition-colors">
+            <a href="#territorio" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-forest-900 text-forest-100 hover:text-white px-1 py-1 transition-colors">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="5 3 19 12 5 21 5 3"/>
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
                 </svg>
-                <span class="text-[10px] font-bold leading-none">Mini-Demo</span>
+                <span class="text-[10px] font-bold leading-none">Territorio</span>
             </a>
             <a href="#equipo" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-forest-900 text-forest-100 hover:text-white px-1 py-1 transition-colors">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

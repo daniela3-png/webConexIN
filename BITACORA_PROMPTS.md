@@ -220,3 +220,55 @@
 - **Eliminación completa de `clip-path` y `animation-timeline: view()`:** Se removieron por completo `@keyframes appear`, `animation-timeline: view()` y `animation-range` en [index.html](index.html) para evitar recortes visuales en tarjetas y carruseles.
 - **Transición segura y 100 % visible (`.scroll-card-reveal`):** Se reemplazó por una transición suave de `opacity` y `transform: translateY(18px)` controlada con `.is-hidden`, acompañada en `initScrollRevealFallback()` de [script.js](script.js) por un `IntersectionObserver` (`threshold: 0.08`) y un `setTimeout` de seguridad a `800ms` que quita `.is-hidden` de todos los elementos para asegurar visibilidad total al final del scroll y bajo `body.no-motion` / `prefers-reduced-motion: reduce`.
 - **Restauración de Carrusel 360° (`#coverflow-deck`) y Consultor IA (`#asistente-ia`):** Se fijó `min-h-[460px] sm:min-h-[500px]` explícito en `#coverflow-deck`, y la tarjeta de **Consultor Rápido ConexIN** quedó centrada y sin recortes con `w-full max-w-4xl mx-auto rounded-3xl overflow-hidden` junto con `opacity: 1` garantizada en `#equipo` y **Docentes Asesores**.
+
+---
+
+## 18. Actualización Integral para Exposición Presencial y Móvil QR (`feat/contenido-expo-delta`)
+
+- **Integración de nuevos recursos multimedia (`img/`):**
+  - Se enlazaron los 6 modelos 3D low-poly (`img/zorro.png`, `img/ardilla.png`, `img/conejo.png`, `img/lobo.png`, `img/buho.png`, `img/ciervo.png`), la captura del sendero 3D en Godot (`img/bosque.png`) y el video demostrativo completo (`img/demo-conexin.mp4`) en [index.html](index.html) y [script.js](script.js).
+- **Alineación oficial de contenidos (`index.html`, `script.js`, `api/conexin.js`):**
+  - Se incorporó la propuesta de valor (*"Innovación inmersiva para una evaluación psicopedagógica inclusiva"*), evolución desde **EvaluVR 2025**, público neurodivergente de **7 a 9 años con TEA y/o Discapacidad Intelectual**, los 4 ejes de **Alianzas Territoriales** (*Establecimientos Educativos Locales*, *Fundación Collahuasi & Centro Pampa*, *Diagnóstico Participativo & Protocolo de Transferencia*, *Reconocimiento Institucional y Nacional*), las secuencias visuales de **hasta 10 segundos** en Memoria a Corto Plazo y especificaciones técnicas reales en **Meta Quest 3 (sin PC externo)**, **desplazamiento guiado automático**, **locución femenina suave** y **trazabilidad de métricas de desempeño**.
+- **Nuevas secciones interactivas optimizadas para stand (PC) y lectura por QR (móvil):**
+  - **Recorrido Virtual y Demo en Video (`#demo-video`):** Reproductor accesible con `poster="img/bosque.png"`, controles táctiles amplios y botones de acceso rápido (`saltarVideoDemo()` + sincronización `timeupdate` en [script.js](script.js)) hacia `00:00` (*Habilidades Cognitivas*), `02:15` (*Lectoescritura*) y `05:15` (*Razonamiento Lógico-Matemático*).
+  - **Habitantes del Bosque Virtual (`#habitantes`):** Visor spotlight único (`initHabitantesViewer()`, `selectHabitante()`, `moverHabitante()`) sobre un escenario degradado forestal oscuro de alto contraste para los renders neutros, detallando rol sensorial, actividades vinculadas y ampliación modal sin saturar con grillas pesadas.
+  - **Crédito web a Equipo DELTA y actualización ScrollSpy:** Se destacó la autoría de **Equipo DELTA** en el diseño y desarrollo de la plataforma web informativa e interactiva junto a todo el equipo interdisciplinario y se actualizó `SCROLLSPY_SECTIONS` con las nuevas secciones, conservando el escalado tipográfico `--text-scale`, el carrusel de docentes y las transiciones seguras sin `clip-path`.
+
+---
+
+## 19. Recodificación Web Universal de Video (`H.264` + `AAC`) y Miniaturas Reales en Mini-Demo
+
+- **Reparación de reproducción visual de `img/demo-conexin.mp4`:** Se diagnosticó que el video original estaba codificado en HEVC/H.265 (`hvc1`), motivo por el cual los navegadores reproducían únicamente el audio dejando congelado el póster inicial (`img/bosque.png`). Se recodificó a formato web universal **H.264 (`avc1`, `yuv420p`, `h264_mf`) + audio AAC (`mp4a`, 128 kb/s) + `-movflags +faststart`** para inicio inmediato tanto en PC como en dispositivos móviles, y se removió `backdrop-blur-md` / `object-cover` del contenedor de `#video-demo-conexin` en [index.html](index.html) asegurando renderizado limpio sin overlays.
+- **Renders 3D reales en la Mini-Demo VR (`Área 1 · Cognitiva`):** En `renderRetoDemo()` de [script.js](script.js), se reemplazaron los emojis de animales (`🦊`, `🐇`, `🐿️`) por las imágenes oficiales `img/zorro.png`, `img/conejo.png` e `img/ardilla.png` (`w-16 h-16 rounded-xl object-cover`), manteniendo un ícono SVG minimalista para *Hongo (distractor)* en sintonía con la baja carga cognitiva.
+
+---
+
+## 20. Restauración de Íconos Limpios en la Mini-Demo VR (`Área 1 · Cognitiva`)
+
+- **Uniformidad visual y baja carga cognitiva en Mini-Demo:** En `renderRetoDemo()` de [script.js](script.js), se restauraron los íconos limpios anteriores (`🦊`, `🐇`, `🐿️`, `🍄`) en las 4 tarjetas interactivas de *Área 1 · Cognitiva (Atención e Inhibición)* (*Zorro*, *Conejo (distractor)*, *Ardilla* y *Hongo (distractor)*) para conservar consistencia visual directa entre sí.
+- **Preservación de renders 3D y video:** Se mantienen intactos `img/zorro.png`, `img/ardilla.png`, `img/conejo.png`, `img/lobo.png`, `img/buho.png`, `img/ciervo.png` e `img/bosque.png` en la galería **Habitantes del Bosque Virtual** (`#habitantes`) y en el reproductor de video (`#demo-video`), trabajando sobre la rama `feat/contenido-expo-delta`.
+
+---
+
+## 21. Reordenamiento para Exposición Presencial (Experiencia VR Primero, Respaldo Institucional Después)
+
+- **Nueva jerarquía de secciones en [index.html](index.html):** Se reorganizó el flujo de `<main>` priorizando la vivencia inmersiva e interactiva para visitantes del stand (PC) y teléfonos vía QR:
+  1. Hero / Portada (`#inicio`) con accesos directos hacia el recorrido en video y la experiencia interactiva.
+  2. Recorrido Virtual y Demo en Video (`#demo-video`, `img/demo-conexin.mp4` con accesos a los 3 pilares).
+  3. Mini-Demo VR Interactivo de 3 Pilares (`#demo-bosque`, manteniendo los íconos limpios restaurados).
+  4. Habitantes del Bosque Virtual 3D (`#habitantes`).
+  5. Arquitectura de Evaluación (3 pilares y 12 actividades en `#bateria`) junto a Láminas 360° (`#prototipo-real`).
+  6. Impacto Territorial, Comunas y Alianzas (`#territorio` y `#proyecto`, evolución EvaluVR 2025, Fundación Collahuasi, Centro Pampa y escuelas rurales).
+  7. Consultor IA (`#asistente-ia`), Equipo Interdisciplinario, Docentes Asesores y Créditos de Grupo Alfa y Equipo DELTA (`#equipo`).
+- **Sincronización de contraste, navegación y ScrollSpy:** Se alternó la superficie visual claro/oscuro entre `#demo-bosque` (claro) y `#habitantes` (oscuro `.velo-bosque`) junto con sus estilos de pestañas en `cargarRetoDemo()` y `renderHabitanteVisor()`, actualizando `<nav id="desktop-nav">`, `<nav id="mobile-bottom-nav">` y `SCROLLSPY_SECTIONS` / `MOBILE_SCROLLSPY_MAP` en [script.js](script.js) para coincidir con el nuevo orden en escritorio y móviles.
+
+---
+
+## 22. Pestañas en 1 Fila Estilo Archivador (`Habitantes`) y Tablero Lúdico Salvia (`Mini-Demo`)
+
+- **Galería "Habitantes del Bosque Virtual" (`#habitantes`) estilo archivador en una sola fila:**
+  - Se compactó la etiqueta de la séptima pestaña a **Sendero Virtual 3D** (`tabLabel` en [script.js](script.js)) manteniendo el título completo dentro de la ficha, junto a `.habitantes-folder-tabs` en [index.html](index.html) para alinear las 7 pestañas en **una sola fila horizontal** en escritorio y habilitar desplazamiento táctil horizontal fluido en móvil.
+  - Se integraron las pestañas `rounded-t-2xl` directamente sobre el borde superior de `#visor-habitante` (`.fichero-stack` + `.fichero-panel`) con elevación y transición suave `.ficha-animada` al cambiar de habitante, respetando `body.no-motion` y `prefers-reduced-motion: reduce`.
+- **Mini-Demo VR (`#demo-bosque`) con fondo salvia y tablero lúdico calmo:**
+  - Se reemplazó el fondo claro plano por el degradado verde salvia natural `.fondo-salvia` destacando el **Tablero Interactivo del Bosque** con consola superior amigable en [index.html](index.html).
+  - En `renderRetoDemo()` y `renderDemoFeedbackBar()` de [script.js](script.js), las tarjetas de interacción incorporaron elevación suave hover/active (`.demo-card-interactive`), borde verde esmeralda con micro-rebote al acertar (`.demo-acierto-bounce`), ámbar calmo para distractores y celebración discreta (`.demo-sparkle-dot`) al completar `2 / 2` objetivos.

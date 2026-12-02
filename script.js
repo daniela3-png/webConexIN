@@ -29,13 +29,13 @@ const ACTIVIDADES = {
       guia: 'Exploración del Bosque',
       imagen: 'img/vr-memoria.png',
       proposito:
-        'Observar durante 5 segundos una serie de elementos del bosque que luego desaparecen para evocarlos y seleccionarlos sin controles.',
+        'Observar secuencias visuales de hasta 10 segundos con elementos del bosque que luego desaparecen para evocarlos y seleccionarlos con las manos sin controles.',
       estimulo:
-        'Objetos de la ficha técnica: Hongo, Ardilla, Pájaro, Flor y Sol (con apoyo visual y auditivo).',
+        'Secuencias visuales hasta 10 s: Hongo, Ardilla, Pájaro, Flor y Sol (con apoyo visual y auditivo guiado).',
       criterio:
-        'Retención, evocación y recuperación de información visual y auditiva tras un intervalo.',
+        'Retención, evocación y recuperación de información visual y auditiva tras un intervalo breve.',
       ajuste:
-        'Intervalo visualizado con reloj de arena calmo y selección sin presión punitiva.'
+        'Intervalo visualizado con ritmo calmo y selección sin presión punitiva ni sobresaltos.'
     },
     {
       id: 3,
@@ -141,45 +141,45 @@ const ACTIVIDADES = {
     },
     {
       id: 10,
-      nombre: 'Orden de Números',
+      nombre: 'Orden Numérico (0 al 15)',
       guia: 'Ardilla Exploradora',
       imagen: 'img/vr-matematico.png',
       proposito:
-        'Ordenar una serie de números de manera ascendente (menor a mayor) o descendente en el sendero.',
+        'Ordenar una serie de números de manera ascendente (menor a mayor) o descendente en el sendero guiado del bosque.',
       estimulo:
-        'Secuencias numéricas dentro del rango del 0 al 15 arrastrables hacia círculos base.',
+        'Secuencias numéricas dentro del rango del 0 al 15 arrastrables hacia círculos base con Hand Tracking.',
       criterio:
         'Comprensión de magnitud, antecesor y sucesor numérico.',
       ajuste:
-        'Zonas de destino iluminadas en verde para facilitar la motricidad sin controles.'
+        'Zonas de destino iluminadas en verde suave para facilitar la motricidad sin controles.'
     },
     {
       id: 11,
-      nombre: 'Relaciones de Posición',
+      nombre: 'Relaciones Espaciales',
       guia: 'Zorro Orientador',
       imagen: 'img/vr-matematico.png',
       proposito:
-        'Identificar la ubicación espacial de animales y objetos respecto a un punto de referencia.',
+        'Identificar la ubicación espacial de animales y objetos del bosque respecto a un punto de referencia.',
       estimulo:
         'Desde la perspectiva del árbol: al lado, abajo, arriba, delante, detrás, lejos, cerca, izquierda y derecha (ej. conejo detrás del árbol).',
       criterio:
         'Orientación espacial y comprensión de conceptos topológicos básicos.',
       ajuste:
-        'Tarjetas ilustradas con texto claro de apoyo debajo de cada escena.'
+        'Tarjetas ilustradas con texto claro y locución femenina pausada de apoyo.'
     },
     {
       id: 12,
-      nombre: 'Reconocimiento de Figuras Geométricas',
+      nombre: 'Figuras Geométricas en el Bosque',
       guia: 'Búho Sabio',
       imagen: 'img/vr-matematico.png',
       proposito:
-        'Identificar y seleccionar figuras geométricas presentes en los elementos del entorno virtual.',
+        'Identificar y seleccionar figuras geométricas presentes en los elementos del entorno virtual 360°.',
       estimulo:
-        'Figuras oficiales: Círculo, Triángulo, Cuadrado y Rectángulo sobre troncos del bosque.',
+        'Figuras oficiales: Círculo, Triángulo, Cuadrado y Rectángulo integradas en troncos del bosque.',
       criterio:
         'Discriminación de formas geométricas básicas por sus atributos visuales.',
       ajuste:
-        'Doble codificación (forma + color contrastante) y refuerzo positivo del Búho.'
+        'Doble codificación (forma + color contrastante) y refuerzos positivos del Búho.'
     }
   ]
 };
@@ -216,21 +216,21 @@ const ENFOQUES = {
     badge: 'Justicia Territorial · Tarapacá'
   },
   conexin: {
-    titulo: 'Arquitectura Técnica · Godot 4.7 + Meta Quest 3',
-    subtitulo: 'Entorno 360° e Interacción Sin Controles (Hand Tracking)',
-    desc: 'Desarrollado en Godot 4.7 (C# & .NET 8), ConexIN sumerge al estudiante en un bosque virtual en 360° con sesiones breves de 15 a 20 minutos, guiadas por interacción natural con las manos (Hand Tracking) en Meta Quest 3.',
+    titulo: 'Arquitectura Técnica · Visores Autónomos Meta Quest 3 (Sin PC)',
+    subtitulo: 'Entorno 360°, Hand Tracking y Desplazamiento Guiado Automático',
+    desc: 'Evolución de EvaluVR 2025 desarrollada en Godot 4.7 (C# & .NET 8) para visores autónomos Meta Quest 3 sin PC externo. El entorno 360° evita fatiga visual o sobreestimulación mediante sesiones de 15 a 20 minutos con locución femenina suave.',
     puntos: [
-      'Reduce el estrés evaluativo y la ansiedad: "Evaluar no es etiquetar, es comprender para apoyar."',
-      'Hand Tracking sin controles físicos, eliminando barreras de motricidad fina o adaptación a mandos.',
-      'Estímulos sensoriales calmados (baja sobrecarga visual/auditiva) en sesiones de 15 a 20 minutos.',
-      'Registro objetivo y automatizado de tiempos de respuesta, inhibición y precisión en Godot 4.7.'
+      'Reduce la ansiedad evaluativa: "Evaluar no es etiquetar, es comprender para apoyar."',
+      'Hand Tracking sin controles físicos y desplazamiento guiado automático por el sendero.',
+      'Locución femenina suave, refuerzos positivos y baja carga visual/auditiva (15 a 20 min).',
+      'Trazabilidad automatizada de métricas de desempeño e inhibición en Godot 4.7.'
     ],
-    stat: 'Convierte una instancia clínica tensa en una experiencia lúdica guiada por el Zorro, la Ardilla y el Búho.',
+    stat: 'Portabilidad total sin cables ni PC externo, diseñada para aulas rurales junto a niñas y niños con TEA y/o Discapacidad Intelectual.',
     imagen: 'img/logo-godot.jpg',
     imagenAlt: 'Motor Godot 4.7 utilizado para desarrollar el entorno virtual 360° de ConexIN',
     imagenTitulo: 'Arquitectura Técnica · Godot 4.7 (C# & .NET 8)',
     imagenFit: 'object-cover',
-    badge: 'Godot 4.7 · 360° · Hand Tracking'
+    badge: 'Godot 4.7 · Quest 3 · Sin PC Externo'
   },
   tradicional: {
     titulo: 'Modelo Tradicional · Barreras Actuales',
@@ -656,11 +656,11 @@ function renderActivityDetail() {
 /* ==================== MÉTRICAS SENSORIALES VR (#bateria) ==================== */
 const METRICAS_VR = {
   sesion:
-    'Sesiones breves de 15 a 20 minutos sin cronómetro punitivo para prevenir fatiga cognitiva y sobrecarga sensorial.',
+    'Sesiones breves de 15 a 20 minutos con locución femenina suave y refuerzos positivos, evitando fatiga visual o sobreestimulación.',
   control:
-    'Interacción directa con las manos (Hand Tracking) en entorno virtual 360°, eliminando la barrera de usar controles físicos o lápiz.',
+    'Hand Tracking (interacción natural con las manos sin controles físicos) y desplazamiento guiado automático por el sendero del bosque.',
   motor:
-    'Construido en Godot 4.7 (C# & .NET 8) para ejecución autónoma y fluida en Meta Quest 3, listo para llevar a aulas rurales.'
+    'Visores autónomos Meta Quest 3 (sin PC externo) ejecutando Godot 4.7 (C# & .NET 8) en entorno 360° con trazabilidad de métricas de desempeño.'
 };
 
 function selectMetricaVR(key) {
@@ -736,6 +736,7 @@ function showComparison(tipo) {
 /* ==================== MINI-DEMO VR INTERACTIVO DE 3 ÁREAS ==================== */
 let retoActual = 'atencion';
 let seleccionadosAtencion = [];
+let ultimoClicAtencionId = null;
 let silabasMarcadas = 0;
 let secuenciaNumericaSeleccionada = [];
 let feedbackMatematico = '';
@@ -743,6 +744,7 @@ let feedbackMatematico = '';
 function cargarRetoDemo(tipo) {
   retoActual = tipo;
   seleccionadosAtencion = [];
+  ultimoClicAtencionId = null;
   silabasMarcadas = 0;
   secuenciaNumericaSeleccionada = [];
   feedbackMatematico = '';
@@ -759,21 +761,33 @@ function cargarRetoDemo(tipo) {
     const active = key === tipo;
     btn.setAttribute('aria-selected', String(active));
     btn.className = active
-      ? 'min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ambercalm-400 text-forest-950 shadow-sm transition-all text-left sm:text-center'
-      : 'min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all text-left sm:text-center';
+      ? 'min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-forest-950 text-ambercalm-400 shadow-sm transition-all text-left sm:text-center'
+      : 'min-h-[44px] w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-forest-50 text-forest-950 border border-calm-border shadow-sm transition-all text-left sm:text-center';
   });
 
   renderRetoDemo();
 }
 
-function renderDemoFeedbackBar(mensaje) {
+function renderDemoFeedbackBar(mensaje, completado = false) {
+  const sparkles = completado
+    ? `<span class="inline-flex items-center gap-1 mr-2 align-middle" aria-hidden="true">
+         <span class="w-2 h-2 rounded-full bg-emerald-500 demo-sparkle-dot"></span>
+         <span class="w-2.5 h-2.5 rounded-full bg-ambercalm-400 demo-sparkle-dot" style="animation-delay: 0.4s;"></span>
+         <span class="w-2 h-2 rounded-full bg-emerald-600 demo-sparkle-dot" style="animation-delay: 0.8s;"></span>
+       </span>`
+    : '';
+
   return `
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/85 rounded-xl px-4 py-3 border border-calm-border">
-      <p id="feedback-demo" class="text-xs sm:text-sm font-semibold text-forest-900">${mensaje}</p>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl px-4 py-3 border transition-colors ${
+      completado
+        ? 'bg-emerald-50/95 border-emerald-500/60 shadow-sm'
+        : 'bg-calm-muted/75 border-calm-border'
+    }">
+      <p id="feedback-demo" class="text-xs sm:text-sm font-semibold ${completado ? 'text-emerald-950' : 'text-forest-900'}">${sparkles}${mensaje}</p>
       <button
         type="button"
         onclick="reiniciarDemoBosque()"
-        class="min-h-[44px] w-full sm:w-auto px-4 py-2 rounded-xl border border-calm-border bg-calm-muted hover:bg-forest-900 hover:text-white text-forest-950 font-bold text-xs transition-colors shrink-0"
+        class="min-h-[44px] w-full sm:w-auto px-4 py-2 rounded-xl border border-calm-border bg-white hover:bg-forest-900 hover:text-white text-forest-950 font-bold text-xs transition-colors shrink-0"
       >
         ↻ Reiniciar reto
       </button>
@@ -793,6 +807,7 @@ function renderRetoDemo() {
       { id: 'hongo', emoji: '🍄', label: 'Hongo (distractor)', objetivo: false }
     ];
     const objetivosElegidos = seleccionadosAtencion.filter((x) => x === 'zorro' || x === 'ardilla').length;
+    const completado = objetivosElegidos === 2;
 
     cont.innerHTML = `
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
@@ -806,22 +821,28 @@ function renderRetoDemo() {
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700 block">Área 1 · Cognitiva (Atención e Inhibición)</span>
               <p class="text-sm sm:text-base font-extrabold text-forest-950">Selecciona solo Zorro y Ardilla</p>
             </div>
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-forest-100 text-forest-900">Objetivos: ${objetivosElegidos} / 2</span>
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full transition-colors ${
+              completado
+                ? 'bg-emerald-100 text-emerald-900 border border-emerald-400'
+                : 'bg-forest-100 text-forest-900'
+            }">Objetivos: ${objetivosElegidos} / 2</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             ${opciones
         .map((op) => {
           const marcada = seleccionadosAtencion.includes(op.id);
+          const recienAcertada = marcada && op.objetivo && ultimoClicAtencionId === op.id;
           return `
                 <button
                   type="button"
                   onclick="clicAtencionDemo('${op.id}', ${op.objetivo})"
-                  class="min-h-[84px] p-3 sm:p-3.5 rounded-2xl border text-center transition-colors ${marcada
-              ? op.objetivo
-                ? 'bg-forest-100 border-forest-700 text-forest-950'
-                : 'bg-ambercalm-400/25 border-ambercalm-600 text-forest-950'
-              : 'bg-white border-calm-border hover:border-forest-700 text-calm-darkText'
-            }"
+                  class="demo-card-interactive min-h-[92px] p-3 sm:p-3.5 rounded-2xl text-center ${
+                    marcada
+                      ? op.objetivo
+                        ? `bg-emerald-50 border-2 border-emerald-600 text-forest-950 shadow-sm ${recienAcertada ? 'demo-acierto-bounce' : ''}`
+                        : 'bg-ambercalm-400/20 border-2 border-ambercalm-500 text-forest-950'
+                      : 'bg-white border border-calm-border hover:border-forest-700 hover:bg-forest-50/40 text-calm-darkText'
+                  }"
                 >
                   <span class="text-3xl block mb-1">${op.emoji}</span>
                   <span class="text-xs font-bold block leading-tight">${op.label}</span>
@@ -831,9 +852,10 @@ function renderRetoDemo() {
         .join('')}
           </div>
           ${renderDemoFeedbackBar(
-          objetivosElegidos === 2
-            ? '✓ ¡Excelente! Identificaste ambos estímulos objetivo. En ConexIN se registra la precisión y el control inhibitorio sin apurar al participante.'
-            : 'Toca los animales objetivo e ignora los distractores para ver la retroalimentación inmediata.'
+          completado
+            ? '✓ ¡Excelente! Completaste 2 / 2 estímulos objetivo. En ConexIN se registra la precisión y el control inhibitorio sin apurar al participante.'
+            : 'Toca los animales objetivo e ignora los distractores para ver la retroalimentación inmediata.',
+          completado
         )}
         </div>
       </div>
@@ -948,6 +970,7 @@ function renderRetoDemo() {
 }
 
 function clicAtencionDemo(id, esObjetivo) {
+  ultimoClicAtencionId = id;
   if (!seleccionadosAtencion.includes(id)) {
     seleccionadosAtencion.push(id);
   }
@@ -997,31 +1020,31 @@ function responderConBaseProyecto(pregunta) {
     q.includes('duración') ||
     q.includes('duracion')
   ) {
-    return 'ConexIN está desarrollado en <strong>Godot 4.7 (C# &amp; .NET 8)</strong> con un entorno virtual en <strong>360°</strong> e interacción sin controles (<strong>Hand Tracking</strong>) en <strong>Meta Quest 3</strong>, en sesiones breves de <strong>15 a 20 minutos</strong>.';
+    return 'ConexIN (evolución de EvaluVR 2025) funciona en visores autónomos <strong>Meta Quest 3 (sin PC externo)</strong> con <strong>Godot 4.7 (C# &amp; .NET 8)</strong>, entorno 360° libre de sobreestimulación, <strong>Hand Tracking</strong> sin controles, <strong>desplazamiento guiado automático</strong>, locución femenina suave y trazabilidad de métricas de desempeño en sesiones de <strong>15 a 20 minutos</strong>.';
   }
   if (q.includes('atención') || q.includes('atencion') || q.includes('inhibitorio') || q.includes('zorro') || q.includes('ardilla')) {
     return 'En <strong>Atención y Control Inhibitorio</strong>, el niño o niña recorre un sendero del bosque y selecciona solo <strong>zorro</strong> y <strong>ardilla</strong>, evitando distractores. Se registran atención sostenida, inhibición de respuestas irrelevantes y precisión.';
   }
   if (q.includes('memoria')) {
-    return 'En <strong>Memoria a Corto Plazo</strong> se observan elementos del bosque (<strong>hongo, ardilla, pájaro, flor y sol</strong>) durante 5 segundos, hay una breve pausa y luego se recuperan visual y auditivamente sin apurar al participante.';
+    return 'En <strong>Memoria a Corto Plazo</strong> se observan secuencias visuales de <strong>hasta 10 segundos</strong> con elementos del bosque (<strong>hongo, ardilla, pájaro, flor y sol</strong>) para recuperarlos visual y auditivamente sin apurar al participante.';
   }
   if (q.includes('ejecutiv') || q.includes('puente') || q.includes('cuerda') || q.includes('tabla') || q.includes('martillo')) {
-    return 'En <strong>Funciones Ejecutivas</strong> se evalúan planificación, organización, ejecución y flexibilidad ante cambios inesperados en la misión del puente, manipulando con Hand Tracking <strong>tabla, cuerda y martillo</strong>.';
+    return 'En <strong>Funciones Ejecutivas</strong> se evalúan planificación, organización, ejecución y flexibilidad construyendo un puente para el zorro con <strong>tabla, martillo y cuerda</strong>.';
   }
-  if (q.includes('matemát') || q.includes('matemat') || q.includes('número') || q.includes('numero') || q.includes('figura') || q.includes('posición') || q.includes('posicion')) {
-    return 'El área de <strong>Razonamiento Lógico-Matemático</strong> incluye reconocimiento y orden de números (<strong>0 al 15</strong>), relaciones de posición desde la perspectiva del árbol (al lado, abajo, arriba, delante, detrás, lejos, cerca, izquierda y derecha) y figuras geométricas (<strong>círculo, triángulo, cuadrado y rectángulo</strong>).';
+  if (q.includes('matemát') || q.includes('matemat') || q.includes('número') || q.includes('numero') || q.includes('figura') || q.includes('posición') || q.includes('posicion') || q.includes('espacial')) {
+    return 'El área de <strong>Razonamiento Lógico-Matemático</strong> incluye reconocimiento de números, orden numérico (<strong>0 al 15</strong>), relaciones espaciales desde la perspectiva del árbol (al lado, abajo, arriba, delante, detrás, lejos, cerca, izquierda y derecha) y figuras geométricas en el bosque (<strong>círculo, triángulo, cuadrado y rectángulo</strong>).';
   }
   if (q.includes('lectoescritura') || q.includes('vocal') || q.includes('sílaba') || q.includes('silaba') || q.includes('fonema')) {
-    return 'En <strong>Lectoescritura</strong> se evalúan vocales (A, E, I, O, U) y consonantes (R, S, M, L, P), sonido inicial (D, E, F, G) y final (A, O), asociación fonema-grafema (M, S, P, T), orden de acontecimientos (semilla hasta el árbol) y segmentación silábica (mariposa, auto, martillo, sol, nube).';
+    return 'En <strong>Lectoescritura</strong> se evalúan vocales (A, E, I, O, U) y consonantes (R, S, M, L, P), sonido inicial y final, asociación fonema-grafema (M, S, P, T), orden de acontecimientos (crecimiento de semilla a árbol) y segmentación silábica.';
   }
   if (q.includes('equipo') || q.includes('autor') || q.includes('alfa') || q.includes('delta') || q.includes('docente') || q.includes('alianza') || q.includes('collahuasi') || q.includes('pampa')) {
-    return 'Dirigido por <strong>Gabriela Figueroa Osorio</strong> junto a Psicopedagogía, Ingeniería en Informática (<strong>Grupo Alfa</strong> y <strong>Equipo Delta</strong>) y Docentes Asesores de Santo Tomás Iquique, en alianza con <strong>Fundación Collahuasi &amp; Centro Pampa</strong>.';
+    return 'Dirigido por <strong>Gabriela Figueroa Osorio</strong> junto a Psicopedagogía, <strong>Grupo Alfa</strong> (desarrollo VR en Godot 4.7), <strong>Equipo DELTA</strong> (diseño y desarrollo de la plataforma web informativa e interactiva) y Docentes Asesores de <strong>Santo Tomás Sede Iquique</strong>, en alianza con <strong>Fundación Collahuasi &amp; Centro Pampa</strong>.';
   }
   if (q.includes('comuna') || q.includes('etapa') || q.includes('rural') || q.includes('hospicio') || q.includes('pica') || q.includes('huara') || q.includes('pozo')) {
-    return 'ConexIN aborda brechas en comunas como <strong>Alto Hospicio, Pozo Almonte, Pica y Huara</strong> con niñeces de <strong>7 a 9 años</strong>, a través de <strong>6 etapas</strong>: articulación territorial, caracterización inicial, adaptación de EvalúVR, implementación y validación, mejora según resultados, y sistematización y transferencia.';
+    return 'ConexIN aborda brechas territoriales en <strong>Alto Hospicio, Pozo Almonte, Pica y Huara</strong> con niñeces de <strong>7 a 9 años con TEA y/o Discapacidad Intelectual</strong> a través de <strong>6 etapas</strong> e integración con Establecimientos Educativos Locales y Fundación Collahuasi &amp; Centro Pampa.';
   }
 
-  return '<strong>"Evaluar no es etiquetar, es comprender para apoyar."</strong> ConexIN aplica 12 pruebas en un bosque virtual 360° desarrollado en <strong>Godot 4.7 (C# &amp; .NET 8)</strong> con <strong>Hand Tracking</strong> en Meta Quest 3 (sesiones de 15 a 20 min) en alianza con <strong>Fundación Collahuasi &amp; Centro Pampa</strong>.';
+  return '<strong>"Evaluar no es etiquetar, es comprender para apoyar."</strong> Innovación inmersiva para una evaluación psicopedagógica inclusiva (evolución de EvaluVR 2025) en <strong>Godot 4.7</strong> y visores autónomos <strong>Meta Quest 3 (sin PC externo)</strong>.';
 }
 
 async function consultarIAExterna(pregunta) {
@@ -1423,26 +1446,289 @@ function actualizarFondoScroll() {
   overlay.style.webkitBackdropFilter = `blur(${blurPx.toFixed(2)}px)`;
 }
 
-/* ==================== REVELADO EN SCROLL (FALLBACK INTERSECTION OBSERVER) + SCROLLSPY ==================== */
+/* ==================== RECORRIDO VIRTUAL Y DEMO EN VIDEO (#demo-video) ==================== */
+const VIDEO_CAPITULOS = {
+  cognitivas: {
+    tiempo: '00:00',
+    titulo: 'Habilidades Cognitivas',
+    detalle: 'Atención e inhibición (zorro y ardilla), memoria a corto plazo hasta 10 s y puente del zorro.'
+  },
+  lectoescritura: {
+    tiempo: '02:15',
+    titulo: 'Habilidades de Lectoescritura',
+    detalle: 'Vocales/consonantes, sonido inicial/final, fonema-grafema, semilla a árbol y segmentación silábica.'
+  },
+  matematico: {
+    tiempo: '05:15',
+    titulo: 'Razonamiento Lógico-Matemático',
+    detalle: 'Reconocimiento de números, orden numérico (0 al 15), relaciones espaciales y figuras geométricas.'
+  }
+};
+
+function actualizarEstadoCapituloVideo(pilar) {
+  const cap = VIDEO_CAPITULOS[pilar];
+  if (!cap) return;
+
+  ['cognitivas', 'lectoescritura', 'matematico'].forEach((key) => {
+    const btn = document.getElementById(`video-cap-${key}`);
+    if (!btn) return;
+    const active = key === pilar;
+    btn.className = active
+      ? 'min-h-[60px] w-full text-left p-3.5 rounded-2xl bg-ambercalm-400 text-forest-950 border border-ambercalm-400 shadow-sm transition-all flex items-start gap-3'
+      : 'min-h-[60px] w-full text-left p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all flex items-start gap-3';
+
+    const timePill = btn.querySelector('span:first-child');
+    if (timePill) {
+      timePill.className = active
+        ? 'px-2.5 py-1 rounded-lg bg-forest-950 text-ambercalm-400 font-extrabold text-xs tabular-nums shrink-0 mt-0.5'
+        : 'px-2.5 py-1 rounded-lg bg-forest-950/90 text-forest-200 font-extrabold text-xs tabular-nums shrink-0 mt-0.5';
+    }
+    const descSpan = btn.querySelector('span:last-child > span:last-child');
+    if (descSpan) {
+      descSpan.className = active
+        ? 'block text-xs opacity-85 mt-0.5'
+        : 'block text-xs text-forest-100 mt-0.5';
+    }
+  });
+
+  const estado = document.getElementById('video-capitulo-estado');
+  if (estado) {
+    estado.innerHTML = `Capítulo activo: <strong>${cap.tiempo} · ${cap.titulo}</strong> — ${cap.detalle}`;
+  }
+}
+
+function saltarVideoDemo(segundos, pilar) {
+  const video = document.getElementById('video-demo-conexin');
+  if (video) {
+    try {
+      video.currentTime = segundos;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    } catch {
+      // Mantiene sincronizada la selección visual si los metadatos aún cargan
+    }
+  }
+  actualizarEstadoCapituloVideo(pilar);
+}
+
+function initVideoDemoSync() {
+  const video = document.getElementById('video-demo-conexin');
+  if (!video) return;
+  let ultimoPilar = 'cognitivas';
+
+  video.addEventListener('timeupdate', () => {
+    const t = video.currentTime || 0;
+    const pilar = t >= 315 ? 'matematico' : t >= 135 ? 'lectoescritura' : 'cognitivas';
+    if (pilar !== ultimoPilar) {
+      ultimoPilar = pilar;
+      actualizarEstadoCapituloVideo(pilar);
+    }
+  });
+}
+
+/* ==================== HABITANTES DEL BOSQUE VIRTUAL (VISOR 3D INTERACTIVO) ==================== */
+const HABITANTES_BOSQUE = [
+  {
+    id: 'zorro',
+    nombre: 'Zorro Orientador',
+    etiqueta: 'Guía Principal · Personaje 3D',
+    imagen: 'img/zorro.png',
+    alt: 'Modelo 3D low-poly del zorro orientador en ConexIN',
+    rol: 'Acompañante central del recorrido virtual. Guía la atención en el sendero y protagoniza la misión del puente en Funciones Ejecutivas.',
+    actividades: 'Atención y Control Inhibitorio (objetivo), Funciones Ejecutivas (puente con tabla, martillo y cuerda), Lectoescritura y Relaciones Espaciales.',
+    criterioSensorial: 'Geometría low-poly amigable y paleta cálida sin animaciones bruscas para generar confianza inmediata en niñeces con TEA.'
+  },
+  {
+    id: 'ardilla',
+    nombre: 'Ardilla Exploradora',
+    etiqueta: 'Compañera de Atención · Personaje 3D',
+    imagen: 'img/ardilla.png',
+    alt: 'Modelo 3D low-poly de la ardilla exploradora en ConexIN',
+    rol: 'Estímulo objetivo junto al zorro en la discriminación visual y compañera lúdica en memoria y secuenciación numérica.',
+    actividades: 'Atención y Control Inhibitorio, Memoria a Corto Plazo (secuencias hasta 10 s) y Orden Numérico (0 al 15).',
+    criterioSensorial: 'Silueta clara y contrastante sobre el sendero del bosque para facilitar el enfoque visual y la selección manual mediante Hand Tracking.'
+  },
+  {
+    id: 'conejo',
+    nombre: 'Conejo del Sendero',
+    etiqueta: 'Estímulo Visual y Espacial · Personaje 3D',
+    imagen: 'img/conejo.png',
+    alt: 'Modelo 3D low-poly del conejo del bosque en ConexIN',
+    rol: 'Actúa como distractor tranquilo en control inhibitorio y como referencia concreta en relaciones espaciales respecto al árbol.',
+    actividades: 'Atención y Control Inhibitorio (distractor calmo) y Relaciones Espaciales (delante, detrás, lejos, cerca respecto al árbol).',
+    criterioSensorial: 'Movimientos pausados que permiten distinguir el estímulo correcto sin generar alerta ni distracción invasiva.'
+  },
+  {
+    id: 'lobo',
+    nombre: 'Lobo del Bosque',
+    etiqueta: 'Fauna de Contraste · Personaje 3D',
+    imagen: 'img/lobo.png',
+    alt: 'Modelo 3D low-poly del lobo calmo del bosque en ConexIN',
+    rol: 'Integra la fauna del ecosistema para ampliar la discriminación perceptiva y reforzar la atención selectiva ante distintos elementos naturales.',
+    actividades: 'Exploración perceptiva y diferenciación visual de fauna en el entorno 360°.',
+    criterioSensorial: 'Diseño amigable no amenazante que mantiene el tono seguro del bosque: evaluar sin provocar temor ni ansiedad.'
+  },
+  {
+    id: 'buho',
+    nombre: 'Búho Sabio',
+    etiqueta: 'Refuerzo Positivo · Personaje 3D',
+    imagen: 'img/buho.png',
+    alt: 'Modelo 3D low-poly del búho sabio en ConexIN',
+    rol: 'Entrega refuerzos positivos serenos y acompaña los desafíos de discriminación visual y figuras geométricas sobre los troncos.',
+    actividades: 'Figuras Geométricas en el bosque (círculo, triángulo, cuadrado y rectángulo) y cierre amable de tareas.',
+    criterioSensorial: 'Asociado a retroalimentación calmada y locución femenina suave que valida el esfuerzo sin penalizar errores.'
+  },
+  {
+    id: 'ciervo',
+    nombre: 'Ciervo del Claro',
+    etiqueta: 'Estímulo Calmo del Entorno · Personaje 3D',
+    imagen: 'img/ciervo.png',
+    alt: 'Modelo 3D low-poly del ciervo del bosque en ConexIN',
+    rol: 'Forma parte de los estímulos naturales tranquilos que dan contexto espacial y profundidad al bosque virtual 360°.',
+    actividades: 'Atención y Control Inhibitorio (contexto y distractores calmos) y orientación espacial del entorno 360°.',
+    criterioSensorial: 'Paleta armónica de baja saturación que aporta inmersión natural sin competir visualmente con los objetivos evaluados.'
+  },
+  {
+    id: 'bosque',
+    tabLabel: 'Sendero Virtual 3D',
+    nombre: 'Sendero Virtual 3D (Godot 4.7)',
+    etiqueta: 'Escenario Inmersivo 360°',
+    imagen: 'img/bosque.png',
+    alt: 'Captura del sendero virtual 3D del bosque ConexIN desarrollado en Godot 4.7',
+    rol: 'Escenario continuo en 360° ejecutado en visores autónomos Meta Quest 3 (sin PC externo) con desplazamiento guiado automático.',
+    actividades: 'Contiene todas las estaciones de las 12 pruebas psicopedagógicas a lo largo de sesiones breves de 15 a 20 minutos.',
+    criterioSensorial: 'Iluminación suave, baja densidad visual e interacción natural con las manos (Hand Tracking) libre de controles físicos.'
+  }
+];
+
+let habitanteActivoIdx = 0;
+
+function initHabitantesViewer() {
+  const selector = document.getElementById('selector-habitantes');
+  if (!selector) return;
+
+  selector.innerHTML = HABITANTES_BOSQUE.map(
+    (item, idx) => `
+      <button
+        type="button"
+        id="habitante-tab-${item.id}"
+        role="tab"
+        aria-selected="${idx === habitanteActivoIdx}"
+        aria-controls="visor-habitante"
+        onclick="selectHabitante('${item.id}')"
+        class="fichero-tab min-h-[44px] px-3 xl:px-3.5 py-2.5 rounded-t-2xl text-xs xl:text-[13px] font-bold border whitespace-nowrap shrink-0 transition-all"
+      >
+        ${item.tabLabel || item.nombre}
+      </button>
+    `
+  ).join('');
+
+  renderHabitanteVisor();
+}
+
+function selectHabitante(id) {
+  const idx = HABITANTES_BOSQUE.findIndex((h) => h.id === id);
+  if (idx === -1) return;
+  habitanteActivoIdx = idx;
+  renderHabitanteVisor();
+}
+
+function moverHabitante(delta) {
+  const total = HABITANTES_BOSQUE.length;
+  habitanteActivoIdx = ((habitanteActivoIdx + delta) % total + total) % total;
+  renderHabitanteVisor();
+}
+
+function renderHabitanteVisor() {
+  const visor = document.getElementById('visor-habitante');
+  const item = HABITANTES_BOSQUE[habitanteActivoIdx];
+  if (!visor || !item) return;
+
+  HABITANTES_BOSQUE.forEach((h, idx) => {
+    const btn = document.getElementById(`habitante-tab-${h.id}`);
+    if (!btn) return;
+    const active = idx === habitanteActivoIdx;
+    btn.setAttribute('aria-selected', String(active));
+    btn.className = active
+      ? 'fichero-tab min-h-[44px] px-3 xl:px-3.5 py-2.5 rounded-t-2xl text-xs xl:text-[13px] font-extrabold bg-white text-forest-950 border border-b-0 border-calm-border border-t-4 border-t-ambercalm-500 shadow-md z-30 translate-y-[1px] whitespace-nowrap shrink-0 transition-all'
+      : 'fichero-tab min-h-[44px] px-3 xl:px-3.5 py-2.5 rounded-t-2xl text-xs xl:text-[13px] font-bold bg-forest-900/90 hover:bg-forest-800 text-forest-100 hover:text-white border border-white/15 shadow-sm z-10 translate-y-[5px] hover:translate-y-[2px] whitespace-nowrap shrink-0 transition-all';
+  });
+
+  visor.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 p-4 sm:p-6 border border-forest-700/60 shadow-inner flex flex-col items-center justify-center">
+          <img
+            src="${item.imagen}"
+            alt="${item.alt}"
+            onclick="abrirImagenModal('${item.imagen}', '${item.nombre} · ${item.etiqueta}')"
+            title="Haz clic para ampliar el modelo 3D"
+            class="w-full h-56 sm:h-72 object-contain rounded-xl cursor-zoom-in transition-transform hover:scale-[1.02]"
+          />
+          <span class="text-[11px] font-bold text-forest-100 mt-3 text-center">
+            Fondo de contraste suave · Clic para ampliar en pantalla completa
+          </span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-calm-border">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-forest-700 block mb-1">${item.etiqueta}</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-forest-950">${item.nombre}</h3>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-forest-100 text-forest-900 border border-forest-200 tabular-nums">
+            ${habitanteActivoIdx + 1} / ${HABITANTES_BOSQUE.length}
+          </span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-calm-muted border border-calm-border">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-forest-900 block mb-1">Rol en el Entorno Sensorial</span>
+          <p class="text-sm text-calm-secondaryText leading-relaxed">${item.rol}</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-forest-50 border border-forest-200/70">
+            <span class="font-extrabold text-forest-800 uppercase text-xs block mb-1">Actividades Vinculadas</span>
+            <p class="text-forest-950 leading-relaxed">${item.actividades}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ambercalm-400/10 border border-ambercalm-500/30">
+            <span class="font-extrabold text-ambercalm-600 uppercase text-xs block mb-1">Criterio Neuroinclusivo</span>
+            <p class="text-calm-darkText leading-relaxed">${item.criterioSensorial}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  animarCambioFicha(visor);
+}
+
+/* ==================== REVELADO EN SCROLL (TRANSICIÓN SEGURA) + SCROLLSPY ==================== */
 const SCROLLSPY_SECTIONS = [
   'inicio',
-  'proyecto',
-  'territorio',
+  'demo-video',
   'demo-bosque',
+  'habitantes',
   'bateria',
   'prototipo-real',
+  'territorio',
+  'proyecto',
   'asistente-ia',
   'equipo'
 ];
 
 const MOBILE_SCROLLSPY_MAP = {
   inicio: 'inicio',
-  proyecto: 'inicio',
-  territorio: 'territorio',
-  'demo-bosque': 'demo-bosque',
+  'demo-video': 'demo-video',
+  'demo-bosque': 'demo-video',
+  habitantes: 'demo-video',
   bateria: 'bateria',
   'prototipo-real': 'bateria',
-  'asistente-ia': 'bateria',
+  territorio: 'territorio',
+  proyecto: 'territorio',
+  'asistente-ia': 'territorio',
   equipo: 'equipo'
 };
 
@@ -1625,6 +1911,8 @@ document.addEventListener('DOMContentLoaded', () => {
   cargarRetoDemo('atencion');
   initCoverflowDeck();
   initDocentesCoverflow();
+  initVideoDemoSync();
+  initHabitantesViewer();
   initScrollRevealFallback();
   actualizarScrollSpy();
   inicializandoUI = false;
